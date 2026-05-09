@@ -1,0 +1,98 @@
+//javada istenilen arayüzü oluşturma işlemleri Jframe ve ACTİONLİSTENER kullanarak bir panel ve bu paneller üzerinde
+//tıklanabilir kutucuklar veya tıkladığımızda bize çıkış işlemi veren kodlar yapıyoruz bu kutucukları yapan şeyler
+//ise classlar JButton gibi classlardan nesne oluşturarak bunlar seyesinde arayüzde istenilen parçaları birleştiriyoruz
+class Gui extends JFrame implements ActionListener {
+    int a;
+    JButton button;//bunların hepsi bir class biz bu classlardan nesne üreterek işlem yaptırıyoruz
+    JTextField mtn;
+    JLabel acklm, sonuc;
+    public Gui() {
+        button = new JButton("HESAPLA");
+        acklm = new JLabel("Sayı Girişi:");
+        mtn = new JTextField("", 10);
+        sonuc = new JLabel("Sonuc: ");
+        *setLayout(new FlowLayout());
+        add(acklm);
+        add(mtn);
+        add(button);
+        add(sonuc);
+        button.addActionListener(this);//buttona tıkladığımda ne yapacağını söylüyor
+    }
+    private boolean asal_mi(int x) {
+    for(int i=2;i<=x/2;i++) {
+        if (x % i == 0) return false;
+    }
+            return true;
+    }
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        int sayi = Integer.parseInt(mtn.getText());
+        boolean b = asal_mi(sayi);
+        if (b == true) {
+            sonuc.setText("asal sayıdır");
+        } else {
+            sonuc.setText("asal değildir");
+        }
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Gui form = new Gui();
+        form.setTitle("hesap_makinesi");
+        form.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        form.setSize(400, 400);
+        form.setVisible(true);
+        form.setLocation(200, 100);
+    }
+}
+-------------------------------------------------------------------------
+ class uygulama2 extends JFrame implements ActionListener {
+    JButton b1, b2, b3;
+    JTextField mtn;
+    String s = "";
+    public uygulama2() {
+        b1 = new JButton("0");
+        b2 = new JButton("1");
+        mtn = new JTextField("", 8);
+        b3 = new JButton("Hesapla");
+        setLayout(new FlowLayout());
+        add(mtn);
+        add(b3);
+        add(b1);
+        add(b2);
+        b1.addActionListener(this);
+        b2.addActionListener(this);
+        b3.addActionListener(this);
+    }
+    public static void main(String[] args) {
+        uygulama2 form = new uygulama2();
+        form.setSize(200, 200);
+        form.setTitle("İlk uygulama");
+        form.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        form.setVisible(true);
+        String a="1050644";
+        for (int i=a.length()-1;i>=0;i--) {
+            int sayi = a.charAt(i) - '0';
+            System.out.println(sayi);
+        }
+    }
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        if (e.getSource() == b1) {
+            s = s + b1.getText();
+            mtn.setText(s);
+        } else if (e.getSource() == b2) {
+            s = s + b2.getText();
+            mtn.setText(s);
+        } else {
+            int sayi = 0, j = 0;
+            for (int i = s.length() - 1; i >= 0; i--) {
+                int rakam = s.charAt(i) - '0';
+                sayi = sayi + (int) (Math.pow(2, j)) * rakam;
+                j++;
+            }
+            s = "";
+            mtn.setText(sayi + "");
+        }
+    }
+}

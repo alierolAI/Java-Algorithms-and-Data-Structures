@@ -1,0 +1,697 @@
+//İŞ PARCACIKLARINI OLUŞTURMANIN İKİ YOLU VARDIR BİRİ CLASS ÜZERİNDEN EXTENDS İLE BİRİ İSE ARAYÜZ İMPLEMENT İLE OLABİLİR
+//1.YÖNTEM EXTENDS ALMA (java.lang.Thread)
+//Thread iş parcacıkları çoklu iş parcacıklarından söz etti hoca
+//Thread extends ettiğimizde çalıştırmak istediğimiz iş parcacığını class içerisinde run metodunun içine yazdırmamız
+//gerek ki main içerisinde class üretiklen nesneyi (nesneninismi.start();) ile run metodunu çalıştırmış oluyoruz.
+//bu kodda isparcacıgı adlı class thread adlı classtan miras alarak overrride ile run yazdıktan sonra iş parcacığına
+//yaptırmak istediklerimizi run'a yazıyoruz sonra ben bu miras alan sınıftan main sınıfın içerisinde nesne üreterek bu nesneden de
+//start metodunu cağırınca miras aldığımız sınıfın run metodunu çağırmış oluyoruz.
+class isparcacagi extends Thread{
+    @Override
+    public void run() {
+        System.out.println("naber lan yaprağım");
+    }
+}
+public class Main{
+    public static void main(String[] args) {
+    isparcacagi ornek=new isparcacagi();
+    ornek.start();
+    }
+}
+-------------------------------------------------------------------------------
+//aynı örneğin farklı run metodu
+class isparcacagi extends Thread{
+    @Override
+    public void run() {
+        for (int i=0;i<10;i++){
+            System.out.println("Merhaba Dünya: "+i);
+        }
+    }
+}
+public class Main{
+    public static void main(String[] args) {
+    isparcacagi ornek=new isparcacagi();
+    ornek.start();
+------------------------------------------------------------------------------
+//2.YÖNTEM İMPLEMENTS ARAYÜZ (java.lang.Runnable) ile
+//burada classı arayüzden miras alarak run metoduna override yaptık sonrasında main methodunda bu sınıftan nesne
+//üreterek bu nesnemizi Thread sınıfından üretilen nesnenin içine yerleştirdik sonrasında ise thread sınıfından
+//üretilen nesne üzerinden (nesneismi.star();)ile çalıştırmak istenilen kodları çalıştırırız.
+class isparcacigi2 implements Runnable {
+    @Override
+    public void run() {
+        for (int i = 0; i < 5; i++) {
+            System.out.println("say my name");
+        }
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        isparcacigi2 is2 = new isparcacigi2();
+        Thread thread2 = new Thread(is2);
+        thread2.start();
+-------------------------------------------------------------------------------
+//1. ve 2. örnekdekilerin birleşimi
+class isparcacigi extends Thread{
+    @Override
+    public void run() {
+        for (int i=0;i<10;i++){
+            System.out.println("merhaba dünya: "+i);
+        }
+    }
+}
+class isparcacigi2 implements Runnable{
+
+    @Override
+    public void run() {
+        for (int i=0;i<5;i++){
+            System.out.println("merhaba java: "+i);
+        }
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        isparcacigi2 ad=new isparcacigi2();
+        Thread is=new Thread(ad);
+        is.start();
+        isparcacigi is2=new isparcacigi();
+        is2.start();
+---------------------------------------------------------------------------------
+//hem kurucu method daha önce öğrendiğimiz işleride uyguladık hem de yeni öğrendiğiöiz bilgiler ile kod yazdık
+class isparcacgi extends Thread{
+    int x;
+    public isparcacgi(int _x){
+        x=_x;
+    }
+    @Override
+  public void run() {
+        for (int i=1;i<=x;i++){
+            System.out.println("merhaba java: "+i);
+        }
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        isparcacgi is1=new isparcacgi(5);
+        System.out.println(is1.x);
+        is1.start();
+        isparcacgi is2=new isparcacgi(7);
+        is2.start();
+--------------------------------------------------------------------
+//kurucu metotlu bir sınıfa Thread işlemi ile isparcacığı classı oluşturudk run metoduna işlemleri yaptıkrdık peki ne
+//yaptırdık şunu yaptırdık kullanıcının verdiği parametreden gelen sayısal değere kadar olan sayıları toplayan ve
+//bu toplamı geri döndüren kod
+class isparcacigi extends Thread{
+    int x;
+    int toplam=0;
+    public isparcacigi(int _x){
+        x=_x;
+    }
+    @Override
+    public void run() {
+        for (int i=1;i<=x;i++){
+            toplam=toplam+i;
+        }
+        System.out.println("verdiğiniz sayının 1 den sayıya kadar olan top: "+toplam );
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+      isparcacigi is1=new isparcacigi(5);
+        is1.start();
+    }
+-------------------------------------
+2.YÖNTEM
+//üsttedki aynı işlmeleri interface üzerinden is parcacığı haline gelmiş class için olan kod
+class isparcacigi implements Runnable{
+    int x;
+    int toplam=0;
+    public isparcacigi(int _x){
+        x=_x;
+    }
+    @Override
+    public void run() {
+     for (int i=1;i<=x;i++){
+         toplam=toplam+i;
+     }
+        System.out.println("0'dan verdiğiniz sayıya kadar olan sayıların toplamu:  "+toplam);
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+    isparcacigi is2=new isparcacigi(5);
+    Thread ad=new Thread(is2);
+    ad.start();
+------------------------------------------------------------------------------------------
+NOT:hoca bu isparcacıklarının neden iki tane oluşturma şekli olduğunu söyledi sebebi ise şuymuş Jpnale mesela birşeyler
+çizdirmek istediğimizde :Class A extends Jpanel implements Runnable şeklinde isparcaığı sınıfına birden fazla veri
+verebiliyoruz bu da bize çizimlerimizin animasyon şeklinde olmasını sağlıyormuş.
+---------------------------------------------------------------------------------------------
+//bu örnekte aynı iş parcacığı classından birden fazla nesne üreterek hangi threadın çalıştığını ekran üzerinde
+//görebiliyoruz karmaşık çalışıyor hepsi aynı anda çalışıyor daha doğrusu*
+class isparcacigi extends Thread{
+    @Override
+    public void run() {
+        for (int i=0;i<5;i++) {
+            System.out.println(getName()+"// çalışıyor ");
+        }
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+    isparcacigi is3=new isparcacigi();
+    isparcacigi is=new isparcacigi();
+    isparcacigi is2=new isparcacigi();
+    is.start();
+    is2.start();
+    is3.start();
+-----------------------------------------------------------------------------------
+//hem bir classdan extends edip hem de iş parcacığına dönüştürdüğümüz kodu ekrana hangi iş parcacığını çalıştıran metod
+class mudur {
+ public void calis(){
+     System.out.println("ben müdür");
+    }
+}
+class genelmudur extends mudur implements Runnable{
+    @Override
+    public void run() {
+        for (int i=0;i<5;i++){
+            System.out.println(Thread.currentThread().getName());
+        }
+    }
+    @Override
+    public void calis() {
+        System.out.println("ben genel müdür");
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+    genelmudur gm=new genelmudur();
+    genelmudur gm2=new genelmudur();
+    Thread th=new Thread(gm);
+    Thread th2=new Thread(gm2);
+    th.start();
+    th2.start();
+    gm.calis();
+------------------------------------------------------------------------------
+*****
+//bu iş parcacıklarında Threadın içindeki sleep kodunu kullanarak sleep kodunu kullanabiliyoruz peki bu sleep bizim
+//ne işimize yarıyor sleep Threadın run metoduna yazdırdığımız iş parcacığını ekrana çıktı verirken geçikme
+//sağlatabiliyor ve bunun sayesinde yüksek ihtimal animasyonları yapacağızı önümüzdeki zamalarda
+//unutulmaması gereken asıl konu ise sleepi try catch hata blokları ile kullanmamız gerektiği.
+class isparcacigi extends Thread{
+    @Override
+    public void run() {
+        for (int i = 0; i < 5; i++) {
+            System.out.println("selam");
+            try {
+                Thread.sleep(900);
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }
+        }
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        isparcacigi is = new isparcacigi();
+        is.start();
+------------------------------
+2.YÖNTEM
+//interface arayüz ile yapılmış hali aynı kodun
+class mudur implements Runnable{
+    @Override
+    public void run() {
+        for (int i=0;i<5;i++){
+            System.out.println("Selam");
+            try {
+                Thread.sleep(500);
+            }catch (Exception e){
+                System.out.println(e);
+            }
+        }
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+    mudur m1=new mudur();
+    Thread tf=new Thread(m1);
+    tf.start();
+-------------------------------------------------------------------------------------------
+//bu kodda ismini ve soyadını 1 saniye geçikmeli ekrana teker teker yazdırmış bulunuyoruz
+class mudur implements Runnable{
+    @Override
+    public void run() {
+        for (int i=0;i<5;i++){
+            System.out.println("Selam");
+            try {
+                Thread.sleep(500);
+            }catch (Exception e){
+                System.out.println(e);
+            }
+        }
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+    mudur m1=new mudur();
+    Thread tf=new Thread(m1);
+    tf.start();
+-------------------------------------------------------------------------------------------------------
+//İŞ PARCACIKLARINI İKİ TÜRLÜ DURDURABİLİRİZ BİRİ stop(); İKİNCİSİ İSE return;
+ÖRNEK:
+//üstteki kodun aynısı normalde 5 tane ali ve erol yazması gerekirken sadece üçer tane ali ve erol yazıyor
+class adsoyad extends Thread{
+    String ad;
+    String soyad;
+    public adsoyad(String _ad,String _soyad){
+        ad=_ad;
+        soyad=_soyad;
+    }
+    @Override
+    public void run() {
+        for (int i=0;i<10;i++){
+            if(i%2==0){
+                System.out.println(ad);
+            }else {
+                System.out.println(soyad);
+            }
+            if(i==5) return; //veya şunu yazabiliriz stop();
+            try {
+                Thread.sleep(1000);
+            }catch (Exception e){
+                System.out.println(e);
+            }
+        }
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+    adsoyad isim=new adsoyad("ALİ","EROL");
+    isim.start();
+---------------------------------------------------------------------------------------
+//konulardan bağiımsız bir örnek burada herhangi bir dosyadaki verilerden istenilen String değeri cekmememize yarayan
+//bir kod "BMÜ"yazılı olan yerleri bize bildirebiliyor indexof ile
+public class Main {
+    public static void main(String[] args) {
+        File dosya=new File("ne_ararsan.txt");
+        Scanner oku;
+        try {
+            if(!dosya.exists()){
+                dosya.createNewFile();
+            }
+            else {
+                System.out.println("dosya zaten var");
+            }
+            oku=new Scanner(dosya);
+            int toplam=0;
+            while(oku.hasNextLine()){
+             String satir=k1.nextLine();
+             int k=satir.indexOf("BMÜ");
+             int a=satir.indexOf("ALİ");
+                if(k>=0 || a>=0){
+                    System.out.println(satir);
+                }
+            }
+            oku.close();
+        }catch (Exception e){
+            System.out.println(e);
+        }
+-----------------------------------------------------------------------------------
+//burada threadleri günlük yaşamdan örnekler ile anlatmaya çalıştık banka hesap modeli
+class paraCekmeThread extends Thread {
+    private hesap hesap;
+    private String isim;
+    private double tutar;
+    public paraCekmeThread(hesap _hesap, String _isim, double _tutar) {
+        hesap = _hesap;
+        isim = _isim;
+        tutar = _tutar;
+    }
+    @Override
+    public void run() {
+        hesap.paraCek(this.isim, this.tutar);
+    }
+}
+class hesap {
+    private double bakiye;
+    public hesap(double _bakiye) {
+        bakiye = _bakiye;
+    }
+    public double getBakiye() {
+        return bakiye;
+    }
+    public void paraCek(String isim, double tutar) {
+        if (bakiye < tutar) {
+            System.out.println("üzgünüz işleminiz gerçekleştiremiyoruz çünkü hesabınızda bu kadar para yok efendim");
+            System.out.println("HESAP BİLGİLERİ");
+            System.out.println("Bakiyeniz: " + bakiye);
+            System.out.println("Cekmek isteyen kişinin ismi: " + isim);
+        } else {
+            bakiye = bakiye - tutar;
+            System.out.println("Hesabınızdan para çıkışı olmuştur bilginize");
+            System.out.println(isim+"- kişi hesabınızdan "+tutar+" miktarda para çekti kalan bakiye: "+bakiye);
+        }
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        hesap banka = new hesap(1000);
+        paraCekmeThread k1 = new paraCekmeThread(banka, "Ali", 400);
+        paraCekmeThread k2 = new paraCekmeThread(banka, "vedat", 300);
+        paraCekmeThread k3 = new paraCekmeThread(banka, "Birkan", 200);
+        paraCekmeThread k4 = new paraCekmeThread(banka, "hatice", 200);
+        k1.start();
+        k2.start();
+        k3.start();
+        k4.start();
+---------------------------------------------------------------------------------------------
+//bu örnekde thread yani iş parcacıklarını nasıl öldüreceğimize dair bir bilgi var genelde stop();(tavsiye edilmeyen)
+//veya return(tavsiye edilen) şeklinde iş parcacıklarını öldürebiliyoruz.
+class is extends Thread{
+    @Override
+    public void run(){
+        for (int i=0;i<10;i++){
+            if (i==3) return;
+            System.out.println("i: "+i);
+        }
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        is i=new is();
+        i.start();
+    }
+}
+----------------------------------------------------------------------------------------
+//bu örnekte aynı stoplama işlemini biraz farklılaştırarak yazdık burada ise nesnelerin main üzerinden aldıkları
+//sayı kadarını döndürüp ekrana veren ama dongusayısı==0 olanı ise öldüren kod
+class robot extends Thread{
+    int dongusayisi;
+    public robot(String _isim,int _dongusayisi){
+        super(_isim);
+        dongusayisi=_dongusayisi;
+    }
+    @Override
+    public void run() {
+        if(dongusayisi==0){ return;}
+        for (int i=0;i<dongusayisi;i++){
+            System.out.println(getName()+" - "+i);
+        }
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+    robot r1=new robot("A",0);
+    robot r2=new robot("B",3);
+    robot r3=new robot("C",2);
+    r1.start();
+    r2.start();
+    r3.start();
+-----------------------------------------------------------------------------------------------
+//bu kodumuzda Thread sınıfının içinde bulunan statik yield(); fonsiyonu hakkında konuşucaz bu yield fonksiyonu Threadlerin
+//yani iş parcacıklarının birbirine sıra tanımasıdır başka bir threade devreder
+class robot extends Thread{
+    public robot(String _isim){
+        super(_isim);
+    }
+    @Override
+    public void run() {
+        for (int i=0;i<3;i++){
+            System.out.println(getName()+" - "+i);
+            Thread.yield();
+        }
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+    robot r1=new robot("A");
+    robot r2=new robot("B");
+    r1.start();
+    r2.start();
+-----
+//ekran çıktısı
+    B - 0
+    A - 0
+    B - 1
+    A - 1
+    B - 2
+    A - 2
+------------------------------------------------------------------------------------------
+//bu örnekte thread sınıfın sleep(); statik fonksiyonundan bir örnek vericez sleep threadlerde geçikme yapabiliyor
+//aslında bu geçikme ekran çıktısına yansıyor
+class robot extends Thread{
+   public robot(String _isim){
+       super(_isim);
+   }
+    @Override
+    public void run() {
+       int i=0;
+       try {
+           while(true){
+               i++;
+               System.out.println(getName()+" uyuyor "+i );
+               Thread.sleep(1000);
+               if(i==5){
+                   System.out.println("uykudan uyandı");
+                    return;
+               }
+           }
+       }catch(Exception e){
+           System.out.println(e);
+       }
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+    robot r1=new robot("ALİ");
+    r1.start();
+--------------------------------------------------------------------------------------------
+//bu örnekte Thread sınıfının statik olmayan bir metodunu interrupt fonksiyonuna bakıcaz tabiki burada statik olmadığı
+//için nesne üzerinden veriyoruz komutu interrupt intellıj IDEA da ne kadar sıkıntı çıkarsada kullanımı bu şekil
+//görevi ise threadi uyandırmaya yarıyor.
+class uyanmaVakti extends Thread{
+    @Override
+    public void run() {
+        for(int i=0;i<5;i++){
+            try {
+                System.out.println("uyuyor..."+i);
+                Thread.sleep(1000);
+            }catch (InterruptedException e){
+                System.out.println(e);
+            }
+        }
+    }
+}
+public class Main {
+    public static void main(String[] args) throws Exception {
+    uyanmaVakti u1=new uyanmaVakti();
+    u1.start();
+    u1.interrupt();
+----------------------------------------------------------------------------------
+//bu örnekte işlenilen konu join(); metodu bu metod statik olmayan bir metottur bu demek oluyor ki nesnesi üzerinden
+//işlem yapmamız gerekecek bu örnekte join metodunun nasıl çalışması gerektiğini göstermiş bulunmaktayız
+//peki join metodu ne işe yarar? join metodu bir iş parcacığı diğer iş parcacığı ile ilişkilendirelerek threadlerin
+//birbirine sıra vermesi veya belli bir süre *sadece* istenilen threadin çalışmasını sağlar.
+class robot extends Thread{
+    robot1 r;//join metodu statik olmadığı için nesne üzerinden ilerlememiz gerekiyor.
+    public robot(String isim,robot1 _r){
+        super(isim);
+        r=_r;
+    }
+    @Override
+    public void run() {
+        try {
+            r.join(1);//burada B threadini 1 milisaniye bekletiyor.
+            for (int i=0;i<3;i++){
+                System.out.println(this.getName()+" çalışıyor "+i);
+            }
+        }catch(Exception e){
+            System.out.println(e);
+        }
+    }
+}
+class robot1 extends Thread {
+    public robot1(String isim) {
+        super(isim);
+    }
+    @Override
+    public void run() {
+        try {
+            for (int i = 0; i < 3; i++) {
+                System.out.println(this.getName() + " çalışıyor " + i);
+            }
+        } catch (Exception e) {
+            System.out.println(e);
+        }
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+    robot1 r2=new robot1("A");
+    robot r3=new robot("B",r2);//nesneyi yollamamız gerek.
+    r3.start();
+    r2.start();
+
+    }
+}
+---------------------------------------------------------------------------------------
+//bu örnekte nesnelerin kilidini ön plana çıkardık synchronized denilen kelimeyi daha çok metodlarda kullanıyoruz
+//bu kelime iş parcacıklarını nesne kilidini veriyor ve bu kilit sadece bir tane o yüzden sisteme sadece bir thread
+//girebiliyor yani önemli kritik durumlarda synchronized ifadesi cna kurtararak birden fazla threadın iş yapmasından
+//çok Threadleri sıraya sokuyor sekronize ediyor
+class robot implements Runnable{
+    public synchronized void topla(int a){
+        Thread t=Thread.currentThread();
+        for (int i=0;i<5;i++){
+            System.out.println(t.getName()+": "+(a+i));
+        }
+    }
+    @Override
+    public void run() {
+        topla(10);
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+    robot r=new robot();
+    Thread th=new Thread(r);
+    Thread th2=new Thread(r);
+    th.start();
+    th2.start();
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+       File dosya=new File("ogrenci.txt");
+       PrintWriter yaz;
+       Scanner keybord=new Scanner(System.in);
+       Scanner oku;
+       try {
+            if(!dosya.exists()){
+                dosya.createNewFile();
+            }else{
+                System.out.println("dosya zaten mevcut");
+            }
+          yaz=new PrintWriter(new FileOutputStream(dosya,false));
+          for(int i=0;i<3;i++){
+              System.out.println(i+"'ncı öğrencinin ismi ve notu");
+              String ad= keybord.next();
+              int x= keybord.nextInt();
+              yaz.println(ad+" - "+x);
+          }
+          yaz.close();
+          oku=new Scanner(dosya);
+          while(oku.hasNext()){
+              String ad=oku.next();
+              int notu=oku.nextInt();
+              System.out.println(ad+notu);
+              System.out.println();
+          }
+          oku.close();
+       }catch (InputMismatchException e){
+           System.out.println(e);
+       }
+       catch (Exception e){
+           System.out.println(e);
+       }
+    }
+}
+-------------------------------------------------------------------------------
+public class Main {
+    public static void main(String[] args){
+    File dosya=new File("c:\\klasor2\\");
+    Scanner keybord=new Scanner(System.in);
+    try {
+        File dosyalar[]= dosya.listFiles();
+        for(int i=0;i< dosyalar.length;i++){
+            System.out.println(dosyalar[i].getName()+" --> "+dosyalar[i].getAbsolutePath());
+            String a= keybord.nextLine();
+            char b=a.charAt(0);
+            if(b=='e'|| b=='E'){
+                dosyalar[i].delete();
+                System.out.println("dosyanız silinmiştir");
+            }else {
+                System.out.println("dosyanız silinmedi");
+            }
+        }
+    }catch (Exception e){
+        System.out.println(e);
+    }
+
+    }
+}
+----------------------------------------------------------------------------------------
+public class Main {
+    public void yaz(File f){
+        PrintWriter p;
+        Scanner keybord=new Scanner(System.in);
+        try {
+            p=new PrintWriter(f);
+            int t= keybord.nextInt();
+            int enk=t;
+            int toplam=0;
+            for (int i=1;i<10;i++){
+                toplam=toplam+t;
+                p.println(t);
+                t= keybord.nextInt();
+                if(enk>t){
+                    enk=t;
+                }
+            }
+            double ort=toplam/10;
+            System.out.println(enk+"-->>> aralarındaki en küçük sayı");
+            System.out.println(ort);
+            p.close();
+        }catch (Exception e){
+            System.out.println(e+" :istisnası yakalandı");
+        }
+    }
+    public static void main(String[] args) {
+    Main m=new Main();
+    File dosya=new File("c:\\klasor2\\sayı.dat");
+    m.yaz(dosya);
+
+    }
+}
+--------------------------------------------------------------------------------------------
+
+public class Main {
+    public void yaz(){
+    File dosya=new File("c:\\klasor2\\a.text");
+    PrintWriter p;
+    Scanner keybord=new Scanner(System.in);
+    int sayi=0,kelime=0;
+    try {
+        if(!dosya.exists()){
+            dosya.createNewFile();
+        }
+        p=new PrintWriter(new FileOutputStream(dosya,true));
+        for (;;){
+            String s= keybord.nextLine();
+            p.println(s);
+            if (s.equals("EXİT")){
+                System.out.println("girdiğiniz verilerde şu kadar sayı var: "+sayi);
+                System.out.println("girdğiniz verilerde şu kadar String değer vardır: "+kelime);
+                p.close();
+                System.exit(1);
+            }
+            if(s.charAt(0)>='0' && s.charAt(0)<='9'){
+                sayi++;
+            }else{
+                kelime++;
+            }
+        }
+    }catch (Exception e){
+        System.out.println(e+" :istisnası yakalanmıştır");
+    }
+    }
+    public static void main(String[] args) {
+    Main nesne=new Main();
+    nesne.yaz();
+    }
+}
+
+

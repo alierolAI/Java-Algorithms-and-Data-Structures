@@ -1,0 +1,1988 @@
+//kalvyeden girilen sayıların:sıfır gelme istisnası ve tip hatası bulan int değerleri bölmesi
+public class Main {
+    public static void main(String[] args) {
+        for (int i = 0; i < 10; i++) {
+            try {
+                Scanner keybord = new Scanner(System.in);
+                System.out.println("lütfen iki sayı giriniz: ");
+                int x = keybord.nextInt();
+                int y = keybord.nextInt();
+                int a = x / y;
+                System.out.println(a);
+            } catch (ArithmeticException e) {//sıfır'a bölme hatası
+                System.out.println("sıfır girme istisnası yakalandı: " + e);
+            } catch (InputMismatchException e) {//String değer hatası
+                System.out.println("eşleşme sorunu yakalandı: " + e);
+            }
+        }
+-----------------------------------------
+//aynı sorunun do while ile yapılmış hali
+public class Main {
+    public static void main(String[] args) {
+        boolean devam = true;
+        do {
+            try {
+                Scanner keybord = new Scanner(System.in);
+                int a = keybord.nextInt();
+                int b = keybord.nextInt();
+                int sonuc = a / b;
+                System.out.println(sonuc);
+                devam = false;
+            } catch (ArithmeticException e) {
+                System.out.println(e);
+                System.out.println("sıfır ile bölünebilme hatası oluştu lütfen tekrar deneyiniz.");
+            } catch (InputMismatchException e) {
+                System.out.println(e);
+                System.out.println(" tip uyuşmazlığı hatası oluştu lütfen tekrar deneyeniz.");
+            }
+        } while (devam);
+-------------------------------------------------------------------------------------------
+//verilen sayıların:hatası yani istisnası olup olmadığını bulma
+public class Main {
+    public static void main(String[] args) {
+      try {
+          int a=30;int b=0;
+          int c=a/b;
+          System.out.println("cevabımız: "+ c);
+      }catch (ArithmeticException e){
+          System.out.println("yakalanan istisna: "+e);
+      }
+        System.out.println("program sonlandı.");
+---------------------------------------------------------------------------
+*//not:catch ler try içinde eğer üst satırlarda bulursa başka istisnaları kontrol etmez ve ekrana yazar ilk hatayı//*
+//örnek:
+public class Main {
+    public static void main(String[] args) {
+     for(int i=0;i<2;i++) {
+         try {
+             int x = 5 / 0;
+             System.out.println(x);
+             String a = "ali";
+             System.out.println(a.charAt(8));
+         } catch (ArithmeticException e) {
+             System.out.println("istisna bulundu: "+e);
+         }catch (IndexOutOfBoundsException e){
+             System.out.println(e);
+         }
+     }
+//göründüğü gibi ekrana çıkan hata sadece by zero yani aritmetik istisnasını verir String sınrılarını aştığını söylemez
+//istisna bulundu: java.lang.ArithmeticException: / by zero
+//istisna bulundu: java.lang.ArithmeticException: / by zero
+----------------------------------------------------------------------------
+//girilen string değerin karakter yazdırırken sınırları aşma istisnası yakalama kodu
+public class Main {
+    public static void main(String[] args) {
+        try {
+            String a="merhaba dünya";
+            char c=a.charAt(13);
+            System.out.println(c);
+        }catch (IndexOutOfBoundsException e){
+            System.out.println(e+ " =istisnası yakalanmıştır");
+        }
+----------------------------------------------------------------------------
+//burada bir String değerini int e ceviriyoruz ama 'x' den kaynaklı bir sorun oluşuyor ve istisna alıyoruz peki neden?
+//bütün int değerlerinin string değerlere cevirirken herhangi bir sorun ile karşılaşmayız ama bir karaterli
+//Stringi bile int değerine çeviremeyiz o yüzden bu istisnayı alıyoruz
+
+public class Main {
+    public static void main(String[] args) {
+       try {
+           int sayi=Integer.parseInt("123x");
+           System.out.println(sayi);
+       }catch (NumberFormatException e){//
+           System.out.println(e+" =istisnası yakalanmıştır");
+       }
+----------------------------------------------------------------------------
+//sonsuz bir döngüde,kullanıcının dizinin boyut aşımına uğrayabileceği zaman kullanıcıya sürekli doğru değer girmesine
+//koşul bırakan istisna kodu
+public class Main {
+    public static void main(String[] args) {
+        for (; ; ) {
+            int a[] = new int[]{5, 77, 8, 9, 44, 56, 79};
+            int sonuc = 0;
+            try {
+                Scanner keybord=new Scanner(System.in);
+                System.out.println("lütfen dizinin değerini giriniz=");
+                sonuc =a[keybord.nextInt()];
+                System.out.println("istediğininz değer=" +sonuc);
+            } catch (ArrayIndexOutOfBoundsException e) {
+                System.out.println("='girdiğiniz dizi indeksi doğru değil tekrar deneyiniz'");
+            }
+            if(sonuc!=0){
+                break;
+            }
+        }
+---------------------------------------------------------------------------
+//dizi length'inin aşma istisnası
+public class Main {
+    public static void main(String[] args) {
+        int a[]=new int[]{5,77,8,9,47,54};
+        try {
+            a[5]=10;
+            System.out.println(a[5]);
+        }catch (ArrayIndexOutOfBoundsException e){//verilen dizinin sınırlarının aşılması hatası
+            System.out.println("istisna yakalandı: "+e);
+        }
+---------------------------------------------------------------------------
+//şu şekilde hata ayıklıya biliyoruz
+public class Main {
+    public static void main(String[] args) throws Exception {
+    int a[]=new int[]{5,77,11,30,64};
+    a[5]=10;
+        System.out.println(a);
+    }
+------------------------------------------------------------------------------------------------------------------------------------------
+                                    -DOSYA İLE İŞLEMLER-
+//file yani dosya oluşturma ve oluşmuş dosyaya birkaç işlem yaptırma
+public class Main {
+    public static void main(String[] args) {
+        File dosya=new File("deneme.txt");
+       try {
+           if(!dosya.exists()){
+               dosya.createNewFile();
+               System.out.println("istediğiniz dosya oluşturulmuştur");
+           }
+           else{
+               System.out.println("_oluşturmak istediğiniz dosya zaten var ve özellikleri şunlar_");
+               System.out.println("dosya adı= " +dosya.getName());
+               System.out.println("dosya kodu= " +dosya.getPath());
+               System.out.println("dosyanın  tam yolu= "+dosya.getAbsolutePath());
+               System.out.println("dosya mı? "+ dosya.isFile());
+               System.out.println("gizli dosya mı? "+dosya.isHidden());
+               System.out.println("okunabilir mi? "+dosya.canRead());
+               System.out.println("klasör mü? "+ dosya.isDirectory());
+           }
+       }catch (Exception e){
+           System.out.println("istisna oluştu= "+e.getMessage());
+       }
+---------------------------------
+\\yukarıda ifadenin try-catch kullanmadan istisna yakalama yolu
+public class Main {
+    public static void main(String[] args) throws IOException {
+        File dosya=new File("e:\\dosyalar2\\deneme.txt");
+           if(!dosya.exists()) {
+               dosya.createNewFile();
+               System.out.println("istediğiniz dosya oluşturulmuştur");
+           }
+           else{
+               System.out.println("_oluşturmak istediğiniz dosya zaten var ve özellikleri şunlar_");
+               System.out.println("dosya adı= " +dosya.getName());
+               System.out.println("dosya kodu= " +dosya.getPath());
+               System.out.println("dosyanın  tam yolu= "+dosya.getAbsolutePath());
+               System.out.println("dosya mı? "+ dosya.isFile());
+               System.out.println("gizli dosya mı? "+dosya.isHidden());
+               System.out.println("okunabilir mi? "+dosya.canRead());
+               System.out.println("klasör mü? "+ dosya.isDirectory());
+           }
+-------------------------------------------------------------------------------
+//yönlendirdiğimiz klasörde for döngüsü ile birden fazla dosya oluşturma tabiki * IOexpection ile
+public class Main {
+    public static void main(String[] args) {
+        String klasor = "c:\\dosyalar2\\";
+        File dosya;
+        try {
+            for (int i = 0; i < 10; i++) {
+                dosya=new File( klasor+i+".txt");
+                if(!dosya.exists()){
+                    dosya.createNewFile();
+                    System.out.println(dosya.getName()+" isimli dosya oluşturuldu");
+                }
+            }
+        }catch (IOException e){
+            System.out.println("dosya yolu hatası= "+ e.getMessage());
+        }
+-------------------------------------------------------------------------------
+//klasördeki dosyaları listeleme şeklinde diziye atıp okutturma for döngüsü ile
+ public class Main {
+     public static void main(String[] args) {
+         File dosya=new File("c:\\dosyalar2\\");
+         String dosyalar[]= dosya.list();
+         for(int i=0;i< dosyalar.length;i++){
+             System.out.println(dosyalar[i]);
+----------------
+2.yöntem// dosyaların yolunu da yazdırdık
+public class Main {
+    public static void main(String[] args) {
+        File dosya=new File("c:\\dosyalar2\\");
+        File dosyalar[]= dosya.listFiles();
+        for(int i=0;i< dosyalar.length;i++){
+            System.out.println(dosyalar[i].getName()+" --> "+dosyalar[i].getAbsolutePath());
+        }
+--------------------------------------------------------------------------------
+//kullanıcıya sorarak bu dosyayı siliyim mi diyen kod
+public class Main {
+    public static void main(String[] args) {
+        File dosya = new File("c:\\dosyalar2\\");
+        File dosyalar[] = dosya.listFiles();
+        Scanner keybord = new Scanner(System.in);
+        for (int i = 0; i < dosyalar.length; i++) {
+            File d = dosyalar[i];
+            System.out.println(d.getName() + " isimli dosyayı silmek istiyor musun?");
+            char a= keybord.nextLine().charAt(0);
+            if (a =='e'||a='E') {
+               d.delete();
+                System.out.println(d.getName()+" isimli dosyanız silinmiştir");
+            }
+        }
+----------------------------------------------------------------------------------
+//dosyalara printWritter nesnesi ile nasıl yazılır random 10 sayı yazdırdık dosya çıkışına
+public class Main {
+    public static void main(String[] args) {
+        File dosya = new File("sayılar.txt");
+        PrintWriter p;
+        try {
+            if (!dosya.exists()) {
+                dosya.createNewFile();
+                System.out.println("dosya oluşturuldu");
+            } else {
+                System.out.println("dosya mevcut");
+            }
+            p = new PrintWriter(dosya);
+            for (int i = 0; i < 10; i++) {
+                int sayı = (int) (Math.random() * 20);
+                p.println(sayı);
+            }
+            p.close();
+        }catch (FileNotFoundException e){
+            System.out.println(e);
+            System.out.println("dosya bulunamadı:");
+        }
+        catch (IOException e) {
+            System.out.println(e);
+            System.out.println("yol bulunamadı istisnası oluştu");
+        }
+-------------------------------------------------------------------------------------
+///////*****FileOutputStream farkı dosya yaptığınız bütün işlemler kalıcı olur bilgileri üstüne yazabilirsiniz********
+//yukarıdaki aynı örnek tek farkı dosyaya yazdıklarımız koybulmuyor her seferinde üstüne çıktı veriyor
+public class Main {
+    public static void main(String[] args) {
+       File dosya=new File("sayılar2.txt");
+       PrintWriter p;
+       try {
+           if (!dosya.exists()){
+               dosya.createNewFile();
+           }
+           else {
+               System.out.println("dosya zaten var");
+           }
+           p=new PrintWriter(new FileOutputStream(dosya,true));
+           for(int i=0;i<10;i++){
+               int sayı=(int)(Math.random()*20);
+                p.println(sayı);
+           }
+           p.close();
+       }catch (FileNotFoundException e){
+           System.out.println(e);
+           System.out.println("dosya bulunamadı");
+       }
+       catch (IOException e){
+           System.out.println(e);
+           System.out.println("yol bulunamadı istisnası");
+       }
+------------------------------------------------------------------------------------
+//dosya giriş çıkışı ile satırda ve sütünde bulunan değerleri random şekilde dosyaya yazdırma
+public class Main {
+    public static void main(String[] args) {
+        File dosya = new File("sayılar2.txt");
+        PrintWriter p;
+        try {
+            if (!dosya.exists()) {
+                dosya.createNewFile();
+            } else {
+                System.out.println("dosya zaten mevcut");
+            }
+            p = new PrintWriter(new FileOutputStream(dosya, true));
+            for (int i = 0; i < 10; i++) {
+                int sayac = (int) (Math.random() * 7) + 1;
+                for (int j = 0; j < sayac; j++) {
+                int sayı=(int)(Math.random()*20);
+                p.print(sayı+" ");
+                }
+                p.println();
+            }
+            p.close();
+        } catch (IOException e) {
+            System.out.println(e);
+            System.out.println("yolu bulamadı hatası");
+        }
+--------------------------------------------------------------------------------
+//dosyayı Scanner nesnesi ile okuduktan sonra dosyadaki sayıların en küçüğü ve toplamını ve kaç adet olduğunu
+//gösteren kod
+public class Main {
+    public static void main(String[] args) {
+        File dosya = new File("c:\\dosyalar2\\0.txt");
+        Scanner oku;
+        try {
+            oku = new Scanner(dosya);
+            int i = 0, enk = 0, top = 0;
+            while (oku.hasNext()) {
+                int sayi = oku.nextInt();
+                top=top+sayi;
+                if (i == 0) {
+                    enk = sayi;
+                }
+                if (sayi < enk) {
+                    enk = sayi;
+                }
+                System.out.println(sayi+" \t");
+                i++;
+            }
+            oku.close();
+            System.out.println(enk+" en küçük sayı \n"+ top +" ve sayıların toplamı  "+i+" adet sayı var");
+        } catch (FileNotFoundException e) {
+            System.out.println(e);
+            System.out.println("dosya bulunamadı istisnası");
+        }
+-----------------------------------------------------------------------------
+//dosya içindeki satırdaki sayıları yazdıran ve satır toplamını bulan kod
+public class Main {
+    public static void main(String[] args) {
+        File dosya = new File("sayılar2.txt");
+        Scanner oku;
+        try {
+            oku = new Scanner(dosya);
+            while (oku.hasNext()) {
+                String satir = oku.nextLine();
+                String sayilar[]=satir.split(" ");
+                int toplam=0;
+                for(int i=0;i< sayilar.length;i++){
+                    toplam=toplam+Integer.parseInt(sayilar[i]);
+                    System.out.print(" "+sayilar[i]+" ");
+                }
+                System.out.println("\n satır toplamı:"+toplam);
+            }
+            oku.close();
+        } catch (FileNotFoundException e) {
+            System.out.println(e);
+            System.out.println("dosya bulunamadı istisnası");
+        }
+--------------------------------------------------------------------------
+//dosyaya 100 tane ve 100 e kadar limitli random sayılar yazdırma
+ public class Main {
+     public static void main(String[] args) {
+       File dosya=new File("c:\\dosyalar2\\sayılar2.txt");
+       PrintWriter p;
+       try {
+           if(!dosya.exists()){
+               dosya.createNewFile();
+           }else{
+               System.out.println("dosya zaten mevcut");
+           }
+           p=new PrintWriter(new FileOutputStream(dosya,true));
+           for(int i=0;i<100;i++){
+               int sayi=(int)(Math.random()*100)+1;
+               p.println(sayi);
+           }
+           System.out.println("işeminiz tamamlandı");
+           p.close();
+       }catch (IOException e){
+           System.out.println(e);
+           System.out.println("yol bulamama istisnası yakalandı");
+       }
+------------------------------------------------------------------------------------
+//dosya oluşturduk ve bu dosyaya yazdırdığımız random sayılardan en küçük sayıyı bulup yeri iler birlikte ekrana yazdırdık
+public class Main {
+    public static void main(String[] args) {
+        File dosya = new File("sayılar2.txt");
+        PrintWriter P;
+        try {
+            if (!dosya.exists()) {
+                dosya.createNewFile();
+            } else {
+                System.out.println("dosya zaten mevcut");
+            }
+            P = new PrintWriter(new FileOutputStream(dosya, false));
+            Random rnd = new Random();
+            for (int i = 0; i < 50; i++) {
+                int sayi = rnd.nextInt(100);
+                P.println(sayi);
+            }
+            P.close();
+            int y[] = new int[50];
+            Scanner oku = new Scanner(dosya);
+            for (int i = 0; i < 50; i++) {
+                int x = oku.nextInt();
+                System.out.print(x+"\t");
+                y[i] = x;
+            }
+            int ek = y[0];
+            int yeri=0;
+            for (int i = 0; i < y.length; i++) {
+                if (ek >= y[i]) {
+                    ek = y[i];
+                    yeri=i;
+                }
+            }
+            yeri=yeri+1;
+            System.out.println(ek+" =dosyanın içindeki en küçük sayı");
+            System.out.println("bu sayının satır numarası= "+yeri);
+        } catch (IOException e) {
+            System.out.println(e);
+            System.out.println("yol bulunamadı hatası");
+        }
+-----------------------------
+//aynı sorunun 2.çözümü
+public class Main {
+    public static void main(String[] args) {
+        File dosya = new File("sayılar2.txt");
+        PrintWriter P;
+        try {
+            if (!dosya.exists()) {
+                dosya.createNewFile();
+            } else {
+                System.out.println("dosya zaten mevcut");
+            }
+            P = new PrintWriter(new FileOutputStream(dosya, false));
+            Random rnd = new Random();
+            for (int i = 0; i < 50; i++) {
+                int sayi = rnd.nextInt(100);
+                P.println(sayi);
+            }
+            P.close();
+            Scanner oku=new Scanner(dosya);
+            int ek=100,i=0,yeri=0;
+            while(oku.hasNext()){
+            int sayi=oku.nextInt();
+                System.out.print(sayi+"\n");
+              if(i==0){ek=sayi;yeri=i;}
+              if(ek>sayi){ek=sayi; yeri=i;}
+              i++;
+            }
+            System.out.println(" en küçük değer: "+ ek+" \n" );
+            System.out.println(yeri+" bulunduğu satır");
+            oku.close();
+        } catch (IOException e) {
+            System.out.println(e);
+            System.out.println("yol bulunamadı hatası");
+        }
+----------------------------------------------------------------------------------------------------------
+//klavyeden girilen öğrenci,vize ve final değerlerinin ortlamasını alıp eğer 50'nin altındaysa kalan.txt dosyasına
+// veya 50 nin üstünde ise gecen.txt dosyasına yazdıran kod
+public class Main {
+    public static void main(String[] args) {
+        File d1=new File("kalan.txt");
+        File d2=new File("gecen.txt");
+        PrintWriter p1;
+        PrintWriter p2;
+        try {
+            if(!d1.exists()){
+                d1.createNewFile();
+            }if(!d2.exists()){
+                d2.createNewFile();
+            }
+            p1=new PrintWriter(new FileOutputStream(d1,true));
+            p2=new PrintWriter(new FileOutputStream(d2,true));
+            for(int i=0;i<3;i++) {
+                Scanner keybord = new Scanner(System.in);
+                System.out.println("lütfen öğrencinin ismini giriniz");
+                String a = keybord.next();
+                System.out.println("lütfen öğrencinin notlarını giriniz");
+                int vize= keybord.nextInt();
+                int finl= keybord.nextInt();
+                int x=(vize*40)/100;
+                int y=(finl*60)/100;
+                double z=x+y;
+                if (z>50){
+                    p2.println(a+" "+vize+" "+finl+" :"+z);
+                }else{
+                    p1.println(a+" "+vize+" "+finl+" :"+z);
+                }
+            }
+            p1.close();
+            p2.close();
+        }catch (IOException e){
+            System.out.println(e);
+            System.out.println("yol bulunamadı istisnası");
+        }
+------------------------------------------------------------------------------------------
+//random karakterleri 10'arlı sütün 20 satırlık dosya şeklinde yazdırdıktan sonra içindeki sayı karakterlerini tekrar
+//ekrana yazdıran kod
+public class Main {
+    public static void main(String[] args) {
+        File dosya = new File("karakter.txt");
+        PrintWriter p;
+        try {
+            p = new PrintWriter(new FileOutputStream(dosya, false));
+            Random rnd = new Random();
+            if (!dosya.exists()) {
+                dosya.createNewFile();
+                System.out.println("dosyanız oluşturuldu");
+            }
+            for (int i = 1; i <= 200; i++) {
+                char c = (char) (rnd.nextInt(76) + '0');
+                p.print(c + " ");
+                if (i % 10 == 0) {
+                    p.println();
+                }
+            }
+            p.close();
+            Scanner oku = new Scanner(dosya);
+            int i = 0, sayac = 0;
+            while (oku.hasNext()) {
+                String satir = oku.nextLine();
+                String dizi[] = satir.split(" ");
+                for (int j = 0; j < dizi.length; j++) {
+                    if (dizi[j].charAt(0) >= '0' && dizi[j].charAt(0) <= '9') {
+                        System.out.println(dizi[j]);
+                        sayac++;
+                    }
+                }
+                i++;
+            }
+            System.out.println("dosyanızda şu kadar sayı vardır: " + sayac);
+            oku.close();
+        } catch (IOException e) {
+            System.out.println(e);
+            System.out.println("yol bulunamadı hatası");
+        }
+----------------------------------
+//üstteki aynı sorunun satır toplamlarını veren kod
+ while (oku.hasNext()) {
+                String satir = oku.nextLine();
+                String dizi[] = satir.split(" ");
+                for (int j = 0; j < dizi.length; j++) {
+                    if (dizi[j].charAt(0) >= '0' && dizi[j].charAt(0) <= '9') {
+                        System.out.print(dizi[j]+" ");
+                        toplam=toplam+Integer.parseInt(dizi[j]);
+                        sayac++;
+                    }
+                }
+                System.out.println("satır toplamı: "+toplam);
+                System.out.println("");
+                toplam=0;
+            }
+            System.out.println("dosyanızda şu kadar sayı vardır: " + sayac);
+            oku.close();
+-----------------------------------------------------------------------------------------
+//dosyaya 50 adet random yazdıran sayıları okuma nesnesi sayesinde aynı şekilde ekrana yani IDE'ye yazdıran kod
+ public static void main(String[] args) {
+        File dosya = new File("sayılar.txt");
+        PrintWriter p;
+        try {
+            if (!dosya.exists()) {
+                dosya.createNewFile();
+            } else {
+                System.out.println("dosya zaten var.");
+            }
+            p = new PrintWriter(new FileOutputStream(dosya, false));
+            Random rnd = new Random();
+            for (int i = 1; i <= 50; i++) {
+                int x = rnd.nextInt(100);
+                p.print(x + " ");
+                if (i % 10 == 0) {
+                    p.println();
+                }
+            }
+            p.close();
+            int i = 0;
+            Scanner oku = new Scanner(dosya);
+            while (oku.hasNext()) {
+                String satir = oku.nextLine();
+                String x[] = satir.split(" ");
+                for (int j = 0; j < x.length; j++) {
+                    System.out.print(x[j] + " ");
+                    if (j != 0) {
+                        if (j % 9 == 0) {
+                            System.out.println();
+                        }
+                    }
+                }
+                i++;
+            }
+            oku.close();
+        } catch (IOException e) {
+            System.out.println(e);
+            System.out.println("yol bulunamadı hatası.");
+-----------------------------------------------------------------------------------------
+////*****random nesnesi ile rastgele karakter elde etmek için şu kodu kullan
+////***** char b=(char)(rnd.nextInt(74)+'0');
+-----------------------------------------------------------------------------------------
+//rastgele rakamları dosyaya yazdırdıktan sonra arasındaki sayıları ekrana okuttturan ve her satırdaki sayıları toplayan
+//kod her bir satırı 10 ar karater oturttuk.
+public class Main {
+    public static void main(String[] args) {
+        String yol = "karakter.txt";
+        File dosya = new File(yol);
+        PrintWriter p = null;
+        try {
+            p = new PrintWriter(new FileOutputStream(dosya, false));
+            if (!dosya.exists()) {
+                dosya.createNewFile();
+                System.out.println("dosyanız oluşturuldu.");
+            } else {
+                System.out.println("dosya zaten mevcut.");
+            }
+            Random rnd = new Random();
+            for (int i = 1; i <= 100; i++) {
+                char b = (char) (rnd.nextInt(74) + '0');
+                p.print(b + " ");
+                if (i % 10 == 0) {
+                    p.println();
+                }
+            }
+            p.close();
+            int toplam=0,sayac=0,j=1;
+            Scanner oku = new Scanner(dosya);
+            while (oku.hasNext()) {
+                String satir = oku.nextLine();
+                String x[] = satir.split(" ");
+                for (int i = 0; i < x.length; i++) {
+                    if (x[i].charAt(0) >= '0' && x[i].charAt(0) <= '9') {
+                        System.out.print(x[i] + " ");
+                        sayac=sayac+1;
+                        toplam=toplam+Integer.parseInt(x[i]);
+                    }
+                }
+                System.out.println(" "+j+"'ncı satır toplamı= "+toplam);
+                toplam=0;
+                System.out.println();
+                j++;
+            }
+            System.out.println("toplamda şu kadar sayı vardır: "+sayac);
+            oku.close();
+        } catch (IOException e) {
+            System.out.println(e);
+            System.out.println("yol bulunamadı istisnası");
+        }
+---------------------------------------------------------------------------------------
+///////////////////////////////////////  CLASS'LAR İLE İŞLEMLER  ////////////////////////////////////////////////////////////////////////
+//aynı dosyadaki iki class'ın birbiri ile iliİkisi ve ikini classtan nesneleri çağırmak
+//yeni bir class oluşturulurken genelde uyulan sıralama şudur
+1)SINIF ADI
+2)VERİ ALANLARI(DEĞİŞKENLER)
+3)KURUCU METODLAR
+4)DİĞER METODLAR
+----------------------------------
+//iki cember nesnesi oluşturduk ve bu cemberleriin cevresini ve alanını hesapladık bunları ise ekrana yazdırdık
+class cember {  //sınıf adı
+    double r;   //veri alanı(değişken)
+    cember() {   //parametresiz kurucu metod
+        r = 4.0;}
+    cember(double a) {   //parametreli kurucu metot--
+        r = a;}
+    double alanhesapla() {  //normal metod geri döndüren
+        return Math.PI * r * r;}
+    double cevrehesapla() {   //normal metod
+        return 2 * Math.PI * r;}
+}
+public class Main {
+    public static void main(String[] args) {
+        cember d1 = new cember();
+        cember d2 = new cember(2.8);
+        System.out.println("birinci cemberin yarıcapı: "+d1.r);
+        System.out.println("birinci cemberin cevresi: "+ d1.cevrehesapla());
+        System.out.println("birinci cemberin alanı: "+d1.alanhesapla());
+        System.out.println("//////////////////");
+
+        System.out.println("ikinci cemberin yarıcapı: "+d2.r);
+        System.out.println("ikinci cemberin cevresi: "+d2.cevrehesapla());
+        System.out.println("ikinci cemberin alanı: "+d2.alanhesapla());
+---------------------------------------------------------------------------
+-------------------classlar arası bağlantı ve kurucu metodların işleme özellikleri ile alakalı örnekler---------------------------------------
+//kurucu metod üzerinden gönderilen parametreler ile işlem yapılıp öğrencinin gecip gecmediğinin söyleyen kod
+class ogrenci {
+    int no;
+    String isim;
+    int v, f;
+    ogrenci(int numara, String ad, int vize, int fina) {
+        no = numara;
+        isim = ad;
+        v = vize;
+        f = fina;
+    }
+    double ogrenciort() {
+        return v * 0.4 + f * 0.6;
+    }
+    String gecme_durumu() {
+        if (ogrenciort() >= 50) {
+            return "geçti";
+        } else {
+            return "kaldı";
+        }
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        ogrenci o = new ogrenci(225260109, "Ali", 55, 45);
+        System.out.println(" /öğgrnecinin durumu*");
+        System.out.print(" /öğrencinin numarası: "+o.no);
+        System.out.print(" /öğrencinin adı: "+o.isim);
+        System.out.println(" /öğrencinin notları: "+o.v+"-"+o.f);
+        System.out.print(" /öğrencinin ortalaması: "+o.ogrenciort());
+        System.out.print(" /öğgrencini gecme durumu: "+o.gecme_durumu());
+----------------------------------------------------------------------------
+//parametreden veya parametresiz gelen dikdörtgenlerin alan cevre ve kare mi sorularını cevaplayna kod
+class dikdortgen {
+    int a, b;
+    dikdortgen() {
+        a = 1;
+        b=1;
+    }
+    dikdortgen(int e, int f) {
+        a = e;
+        b = f;
+    }
+    int dikdortgen_alan() {
+        return a * b;
+    }
+    int dikdortgen_cevre() {
+        return (2 * a) + (2 * b);
+    }
+    boolean kare_mi() {
+        if (a != 0) {
+            if (a == b) {
+                return true;
+            } else {
+                return false;
+            }
+        } else {
+            return false;
+        }
+    }
+    void yolla() {
+        System.out.println("kenarları: " + a + "\t" + b + "\t  alanı: " + dikdortgen_alan() + "\t  cevresi:" + dikdortgen_cevre() + "\t kare mi: " + kare_mi());
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        dikdortgen d1 = new dikdortgen();
+        dikdortgen d2 = new dikdortgen(5, 8);
+        d1.yolla();
+        d2.yolla();
+---------------------------------------------------------------------
+//kurucu metoda parametreden gelen sayının  tek mi  veya faktöriyelinin yazdıran classlar arası işlemler yaptıran kod.
+ class sayılar {
+          int sayi;
+          sayılar(int a) {
+              sayi = a;
+          }
+          boolean tek_mi() {
+              if (sayi % 2 == 1) {
+                  return true;
+              } else {
+                  return false;
+              }
+          }
+          int faktoriyel() {
+              int f = 1;
+              for (int i = 1; i <= sayi; i++) {
+                  f = f * i;
+              }
+              return f;
+          }
+      }
+  public class Main {
+      public static void main(String[] args) {
+          sayılar s1=new sayılar(5);
+          System.out.println("girdiğiniz sayı tek mi: "+s1.tek_mi());
+          System.out.println("girdiğiniz sayının faktöriyelini heesaplama: "+s1.faktoriyel());
+          s1.sayi=4;
+          System.out.println("girdiğiniz sayı tek mi: "+s1.tek_mi());
+          System.out.println("girdiğiniz sayının faktöriyelini heesaplama: "+s1.faktoriyel());
+--------------------------------------------------------------------------
+//iki nesnenin ne olduğunu ve alanlarının biribirne oranlarını hangisinin daha büyük olduğunu söyleyen kod.
+class dikdortgen{
+        double a;
+        double b;
+        dikdortgen(){
+            a=5.0;
+            b=a;
+        }
+        dikdortgen(double c,double f){
+            a=c;
+            b=f;
+        }
+        double dikdortgen_alan(){
+            return a*b;
+        }
+        double dikdortgen_cevre(){
+            return 2*(a+b);
+        }
+        boolean kare_mi(){
+           if(a==b) {return true;}
+           else{return false;}
+        }
+        void yolla() {
+            if (a != 0 && b != 0) {
+                if (kare_mi() == true) {
+                    System.out.println("yolladığınız veriler bir kareye aitdir dikdörtgen değildir." + a + "==" + b);
+                    System.out.println("bu karenin alanı ise: " + dikdortgen_alan());
+                    System.out.println("bu karenin cevresi ise: " + dikdortgen_cevre());
+                } else {
+                    System.out.println("yolladığınız veriler bir dikdörtgendir ve bu dikdörtgenin özellikleri şunlar. ");
+                    System.out.println("dikdörtgenin köşeleri: " + a + "/" + b + " dikdörtgenin alanı: " + dikdortgen_alan() + " dikdörtgenin cevresi: " + dikdortgen_cevre());
+                }
+            }else{
+                System.out.println("girdiğiniz verilerde sıfır değerine rastladık bir yanlışlık olmalı lütfen tekrar giriniz");
+            }
+        }
+    }
+public class Main {
+    public static void main(String[] args) {
+        dikdortgen d1=new dikdortgen();
+        dikdortgen d2=new dikdortgen(8.2,3.6);
+        System.out.println("1.cisim-------");
+        d1.yolla();
+        System.out.println("2.cisim------- ");
+        d2.yolla();
+        System.out.println("-----------");
+        if(d1.dikdortgen_alan()>=d2.dikdortgen_alan()){
+            System.out.println("yolladığınız birinci değerin yüzey alanı ikinci cismin yüzey alanından daha büyüktür");
+        }else{
+            System.out.println("yolladığınız ikinci cisim verilerinin karşılaştırdığımız zaman birinci cisimden daha büyük olduğunu gözlemlemiş oluyorum bilginize");
+        }
+---------------------------------------------------------------------------------------
+//kurucu metod sayesinde iki nesne öğrencisi oluşturup üzerine bir de static bir değişken attadık.
+class ogrenciler{
+    static int id=0;
+    String ad;
+    String soyad;
+    public ogrenciler(String a,String b){
+        id=id+1;
+        ad=a;
+        soyad=b;
+    }
+    void yolla(){
+        System.out.println("öğrencinin adı: "+ad+"\t"+soyad+" öğrencinin id'si: "+id);
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        ogrenciler ogr=new ogrenciler("Ali","Erol");
+        ogr.yolla();
+        System.out.println();
+        ogrenciler ogr2=new ogrenciler("Ayşe","Kulin");
+        ogr2.yolla();
+------------------------------------------------------------------------------------------
+//temel değişkenler ve referans değişkenleri arasındaki fark ve nesne tabanlı yazılımın mantığı burada
+class dikdortgen{
+    int a;
+    int b;
+    dikdortgen(){
+        a=1;
+        b=1;
+    }
+    dikdortgen(int x,int y){
+        a=x;
+        b=y;
+    }
+    double alanHesap(){
+        return a*b;
+    }
+    double cevreHesap(){
+        return 2*(a+b);
+    }
+    boolean kare_mi(){
+        if(a==b)
+            return true;
+        else
+            return false;
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        dikdortgen d1=new dikdortgen();
+        dikdortgen d2=new dikdortgen(5,6);
+        System.out.println(d1.a+","+d1.b);
+        System.out.println(d2.a+","+d2.b);
+        d1=d2;
+        System.out.println("//////////////////");
+        System.out.println(d1.a+","+d1.b);
+        System.out.println(d2.a+","+d2.b);
+        d2.a=8;
+        System.out.println(d1.a+","+d1.b);
+        System.out.println(d2.a+","+d2.b);
+----------------------------------------------------------------------------------
+//DENEY//
+class ogrenci{
+   static int x=7;
+   int y=21;
+}
+public class Main {
+    int i=5;
+    static int k=9;
+    public static void main(String[] args) {
+        System.out.println("aynı klass içinceki statik k'nın değeri: "+k+" (direk geliyor çağırması kolay)");
+        Main c1=new Main();
+        System.out.println("farklı bir class daki statik olan x'in değeri: "+ogrenci.x+" (çağırması kolay sınıf ismi + değişkenin ismi)");
+        System.out.println("aynı class içindeki statik olmayan i 'nin değerini nesne türeterek yazdık: "+c1.i+" (çağırması zor aynı class içinde olmasına reğmen nesne türetmek zorunda kaldık)");
+        ogrenci o1=new ogrenci();
+        System.out.println("başka bır sınıftaki statik olmayan değeri nesne türeterek yazdık: "+o1.y+" (çağırması zor)");
+----------------------------------------------------------------------------------------
+//kullanıcının vücut indeksinin hesaplayan kod
+class kisi{
+    double kilo;
+    double boy;
+    String ad;
+     int yas;
+    kisi(String a,double kil,double bo,int _yas){
+        ad=a;
+        kilo=kil;
+        boy=bo;
+        yas=_yas;
+    }
+    double vki_hesap(){
+        double a= kilo/(boy*boy);
+        return a;
+    }
+    void sonuc(){
+      if(vki_hesap()<=18.5){
+          System.out.println("kullanıcı ideal kilonun altındadır");
+      }
+      if(vki_hesap()>18.5 && vki_hesap()<=24.9){
+          System.out.println("kullanıcı ideal kilodadır.");
+      }if(vki_hesap()>24.9 && vki_hesap()<=29.9){
+            System.out.println("ideal kilonun üstünde.");
+        }
+       if(vki_hesap()>=30 && vki_hesap()<=39.9){
+           System.out.println("kullanıcı ideal kilonun çok üstünde obez");
+       }
+       if(vki_hesap()>=40){
+           System.out.println("kullanıcı İdeal kilonun çok üstünde (morbid obez)");
+       }
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+    kisi k1=new kisi("ali",87.5,1.85,23);
+    kisi k2=new kisi("hatiçe",88,1.65,49);
+        System.out.println("isim: "+k1.ad+"/ yaşı: "+k1.yas+"/ boyu: "+k1.boy+"/ kilosu: "+k1.kilo);
+        System.out.println("kişinin vücut indeksi: "+k1.vki_hesap());
+        System.out.println("ait olduğunu katagori ise");
+        k1.sonuc();
+        System.out.println("----------------------------------");
+        System.out.println("isim: "+k2.ad+"/ yaşı: "+k2.yas+"/ boyu: "+k2.boy+"/ kilosu: "+k2.kilo);
+        System.out.println("kişinin vücut indeksi: "+k2.vki_hesap());
+        System.out.println("ait olduğunu katagori ise");
+        k2.sonuc();
+    }
+-------------------------------------------------
+2.yöntem
+//kisi[] dizi=new kisi[3]; class ismini kullanarak dizi oluşturulabiliyorrrrr.
+//döngülerin içinde bir nesne oluşturmak yeterli olabiliyor her seferinde hafızadaki yerini değiştirebiliyoruz.
+class kisi{
+    double kilo;
+    double boy;
+    String ad;
+     int yas;
+    kisi(String a,double kil,double bo,int _yas){
+        ad=a;
+        kilo=kil;
+        boy=bo;
+        yas=_yas;
+    }
+    double vki_hesap(){
+        double a= kilo/(boy*boy);
+        return a;
+    }
+    void sonuc(){
+      if(vki_hesap()<=18.5){
+          System.out.println("kullanıcı ideal kilonun altındadır");
+      }
+      if(vki_hesap()>18.5 && vki_hesap()<=24.9){
+          System.out.println("kullanıcı ideal kilodadır.");
+      }if(vki_hesap()>24.9 && vki_hesap()<=29.9){
+            System.out.println("ideal kilonun üstünde.");
+        }
+       if(vki_hesap()>=30 && vki_hesap()<=39.9){
+           System.out.println("kullanıcı ideal kilonun çok üstünde obez");
+       }
+       if(vki_hesap()>=40){
+           System.out.println("kullanıcı İdeal kilonun çok üstünde (morbid obez)");
+       }
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+       Scanner keybord=new Scanner(System.in);
+       kisi[] dizi=new kisi[3];
+       for(int i=0;i<3;i++){
+           String isim= keybord.next();
+           double kilo= keybord.nextDouble();
+           double boy= keybord.nextDouble();
+           int yas= keybord.nextInt();
+           dizi[i]=new kisi(isim,kilo,boy,yas);
+       }
+        for(int i=0;i< dizi.length;i++){
+            System.out.println(dizi[i].ad+" indeksi:  "+dizi[i].vki_hesap()+" : ");
+            dizi[i].sonuc();
+        }
+-----------------------------------------------------------------------------------------
+//private kullanmanın daha doğru olduğunu ve private nasıl kullanmamız gerektiğine dair örnek
+class cember{
+    private double r;
+    private static int nesnesay=0;
+    public cember(){
+        r=1.0;
+        nesnesay++;
+    }
+    public cember(double nr){
+        r=nr;
+        nesnesay++;
+    }
+    public double setr(double nr){
+        if (nr<0) return r=0.0;
+        else return r=nr;
+    }
+    double getALAN(){
+        return Math.PI*r*r;
+    }
+    double getR(){
+        return r;
+    }
+    int getNesnesay(){
+        return nesnesay;
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+    cember c1=new cember();
+        System.out.println(c1.getR());
+        System.out.println("birinci cemberin alanı:  "+c1.getALAN());
+        System.out.println("totel nesne sayısı: "+c1.getNesnesay());
+        cember c2=new cember(2.4);
+        System.out.println(c2.getR());
+        System.out.println("ikinci cemberin alanı:  "+c2.getALAN());
+        System.out.println("totel nesne sayısı: "+c1.getNesnesay());
+        cember c3=new cember(1.9);
+        System.out.println("üçüncü cemberin alanı: "+c3.getALAN());
+        System.out.println("totel nesne sayısı: "+c1.getNesnesay());
+        c1.setr(2.4);
+        System.out.println(c1.getR());
+        System.out.println("birinci cemberin alanı:  "+c1.getALAN());
+-----------------------------------------------------------------------------------
+*******////Nesne alan metodlar ile öğrencinin geçip gecmediği gösteren kod
+class ogrenci{
+    int numarası;
+    String adi;
+    int vize;
+    int genel;
+    public ogrenci(int _no,String _adi,int _vize,int _genel){
+        numarası=_no;
+        adi=_adi;
+        vize=_vize;
+        genel=_genel;
+    }
+    public double ogrenciort(){
+        return vize*0.4+genel*0.6;
+    }
+}
+public class Main {
+    static String durumu(ogrenci o1){
+        if(o1.ogrenciort()>=50) return "geçti.";
+        else return "kaldı.";
+    }
+    public static void main(String[] args) {
+       ogrenci o1=new ogrenci(1,"ali",40,50);
+        System.out.println(o1.adi+"\t adlı öğrencimiz ortalaması: "+o1.ogrenciort());
+        System.out.println("öğrencimizin durumu: "+durumu(o1));
+------------------------------------------------------------------------------
+//banka uygulaması
+class kisi {
+    public int miktar;
+    public String isim;
+    public kisi(int _miktar, String _isim) {
+        miktar = _miktar;
+        isim = _isim;
+    }
+    public String paraCekme(int bakiye) {
+        if (bakiye <= miktar){
+            miktar-=bakiye;
+            return "bakiyenizin durumu elverişli paranız hazırlanıyor.";}
+        else return "üzgünüz yeterli bakiye yok.";
+    }
+    public void paraYatirma(int bakiye) {
+        System.out.println("yatırdığınız para hesabınıza atılmıştır");
+        miktar += bakiye;
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        kisi k1 = new kisi(200, "ali");
+        System.out.println(k1.miktar);
+        System.out.println(k1.paraCekme(300));
+        k1.paraYatirma(100);
+        System.out.println(k1.miktar);
+        System.out.println(k1.paraCekme(300));
+        System.out.println(k1.miktar);
+--------------------------------------------------------------------------
+//birden fazla kurucu ve metodlar ile sayıların asllığı olsun sayılara kadar olan tüm asallar olsun hepsinin
+//yazdıran bir kod.
+class asal{
+    private int asal;
+    public asal(){
+        asal=2;
+    }
+    public asal(int _asal){
+        asal=_asal;
+    }
+    public int getasal(){
+        return asal;
+    }
+    public boolean asalMi(){
+        for (int i=2;i<asal;i++){
+            if(asal%i==0){return false;}
+        }
+        return true;
+    }
+    boolean karsilastir(int b){
+        if(asal==b){return true;}
+        {return false;}
+    }
+    static boolean asalMi(int x){
+        for (int i=2;i<=Math.sqrt(x);i++){
+            if(x%i==0) return false;
+        }
+        return true;
+    }
+    static int asalSayisi(int x){
+        int toplam=0;
+        for (int i=2;i<=x;i++){
+            if(asalMi(i)==true){
+                toplam++;
+                System.out.print(i+"  ");
+            }
+        }
+        return toplam;
+    }
+     static int [] listeleme(int x){
+            int []liste=new int[x];
+            int k=0;
+            for (int i=2;i<x;i++){
+                if(asalMi(i)==true){
+                    liste[k]=i;
+                    k++;
+                }
+            }
+            return liste;
+        }
+}
+public class Main {
+    public static void main(String[] args) {
+        asal a1=new asal(11);
+        System.out.println("11 sayısı dahil 11'e kadar ki tüm asallar şunlardır: ");
+        System.out.println(asal.asalSayisi(a1.getasal()));
+        int a[]=asal.listeleme(100);
+        for (int i=0;i<a.length;i++){
+********if(a[i]==0){ break;}************
+            if(a1.asalMi(a[i])==true) {
+                System.out.print(a[i] + " \t ");
+            }
+        }
+-----------------------------------------------------------------------
+SINIFLARIN TEKRARDAN KULLANILMASININ İKİ YOLU VARDIR
+//1.yol)composition(kompozisyon) bir sınıfın diğer sınıfta nesne veya değişken olarak kullanılması olayıdır
+//ÖRN
+class kitap{
+    public String kitap;
+    public String yazar;
+    public kitap(String _kitap,String _yazar){
+        kitap=_kitap;
+        yazar=_yazar;
+    }
+}
+class kutuphane{
+    public kitap ktplar[];
+    int indis=0;
+    public kutuphane(int k){
+        ktplar=new kitap[k];
+    }
+    public void kitap_ekle(kitap a){
+        if(indis<ktplar.length){
+            ktplar[indis]=a;
+            indis++;
+        }
+    }
+    public void goster(){
+        for(int i=0;i<indis;i++){
+            System.out.println(ktplar[i].kitap+"\t  yazarı: "+ktplar[i].yazar);
+        }
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        kitap k1=new kitap("mutlu olma sanatı","bertrand russel");
+        kutuphane kutuphne=new kutuphane(3);
+        kutuphne.kitap_ekle(k1);
+        kitap k2=new kitap("Harry Potter","j.k.rowling");
+        kutuphne.kitap_ekle(k2);
+        kutuphne.goster();
+        kitap k3=new kitap("düşünmenin gücü","antonia");
+        kutuphne.kitap_ekle(k3);
+        kutuphne.goster();
+-----------------------------------------------------------------------
+//2.yol ise kalıtımdır kalıtımda classlar birbirine sahiplik uygular.birbirine bağlanırlar.
+//classlar da bağlanan alt sınıf olur iken bağlattıran sınıf ise sınıf üst sınıf olur ve altsınıf üstsınıfın
+//private olmayan herşeyini kullanabilir(değişkenler ,metodlar).
+// kalıtımın çalışma prensi,bire bir örnek:
+class A{
+    int i;
+    int j;
+    void showij(){
+        System.out.println("i'nin değeri: "+i);
+        System.out.println("j'nin değeri: "+j);
+    }
+}
+class B extends A {
+    int k;
+    void showk() {
+        System.out.println("k'nın değeri: " + k);
+    }
+    void sum() {
+        System.out.println("i+j+k'nın değeri: " + (i + j + k));
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        A ustnesne=new A();
+        System.out.println("A üst nesnesinin değerleri");
+        ustnesne.i=5;
+        ustnesne.j=10;
+        ustnesne.showij();
+        B altnesne=new B();
+        System.out.println("B alt nesnesinin değerleri b classının içinde i  ve j olmamasına rağmen kullanabiliyoruz.");
+        altnesne.i=15;
+        altnesne.j=20;
+        altnesne.k=35;
+        altnesne.showij();
+        altnesne.showk();
+        altnesne.sum();
+----------------------------------------------------------------------------------
+//iki sınıfı bir sınıfın altsınfı yaptık, cember ve dikdörtgen sınıflarını geometrik sınıfına bağladık ve
+//geometrik sınıfının hem değişkenlerinin hemde kurucu metod(super) sayesinde içeriden atama yaptık değişkenlere tabiki
+//burada asıl rol oynayan karakter *SUPER* ifadesiydi.super ifadesi üst sınıfın kurucusunu çağırır.
+//super anahtar kelimesi sadece kurucu metodu değil normal metodlarıda kullanır.
+ class geometriknesne{
+     String renk;
+     boolean dolumu;
+    public geometriknesne(String _rengi,boolean dolu_mu){
+         renk=_rengi;
+         dolumu=dolu_mu;
+     }
+     public String getRenk(){
+         return renk;
+     }
+     public boolean getdolumu(){
+         return dolumu;
+     }
+ }
+ class dikdortgen extends geometriknesne{
+     double a,b;
+     public dikdortgen(double _a,double _b,String _renk,boolean _dolumu){
+         super(_renk,_dolumu);
+         a=_a;
+         b=_b;
+     }
+     double getalan(){
+         return a*b;
+     }
+ }
+ class cember extends geometriknesne{
+     double r;
+     public cember(double _r,String _rangi,boolean _dolumu){
+         super(_rangi,_dolumu);
+         r=_r;
+     }
+     double getalan(){
+         return Math.PI*r*r;
+     }
+ }
+ public class Main {
+     public static void main(String[] args) {
+     cember c1=new cember(1.5,"kırmızı",true);
+         System.out.println("cemberin özellikleri:");
+         System.out.println(c1.r+"/ "+c1.getRenk()+"/ "+c1.getdolumu()+"/ "+c1.getalan());
+     dikdortgen d1=new dikdortgen(1.8,2.2,"mavi",true);
+         System.out.println("dikdörtgenlerin özellikleri:");
+         System.out.println(d1.a+" /kısa kenar/ "+d1.b+" /uzun kenar/ "+d1.getRenk()+"/ "+d1.getdolumu()+"/ "+d1.getalan());
+     geometriknesne g1=new geometriknesne("pembe",false);
+         System.out.println("geometrik nesnenin özellikleri:");
+         System.out.println(g1.getRenk()+"/ "+g1.dolumu);
+----------------------------------------------------------------------------------
+//kalıtım bağlantısının oluşma sırısını veren bir örnek:
+class kisi{
+    int x;
+     public kisi(int _x){
+        System.out.println("1.görev");
+        x=_x;
+    }
+}
+class isci extends kisi{
+    public isci(int _x){
+        this("2. görev",0);
+        System.out.println("3.görev");
+    }
+     public isci(String s,int _x){
+        super(5);
+        System.out.println(s);
+    }
+}
+class fakulte extends isci{
+
+   public fakulte(int x){
+       super(x);
+       System.out.println("4. görev");
+    }
+}
+
+
+public class Main {
+    public static void main(String[] args) {
+    fakulte f1=new fakulte(5);
+------------------------------------------------------------------------------
+//super ifadesi kurucu metodları çağırdığı gibi normal metodlarıda cağırır
+class arac{
+    int makshız=180;
+    void hizi(){
+        System.out.println("aracaın max hızı: "+makshız);
+    }
+}
+class araba extends arac{
+    int _makshız=220;
+    void arachızı(){
+        System.out.println("aracın max hızı: "+_makshız);
+        System.out.println("aracın max hızı: "+super.makshız);
+        super.hizi();
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+    araba a1=new araba();
+    a1.arachızı();
+--------------------------------------------------------------------------------
+//@override sistemi kalıtım ile alakalı bir sistemdir üst sınıftan aldığınız bir metodu içindeki işlemleri
+//değiştirip tekrardan sadece o metod içerisinde kullanabilirsiniz bu durum üst sınıfı etkilemez.
+class calisan{
+    public static int taban=10000;
+    public int ucret(){
+        return taban;
+    }
+}
+class yonetici extends calisan{
+     @Override
+    public int ucret(){
+        return taban+2000;
+    }
+}
+class katip extends calisan{
+    @Override
+    public int ucret() {
+        return taban+5000;
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        System.out.println(calisan.taban);
+        katip k1=new katip();
+        System.out.println(k1.ucret());
+        yonetici y1=new yonetici();
+        System.out.println(y1.ucret());
+        System.out.println(calisan.taban);
+        calisan c1=new calisan();
+        System.out.println(c1.ucret());
+-------------------------------------------------------------------
+//overloading overriden farklıdır overloading de üstnesneden aldığın metodun verilerini değiştirerek
+//aynı işlemin değil farklı bir işlemi yaptırmak istediğin noktada overloading ki kullanırsın.
+//override örneği
+class ogrenciotomasyon{
+    String isim;
+    int v,f;
+    public ogrenciotomasyon(String _isim,int _v,int _f){
+        isim=_isim;
+        v=_v;
+        f=_f;
+    }
+    double orthesap(){
+        return v*0.4+f*0.6;
+    }
+}
+class otomasyonv1 extends ogrenciotomasyon{
+    int proje;
+    public otomasyonv1(String _isim,int v,int f,int _proje){
+        super(_isim,v,f);
+        proje=_proje;
+        System.out.println("üst nesnein orthesabı: "+super.orthesap());
+    }
+    double orthesap(){
+    return v*0.4+f*0.5+proje*0.2;
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+    otomasyonv1 o1=new otomasyonv1("ali",70,20,30);
+        System.out.println(o1.orthesap());
+-----------------------------------------------------------------------------------
+class A{
+    void p(double i){
+        System.out.println(i*2);
+    }
+}
+class B extends A{
+    void p(int i){
+        System.out.println(i);
+    }
+    void p(double i,int j){
+        System.out.println(i+"/ "+j);
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+    B b1=new B();
+    b1.p(5.1);
+    b1.p(5);
+    b1.p(5.1,2);
+------------------------------------------------------------------------
+//toString() biz class içerisinden oluşturduğumuz nesneyi ekrana yazmaya kaldığımızda ne yazması gerektiğini
+//söyleyen bir metod
+class B extends A{
+    void p(int i){
+        System.out.println(i);
+    }
+    void p(double i,int j){
+        System.out.println(i+"/ "+j);
+    }
+    public String toString(){
+        return "naber lan";
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+    B b1=new B();
+    System.out.println(b1);
+--------------------------------------------------------------------
+//polimorfizime örnek
+//sekil sınıfından alt sınıfları oluşturduk ve bunun birlikte alt sınıfları üst sınıf haline getirebildik
+//atama yaparak.
+class sekil {
+    double a, b;
+    public sekil(double _a, double _b) {
+        a = _a;
+        b = _b;
+    }
+    double alan() {
+        System.out.println("herhangi bir veri bulunamadığı için alan hesaplanamadı.");
+        return 0;
+    }
+}
+class dikdortgen extends sekil {
+    public dikdortgen(double a, double b) {
+        super(a, b);
+    }
+    double alan() {
+        System.out.println("dikdörtgenin alanı: ");
+        return a * b;
+    }
+}
+class ucgen extends sekil {
+    public ucgen(double a1, double a2) {
+        super(a1, a2);
+    }
+    double alan() {
+        System.out.println("ucegnin alanı: ");
+        return a * b / 2;
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        sekil s1 = new sekil(2, 3);
+        System.out.println(s1.alan());
+        ucgen u1 = new ucgen(5, 4);
+        s1 = u1;
+        System.out.println(s1.alan());
+        dikdortgen d1 = new dikdortgen(7, 8);
+        s1 = d1;
+        System.out.println(s1.alan());
+---------------------------------------------------------------------------
+//bir sınıfta soyut metod var ise o sınıf da soyut sınıftır
+//soyut sınıflara örnek.
+abstract class A{
+    int x;
+    abstract void m1();
+    void m2(){
+        System.out.println("selam");
+    }
+}
+class B extends A{
+    @Override
+    void m1() {
+        System.out.println("naber lan");
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+    B b=new B();
+        System.out.println(b.x);
+        b.m1();
+        b.m2();
+-------------------------------------------------------------------------
+//soyut classların nesnesini oluşturamazsın. soyut metodu olan her class soyut bir classdır.
+//bir sınıfı ve metodu soyutlaştıran anahtar kelime (abstract) ifadesidir.
+//abstract içeren class'ın içindeki her metod soyut olacak diye bir koşul yoktur.ama en az bir tane soyut sınıf vardır
+abstract class sekil{
+    double a,b;
+    public sekil(double _a,double _b){
+        a=_a;
+        b=_b;
+    }
+    abstract double alan();
+}
+class dikdörtgen extends sekil{
+    public dikdörtgen(double a_,double b_){
+        super(a_,b_);
+    }
+    @Override
+    double alan() {
+        return a*b;
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+    dikdörtgen d=new dikdörtgen(2.5,4.1);
+    System.out.println(d.alan());
+--------------------------------------------------------------------------
+//arayüz (implement)
+//interface yani arayüzler classlar gibi değildir yani class değildir soyut metodlardan oluşan ve değişkenlerden oluşan
+//yani demek istediğim gövdesi olmayan (Örnk:void topla();) sadece onu bağlayan (bunada implements("classlarda kullanılan extends'in yerini alıyor")deniyor)
+//class bu metodu kendi içerisinde override ederek nasıl kullanacağını söylüyor.
+//arayüzü kullanmamızın amacı iki sınıftan extends edemiyor iken classlar ama arayüxzlerden birden fazla implements edebiliyor.*******
+//örnek:
+interface arayuz1{
+    void topla(int a,int b);
+    void hacim(int a,int b,int c);
+}
+interface arayuz2{
+    public static final int fiyat=1250;
+    public static final int sayac=5;
+}
+class deneme implements arayuz1,arayuz2{
+    @Override
+    public void topla(int a, int b) {
+        System.out.println("a+b nin sonucu: "+(a+b));
+    }
+    @Override
+    public void hacim(int a, int b, int c) {
+        System.out.println("a+b+c'nin hacmi: "+(a+b+c));
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+    deneme d=new deneme();
+    d.topla(2,3);
+    d.hacim(3,4,5);
+        System.out.println(deneme.fiyat);
+        System.out.println(deneme.sayac);
+----------------------------------------------------------------------------------
+//arayüzden implements eden bir class eğer soyut interfacein içindeki soyut metodu doldurmazsa class abstraca dönüşür.
+//ve arayüzlerde kendileri arasında miras alabilirler ve bunu extends ile yaparlar
+//*üstarayüz+altarayüz(extends)* ile olurken *arayüz+class(implements)* olur.
+interface A{
+    void meth1();
+    void meth2();
+}
+interface B extends A{
+    void meth3();
+    }
+class deneme implements B{
+    @Override
+    public void meth1() {
+        System.out.println("math.1");
+    }
+    @Override
+    public void meth2() {
+        System.out.println("math.2");
+    }
+    @Override
+    public void meth3() {
+        System.out.println("math.3");
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+    deneme d=new deneme();
+    d.meth1();
+    d.meth2();
+    d.meth3();
+-------------------------------------------------------------------------
+//interface ve classlar arası bağlantıyı gösteren kod:
+interface sekil{
+    void ciz();
+    double alan();
+}
+class dikdortgen implements sekil{
+    double a,b;
+     public dikdortgen(double _a,double _b){
+         a=_a;
+         b=_b;
+     }
+    @Override
+    public void ciz() {
+        System.out.println("çizilmiştir.");
+    }
+    @Override
+    public double alan() {
+        return a*b;
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+    dikdortgen d=new dikdortgen(4,1.2);
+    d.ciz();
+        System.out.println(d.alan());
+---------------------------------------------------------------------------
+//
+abstract class Hesap{
+    protected double bakiye;
+    protected int islem;
+    public Hesap(double _bakiye,int _islem){
+        bakiye=_bakiye;
+        islem=_islem;
+    }
+    public void paraCekme(double miktar){
+        bakiye=bakiye-miktar;
+        islem++;
+    }
+     public void paraYatirma(double miktar){
+    bakiye=bakiye+miktar;
+        islem++;
+    }
+    public double getBakiye(){
+        return bakiye;
+    }
+    public void hesapozeti(){
+        hesapozetiguncel();
+        String isim=(getClass()).getName();
+        System.out.println("islem: "+islem+" bakiye: "+bakiye+" isim: "+isim);
+        islem=0;
+    }
+     public abstract void hesapozetiguncel();
+}
+class A extends Hesap {
+     public final double a_fee=5.00;
+    public A(double _a, int _b) {
+        super(_a, _b);
+    }
+    @Override
+    public void hesapozetiguncel() {
+        paraCekme(a_fee);
+    }
+}
+    public class Main {
+    public static void main(String[] args) {
+    A nesne1=new A(198.9,0);
+        System.out.println(nesne1.getBakiye());
+        nesne1.hesapozeti();
+        nesne1.paraYatirma(24.5);
+        System.out.println(nesne1.getBakiye());
+--------------------------------------------------------------------------------
+//dosyaya rastgele 20 tane sayı yazdırdıktan sonra bu sayılar tekrar okutturup tek_mi && çift_mi sistemine göre
+//iki farklı dosyalara yazdırdık.
+public class Main {
+    public static void main(String[] args) {
+        File dosya = new File("sayılar.txt");
+        File dosya2=new File("tek_Sayılar.txt");
+        File dosya3=new File("çift_sayılar.txt");
+        PrintWriter p;
+        PrintWriter p2;
+        PrintWriter p3;
+        try {
+            if (!dosya.exists()) {
+                dosya.createNewFile();
+                dosya2.createNewFile();
+                dosya3.createNewFile();
+            }else {
+                System.out.println("dosya zaten mevcut.");
+            }
+        p=new PrintWriter(new FileOutputStream(dosya,false));
+            Random r = new Random();
+            for(int i=0;i<20;i++){
+                int x=r.nextInt(100);
+                p.println(x);
+            }
+         p.close();
+         p2=new PrintWriter(new FileOutputStream(dosya2,true));
+         p3=new PrintWriter(new FileOutputStream(dosya3,true));
+        Scanner oku=new Scanner(dosya);
+         while(oku.hasNextInt()){
+             int a= oku.nextInt();
+             if(a%2==1){
+                 p2.println(a);
+             }else{
+                 p3.println(a);
+             }
+         }
+         p2.close();
+         p3.close();
+
+        } catch (IOException e) {
+            System.out.println(e.getMessage());
+        }catch (InputMismatchException e){
+            System.out.println(e);
+        }
+----------------------------------------------------------------------
+//random sınıf ile sayıları sayılar doyasına yazdırdıktan sonra tek mi çift olduklarına göre tek çift
+//dosyalarına aktarım yaptık
+public class Main {
+    public static void main(String[] args) {
+    File dosya =new File("sayılar.txt");
+    File ciftler=new File("cift_sayılar");
+    File tekler=new File("tek_sayılar");
+    PrintWriter p;
+    PrintWriter p2;
+    PrintWriter p3;
+    try {
+        if (!dosya.exists()){
+            dosya.createNewFile();
+            ciftler.createNewFile();
+            tekler.createNewFile();
+        }
+        else{
+            System.out.println("dosya zaten mevcut.");
+        }
+        Random r=new Random();
+        p=new PrintWriter(new FileOutputStream(dosya,false));
+        for(int i=0;i<50;i++){
+            int x=r.nextInt(100);
+            p.println(x);
+        }
+        p.close();
+        Scanner oku=new Scanner(dosya);
+         p3=new PrintWriter(new FileOutputStream(tekler,true));
+         p2=new PrintWriter(new FileOutputStream(ciftler,true));
+        while(oku.hasNextInt()){
+            int a=oku.nextInt();
+            if(a%2==1){
+                p3.println(a);
+            }else{
+                p2.println(a);
+            }
+        }
+        oku.close();
+        p2.close();
+        p3.close();
+    }catch (FileNotFoundException e){
+        System.out.println(e);
+    }
+    catch (IOException e){
+        System.out.println(e);
+    }
+------------------------------------------------------------------------------------
+//NOT:soyut sınıfları nasıl abstract olarak belli ediyorsak soyut metodlarınıda abstract olduğunu belli etmeliyiz.
+//not:interfaceler daha çok bizim kural koymamıza yarar ve bunlarıda metodlar üzerinden uygularız.
+//interfacede değişkenler tanımlayabiliriz ama değer atama yapamyız
+-------------------------------------------------------------------------------------------
+//örnek: iki interface ile kuralları belirledik ve bunları soyut sınfılar ile bu kuralların gövdelerini doldurduk
+//sonrasında nesne oluşturabilmek adına soyut sınıfından kalıtım alan yeni bir somut sınıf oluşturduk normal friendly
+//classımız ile bunları ekrana yazdırdık.
+//**interface--->>(kural koydu)
+//**soyut sınıf(abstract)---->>>(kuralların ne yapmasını gerektiğini belirtti)
+//**friendly class(somut sınıf)---->>>(main metodunda nesne oluşturarak hem arayüzlerden hemde soyut sınıfındaki verileri yazdırdık )
+interface televizyon{
+  public void sesAc();
+  public void sesKis();
+  public void girisAl();
+ }
+interface elektrikliAletler{
+    public void ac();
+    public void kapa();
+}
+abstract class TV implements televizyon,elektrikliAletler {
+    int ses = 30;
+    int maxSes = 100;
+    int minSes = 0;
+    @Override
+    public void ac() {
+        System.out.println("televizyonumuz açılıyor");
+    }
+    @Override
+    public void kapa() {
+        System.out.println("kapatılıyor...");
+    }
+    @Override
+    public void sesAc() {
+        if (ses <= 70) {
+            if (ses < maxSes) {
+                ses += 30;
+                System.out.println("ses arttırıldı");
+            } else {
+                System.out.println("maksimum ses düzeyine ulaşıldı");
+            }
+        }
+        else{
+            System.out.println("ses minumum düzeyde");
+        }
+    }
+    @Override
+    public void sesKis() {
+        if (ses >=30) {
+            if (ses > minSes)
+                ses -= 30;
+            System.out.println("sesi kısıldı");
+        }
+        else{
+            ses=0;
+            System.out.println("ses minumum düzeyde");
+        }
+    }
+    @Override
+    public void girisAl() {
+        System.out.println("uydudan giriş alındı.");
+    }
+}
+class Samsung extends TV{
+    public void getses(){
+        System.out.println(super.ses);
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+    Samsung tv=new Samsung();
+    tv.ac();
+    tv.girisAl();
+    tv.getses();
+    tv.sesAc();
+    tv.getses();
+    tv.sesKis();
+    tv.getses();
+    tv.sesKis();
+    tv.getses();
+    tv.kapa();
+--------------------------------------------------------------------------------
+//geometriknesne adında anne class oluşturarak ondan birden fazla kalıtım aldıran cisimler yarattık
+ class geometrikcisim{
+     private boolean dolumu;
+     private String sekli;
+     private String rengi;
+     private java.util.Date olusturma_tarihi;
+
+    public geometrikcisim(){
+         olusturma_tarihi=new Date();
+     }
+     public geometrikcisim(boolean _dolumu,String _sekli,String _rengi){
+        dolumu=_dolumu;
+        sekli=_sekli;
+        rengi=_rengi;
+        olusturma_tarihi=new Date();
+     }
+     public void seklinOzellikleri(){
+         System.out.println("-Verdiğiniz Özellikler İle Bu Cismi Oluşturabiliriz Ancak-");
+         System.out.println("oluşturulan tarih: "+olusturma_tarihi);
+         System.out.println("tipi: "+sekli);
+         System.out.println("rengi: "+rengi);
+         System.out.println("içi dolumu: "+dolumu);
+
+     }
+ }
+ class ucgen extends geometrikcisim{
+     private double a,b;
+     ucgen(String _sekil,String _renk,boolean _dolumu,double _a,double _b){
+         super(_dolumu,_sekil,_renk);
+         a=_a;
+         b=_b;
+     }
+     public void getAlan(){
+         System.out.println("Alanı: "+a+(b/2));
+     }
+ }
+ class cember extends geometrikcisim{
+     private double r;
+     cember(double _r,String _tip,String _renk,boolean _dolumu){
+         super(_dolumu,_renk,_tip);
+         r=_r;
+     }
+     public void getAlan(){
+         System.out.println("Alanı: "+(Math.PI*r*r));
+     }
+ }
+ class dikdortgen extends geometrikcisim{
+     private double a,b;
+     dikdortgen(double _a,double _b,boolean _dolumu,String _tip,String _rengi){
+         super(_dolumu,_tip,_rengi);
+         a=_a;
+         b=_b;
+     }
+     public void getAlan(){
+         System.out.println("Alanı: "+ a*b);
+     }
+ }
+ public class Main {
+     public static void main(String[] args) {
+     dikdortgen d1=new dikdortgen(2.1,5.4,true,"Dikdörtgen","Kırmızı");
+     cember c1=new cember(3.0,"Cember","Mavi",true);
+     ucgen u1=new ucgen("Ücgen","pembe",false,4,5);
+     d1.seklinOzellikleri();
+     d1.getAlan();
+         System.out.println("-----------------------");
+         c1.seklinOzellikleri();
+         c1.getAlan();
+         System.out.println("-------------------------");
+         u1.seklinOzellikleri();
+         u1.getAlan();
+-----------------------------------------------------------------------------------
+                          ******************FORM OLUŞTURMA*************************
+//İLK ÖRNEĞİMİZ
+class panel extends JPanel{
+    //cercevenin üstünde ne yapacağımızı bu Jpanel'den seçiyoruz.
+    @Override
+    public void paintComponent(Graphics g) {
+        int i;
+        int y;
+        for(i=200;i<300;i+=10){
+            g.drawString("SENİ SEVİYORUM",200,i);
+
+        }
+        g.drawLine(30,30,600,600);
+        g.drawLine(30,30,80,30);
+        g.drawLine(30,30,30,80);
+    }
+}
+class formarayuzu extends JFrame{
+    formarayuzu(){
+            add(new panel());
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+    formarayuzu form=new formarayuzu();//JFrame form oluşturma ***frame=çerceve demektir
+    form.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);//formda çarpı işaretine tıklayınca form sayfasını kapatma
+    form.setTitle("İlk Grafik Uygulama");//Formun ismini atıyor (title=başlık)
+    form.setSize(700,700);//formun boyutunu (size=beden)
+    form.setLocationRelativeTo(null);//ekranın tam ortasında çıkmasını sağlıyor formun (location relative to=konumuna göre)
+    form.setVisible(true);//eğer bunu yazmazsan ne yaparsan yap ekrana form gelmez (visible=görülebilir)
+    }
+}
+--------------------------------------------------------------------------------
+public class Main {
+    public static void main(String[] args) {
+        File dosya=new File("ogrenci.txt");
+        Scanner oku;
+        try {
+            oku=new Scanner(dosya);
+            int toplam=0,sayac=0;
+            while(oku.hasNext()){
+              String satir=oku.nextLine();
+              String sayi[]=satir.split(" ");
+              for(int i=0;i<sayi.length;i++){
+                  int x=Integer.parseInt(sayi[i]);
+                  toplam=toplam+x;
+                  sayac++;
+              }
+                System.out.println("satırdaki rakam sayısı: "+sayac+"  ve bu sayıların toplamı: " +toplam);
+              toplam=0;
+            }
+            oku.close();
+        } catch (Exception e){
+            System.out.println(e);
+        }
+
+
+    }
+}
+
+
+
+
+
+
+
+

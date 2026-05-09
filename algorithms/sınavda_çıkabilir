@@ -1,0 +1,520 @@
+//Satranç tahtası
+class panelim extends JPanel {
+    @Override
+    public void paint(Graphics g) {
+        int x = getWidth();
+        int h = getHeight();
+        boolean renk=true;
+        for (int i = 0; i < x; i += 50) {
+            for (int j = 0; j < h; j += 50) {
+                if(renk==true){
+                    g.setColor(Color.red);
+                    renk=false;
+                }else {
+                    g.setColor(Color.white);
+                    renk=true;
+                }
+                g.fillRect(i,j,50,50);
+            }
+        }
+    }
+}
+class grafik extends JFrame {
+    public grafik() {
+        add(new panelim());
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        grafik form = new grafik();
+        form.setTitle("satranç tahtası");
+        form.setVisible(true);
+        form.setLocationRelativeTo(null);
+        form.setSize(417, 440);
+        form.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    }
+}
+-------------------------------------------------------------------------------------
+//eğer hoca threadler ile panel işlemlerini yaptırmak isterse yapmamız gereken ana şablon bu *************************************************************
+ class isparcacigi extends JPanel implements Runnable{
+     public isparcacigi(){
+        (new Thread(isparcacigi.this)).start();
+
+     }
+
+     @Override
+     public void paintComponent(Graphics g) {
+         super.paintComponent(g);
+     }
+
+     @Override
+     public void run() {
+
+     }
+ }
+
+ public class Main {
+     public static void main(String[] args) {
+     JFrame form=new JFrame();
+     form.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+     form.setTitle("bir bakış");
+     form.setSize(400,400);
+     form.setVisible(true);
+     form.setLocationRelativeTo(null);
+     isparcacigi is=new isparcacigi();
+     form.add(is);
+     }
+ }
+---------------------------------------------------------------------------------------
+//yanıp sönen ışıkk
+class isparcacigi extends JPanel implements Runnable{
+    boolean renk;
+    int a;
+    public isparcacigi(int _a){
+    setBackground(Color.black);
+        (new Thread(isparcacigi.this)).start();
+        renk=false;
+        a=_a;
+    }
+    @Override
+    public void paint(Graphics g) {
+        super.paintComponent(g);
+      if (renk==true){
+          g.setColor(Color.red);
+      }else {
+          g.setColor(Color.white);
+      }
+      g.fillOval(180,180,100,100);
+    }
+    @Override
+    public void run() {
+        try {
+            for (int i=0;i<a;i++) {
+                Thread.sleep(500);
+                renk = !renk;
+                repaint();
+            }
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+    JFrame form=new JFrame();
+    form.setLocationRelativeTo(null);
+    form.setVisible(true);
+    form.setSize(400,400);
+    form.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    form.setTitle("naber lan");
+    isparcacigi is1=new isparcacigi(5);
+    form.add(is1);
+
+    }
+}
+-----------------------------------------------------------------------------------------------
+//yanıp sönen top
+public class CircleAnimation extends JPanel implements Runnable {
+    private Color currentColor;
+
+    public CircleAnimation() {
+        currentColor = Color.RED;
+    }
+
+    public void toggleColor() {
+        if (currentColor == Color.RED) {
+            currentColor = Color.BLACK;
+        } else {
+            currentColor = Color.RED;
+        }
+    }
+
+    @Override
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+
+        int x = getWidth() / 2 - 50;
+        int y = getHeight() / 2 - 50;
+
+        g.setColor(currentColor);
+        g.fillOval(x, y, 100, 100);
+    }
+
+    @Override
+    public void run() {
+        while (true) {
+            toggleColor();
+            repaint();
+
+            try {
+                Thread.sleep(1000);
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+
+    public static void main(String[] args) {
+        JFrame frame = new JFrame("Circle Animation");
+        CircleAnimation circleAnimation = new CircleAnimation();
+        frame.add(circleAnimation);
+        frame.setSize(300, 300);
+        frame.setLocationRelativeTo(null);
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setVisible(true);
+
+        Thread animationThread = new Thread(circleAnimation);
+        animationThread.start();
+    }
+}
+-------------------------------------------------------------------------------------------
+//trafik ışıları doğru hali
+class isparcigi extends JPanel implements Runnable{
+    Color renk;
+    int a;
+    public isparcigi(int _a){
+        (new Thread(isparcigi.this)).start();
+        renk=Color.red;
+        a=_a;
+    }
+    @Override
+    public void paintComponent(Graphics g) {
+        setBackground(Color.white);
+        super.paintComponent(g);
+        g.fillRect(175,45,110,310);
+        if(renk==Color.red){
+            g.setColor(Color.red);
+        }else {
+            g.setColor(Color.white);
+        }
+        g.fillOval(180,50,100,100);
+        if(renk==Color.yellow){
+            g.setColor(Color.yellow);
+        }
+        else{
+            g.setColor(Color.white);
+        }
+        g.fillOval(180,150,100,100);
+        if(renk==Color.green){
+            g.setColor(Color.green);
+        }
+        else{
+            g.setColor(Color.white);
+        }
+        g.fillOval(180,250,100,100);
+    }
+    @Override
+    public void run() {
+        try {
+            for (int i=0;i<a;i++){
+                Thread.sleep(500);
+                renk = Color.yellow;
+                repaint();
+                Thread.sleep(500);
+                renk = Color.green;
+                repaint();
+                Thread.sleep(500);
+                renk = Color.red;
+                repaint();
+            }
+        }catch(InterruptedException e) {
+            throw new RuntimeException(e);
+        }
+    }
+}
+public class CircleAnimation {
+    public static void main(String[] args) {
+        JFrame form = new JFrame();
+        form.setTitle("uyarı");
+        form.setSize(400, 400);
+        form.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        form.setVisible(true);
+        form.setLocationRelativeTo(null);
+        isparcigi is1 = new isparcigi(10);
+        form.add(is1);
+
+    }
+}
+--------------------------------------------------------------------
+//yukarı aşşağı seken top
+class uygulama extends JPanel implements Runnable {
+    int getx, x, y;
+    int gety;
+    public uygulama() {
+        (new Thread(uygulama.this)).start();
+        setSize(400, 400);
+        getx = getSize().width;
+        gety = getSize().height;
+        x = getx / 2 - 50;
+        y = 0;
+    }
+    @Override
+    public void paintComponent(Graphics g) {
+        super.paintComponent(g);
+        g.fillOval(x, y, 100, 100);
+    }
+    @Override
+    public void run() {
+        for (; ; ) {
+            if (y == 0) {
+                while (!(y == getHeight() - 100)) {
+                    try {
+                        Thread.sleep(5);
+                    } catch (InterruptedException e) {
+                        throw new RuntimeException(e);
+                    }
+                    y = y + 1;
+                    repaint();
+                }
+            } else {
+                ziplama();
+            }
+        }
+    }
+    public void ziplama() {
+        if (y == getHeight() - 100) {
+            for (; ; ) {
+                try {
+                    Thread.sleep(5);
+                    y = y - 1;
+                    repaint();
+                } catch (InterruptedException e) {
+                    throw new RuntimeException(e);
+                }
+                if (y == 0) run();
+            }
+        }
+    }
+}
+public class CircleAnimation {
+    public static void main(String[] args) {
+        JFrame form = new JFrame();
+        form.setVisible(true);
+        form.setLocation(200, 100);
+        form.setSize(400, 400);
+        form.setTitle("deneme");
+        form.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        uygulama u = new uygulama();
+        form.add(u);
+    }
+}
+-------------------------------------------------------------------------------------------
+//Ghat gpt nin yaptığı top sistemi
+public class CircleAnimation extends JPanel implements Runnable {
+    private static final int WIDTH = 800; // Form genişliği
+    private static final int HEIGHT = 600; // Form yüksekliği
+    private static final int BALL_SIZE = 50; // Top boyutu
+    private Point ballPosition; // Topun konumu
+    private Point ballVelocity; // Topun hızı
+    private Random random; // Rastgele sayı üretmek için
+    public CircleAnimation() {
+        setPreferredSize(new Dimension(WIDTH, HEIGHT));
+        setBackground(Color.WHITE);
+        // Topun başlangıç konumu ve hızını belirle
+        ballPosition = new Point(WIDTH / 2 - BALL_SIZE / 2, HEIGHT / 2 - BALL_SIZE / 2);
+        random = new Random();
+        ballVelocity = new Point(random.nextInt(5) - 2, random.nextInt(5) - 2);
+    }
+    @Override
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+        // Topu çiz
+        g.setColor(Color.RED);
+        g.fillOval(ballPosition.x, ballPosition.y, BALL_SIZE, BALL_SIZE);
+    }
+    @Override
+    public void run() {
+        while (true) {
+            // Topun yeni konumunu hesapla
+            ballPosition.x += ballVelocity.x;
+            ballPosition.y += ballVelocity.y;
+            // Topun ekrandan çıkmamasını sağla
+            if (ballPosition.x < 0 || ballPosition.x + BALL_SIZE > getWidth()) {
+                ballVelocity.x *= -1; // Yön değiştir
+            }
+            if (ballPosition.y < 0 || ballPosition.y + BALL_SIZE > getHeight()) {
+                ballVelocity.y *= -1; // Yön değiştir
+            }
+            // Ekrana topun yeni konumunu çiz
+            repaint();
+            try {
+                Thread.sleep(5); // Hareket hızını belirle
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+    public static void main(String[] args) {
+        JFrame frame = new JFrame("Random Ball");
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        CircleAnimation randomBall = new CircleAnimation();
+        frame.setSize(600,600);
+        frame.add(randomBall);
+        frame.setLocationRelativeTo(null);
+        frame.setVisible(true);
+        Thread thread = new Thread(randomBall);
+        thread.start();
+    }
+}
+--------------------------------------------------------------------------------------
+//fare hareketleri ile ilgili kod temiz kod*************************************************************************************************************
+class uygulama extends JPanel implements MouseMotionListener{
+    public uygulama(){
+        addMouseMotionListener(this);
+
+    }
+    @Override
+    public void paint(Graphics g) {
+        super.paint(g);
+
+    }
+    @Override
+    public void mouseDragged(MouseEvent e) {
+
+    }
+    @Override
+    public void mouseMoved(MouseEvent e) {
+
+    }
+}
+public class Main{
+    public static void main(String[] args) {
+    JFrame form=new JFrame();
+    form.setTitle("fare olayı");
+    form.setSize(400,400);
+    form.setLocationRelativeTo(null);
+    form.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    form.setVisible(true);
+    uygulama uy1=new uygulama();
+    form.add(uy1);
+
+    }
+}
+--------------------------------------------------------------------------------------
+//farenin ucuna bir yuvarlak yapıp her fareye tıkladığımızda kırmızı renge dönüsen yuvarlak kodu
+class uygulama extends JPanel implements MouseMotionListener{
+    int x,y;
+    boolean renk;
+    public uygulama(){
+        y=getHeight()/2;
+        x=getWidth()/2;
+        setBackground(Color.black);
+        addMouseMotionListener(this);
+    }
+    @Override
+    public void paint(Graphics g) {
+        super.paint(g);
+        if(renk==true){
+            g.setColor(Color.red);
+        }else{
+            g.setColor(Color.white);
+        }
+        g.fillOval(x,y,50,50);
+    }
+    @Override
+    public void mouseDragged(MouseEvent e) {
+    renk=true;
+    x=e.getX();
+    y=e.getY();
+    repaint();
+    e.consume();
+    }
+    @Override
+    public void mouseMoved(MouseEvent e) {
+    renk=false;
+    x=e.getX();
+    y=e.getY();
+    repaint();
+    e.consume();
+    }
+}
+public class Main{
+    public static void main(String[] args) {
+    JFrame form=new JFrame();
+    form.setTitle("fare olayı");
+    form.setSize(400,400);
+    form.setLocationRelativeTo(null);
+    form.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    form.setVisible(true);
+    uygulama uy1=new uygulama();
+    form.add(uy1);
+    }
+}
+-------------------------------------------------------------------------------
+//asallık ile alaklaı olan kodlarda bunu kullan
+ private boolean asal_mi(int x) {
+    for(int i=2;i<=x/2;i++) {
+        if (x % i == 0) return false;
+    }
+            return true;
+    }
+--------------------------------------------------------------------------------
+//klavyeden girilen öğrenci,vize ve final değerlerinin ortlamasını alıp eğer 50'nin altındaysa kalan.txt dosyasına
+// veya 50 nin üstünde ise gecen.txt dosyasına yazdıran kod
+public class Main {
+    public static void main(String[] args) {
+        File d1=new File("kalan.txt");
+        File d2=new File("gecen.txt");
+        PrintWriter p1;
+        PrintWriter p2;
+        try {
+            if(!d1.exists()){
+                d1.createNewFile();
+            }if(!d2.exists()){
+                d2.createNewFile();
+            }
+            p1=new PrintWriter(new FileOutputStream(d1,true));
+            p2=new PrintWriter(new FileOutputStream(d2,true));
+            for(int i=0;i<3;i++) {
+                Scanner keybord = new Scanner(System.in);
+                System.out.println("lütfen öğrencinin ismini giriniz");
+                String a = keybord.next();
+                System.out.println("lütfen öğrencinin notlarını giriniz");
+                int vize= keybord.nextInt();
+                int finl= keybord.nextInt();
+                int x=(vize*40)/100;
+                int y=(finl*60)/100;
+                double z=x+y;
+                if (z>50){
+                    p2.println(a+" "+vize+" "+finl+" :"+z);
+                }else{
+                    p1.println(a+" "+vize+" "+finl+" :"+z);
+                }
+            }
+            p1.close();
+            p2.close();
+        }catch (IOException e){
+            System.out.println(e);
+            System.out.println("yol bulunamadı istisnası");
+        }
+---------------------------------------------------------------
+//konulardan bağiımsız bir örnek burada herhangi bir dosyadaki verilerden istenilen String değeri cekmememize yarayan
+//bir kod "BMÜ"yazılı olan yerleri bize bildirebiliyor indexof ile
+public class Main {
+    public static void main(String[] args) {
+        File dosya=new File("ne_ararsan.txt");
+        Scanner oku;
+        try {
+            if(!dosya.exists()){
+                dosya.createNewFile();
+            }
+            else {
+                System.out.println("dosya zaten var");
+            }
+            oku=new Scanner(dosya);
+            int toplam=0;
+            while(oku.hasNextLine()){
+             String satir=k1.nextLine();
+             int k=satir.indexOf("BMÜ");
+             int a=satir.indexOf("ALİ");
+                if(k>=0 || a>=0){
+                    System.out.println(satir);
+                }
+            }
+            oku.close();
+        }catch (Exception e){
+            System.out.println(e);
+        }
+
+

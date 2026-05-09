@@ -1,0 +1,2156 @@
+Scanner keybord = new Scanner(System.in);
+        System.out.println("lütfen bir sayı giriniz: ");
+        int sayi1 = keybord.nextInt();
+        System.out.println("lütfen sayı giriniz: ");
+        int sayi2 = keybord.nextInt();
+        int max = sayi1;
+        if (sayi2>sayi1) {
+            max=sayi2;
+
+        }
+        System.out.println(max);
+ */
+/*
+   Scanner keybord=new Scanner(System.in);
+        int toplam=0;
+        for(int i=1;i<=10;i++){
+            System.out.println("lütfen sayı giriniz");
+            int sayilar= keybord.nextInt();
+            toplam=toplam+sayilar;
+
+        }
+        System.out.println(toplam);
+
+ */
+        /*
+        Scanner keybord=new Scanner(System.in);
+        String kelime= keybord.next();
+        for(int i=kelime.length()-1;i>=0;i--){
+            System.out.print(kelime.charAt(i));
+    }
+         */
+        /*
+          Scanner keybord=new Scanner(System.in);
+       int sayi= keybord.nextInt();
+       int fak=1;
+       for(int i=1;i<=sayi;i++){
+           fak=fak*i;
+
+       }
+        System.out.println(fak);
+         */
+/*
+Scanner keybord=new Scanner(System.in);
+        int toplam=0;
+        int sayac=0;
+        for(int i=1;i<=5;i++){
+            int sayi=keybord.nextInt();
+            if(sayi%2==1){
+                toplam=toplam+sayi;
+                System.out.println(" sayı tek sayıdır");
+                sayac++;
+            }else {
+                System.out.println("girdiğiniz sayı çift sayıdır");
+            }
+        }
+        int c;
+        c=toplam/sayac;
+        System.out.println("girdiğiniz teks ayıların ortalaması= "+c);
+
+ */
+        /*
+          String kelime="istanbul";
+        int a;
+        int sayac=0;
+        for(int i=0;i<kelime.length();i++){
+       switch(kelime.charAt(i)) {
+           case 'a':
+           case 'e':
+           case'i':
+           case'u':
+           case 'o':
+               sayac=sayac+1;
+               break;
+           default:
+       }
+       }
+        a=kelime.length();
+        System.out.println(a);
+         */
+        /*
+          int sayac=0;
+        Scanner keybord=new Scanner(System.in);
+        String kelime= keybord.next();
+        for(int i=0;i<kelime.length();i++){
+            if(kelime.charAt(i)=='a'){
+                sayac++;
+
+            }
+
+        }
+        System.out.println(kelime.length()-sayac);
+         */
+/*
+ Scanner keybord=new Scanner(System.in);
+        for(;;){
+            String kelime= keybord.next();
+            if(kelime.equals("exit")){
+                break;
+            }
+
+        }
+ */
+/*
+Scanner keybord=new Scanner(System.in);
+        String kelime1= keybord.next();
+        String a="";
+        int max=0;
+        max=kelime1.length();
+        for(int i=0;i<9;i++){
+            String kelime2= keybord.next();
+            if(kelime2.length()>kelime1.length()){
+                a=kelime2;
+                max=kelime2.length();
+            }
+            if(kelime2.length()>max){
+                a=kelime2;
+            }
+        }
+        System.out.println(a);
+ */
+/*
+ Scanner keybord=new Scanner(System.in);
+        int sayac=0;
+        String kelime= keybord.next();
+        String sesli="aeiüöuo";
+        for(int i=0;i<kelime.length();i++ ){
+
+            for(int j=0;j<sesli.length();j++){
+
+                if(kelime.charAt(i)==sesli.charAt(j)){
+                    sayac++;
+                }
+
+            }
+        }
+        System.out.println(kelime.length()-sayac);
+
+ */
+        /*
+          Scanner keybord=new Scanner(System.in);
+        System.out.print("lütfen pozitif tam x sayısını giriniz: ");
+        double x =keybord.nextInt();
+        System.out.print("lütfen pozitif tam y sayısını giriniz: ");
+        double y= keybord.nextInt();
+        System.out.print("lütfen pozitif tam z sayısını giriniz: ");
+        double z= keybord.nextInt();
+        double a=0;
+        double top=0;
+        double sayac=1;
+        for(int i=1;i<=y;i++){
+            a=top+x;
+            top=top+x;
+        }
+        for(;;){
+            a=a-z;
+            sayac=sayac+1;
+            if(z>=a){
+                break;
+
+            }
+        }
+        System.out.println(sayac);
+         */
+
+/*  String[] ogrenciler=new String[4];
+        ogrenciler[0]="Ali";
+        ogrenciler[1]="sadık";
+        ogrenciler[2]="ahmet";
+        ogrenciler[3]="emre";
+        for(int i=0;i< ogrenciler.length;i++){
+            System.out.println(ogrenciler[i]);
+        }
+ */
+      /*
+        Random sinif = new Random();
+        int [] dizi = new int [] {sinif.nextInt(100)};
+        System.out.println(dizi[0]);
+
+        int[] sayılar=new int[3];
+        sayılar[0]=25;
+        sayılar[1]=36;
+        sayılar[2]=28;
+        for(int i=0;i<sayılar.length;i++){
+            System.out.println(sayılar[i]);
+
+ String[] ogrenciler={"ali","mehmet","ayşe","mahmut"};
+        for(String ogrenci:ogrenciler){
+            System.out.println(ogrenci);
+        }
+
+       */
+        //iç ice for döngüleri
+        /*
+
+         int a = 0;
+        int top = 0;
+        for (int j = 1; j <= 5; j++) {
+            for (int i = 1; i <= 4; i++) {
+                top=top+i+j;
+            }
+
+        }
+        System.out.println(top);
+          int top=0;
+        int c = 1;
+        for (int i = 1; i <= 5; i++) {
+            for (int j = 1; j <= 4; j++) {
+                c = c * (j + i);
+            }
+            top=top+c;
+            c=1;
+        }
+        System.out.println(top);
+
+         */
+//çok boyutlu diziler
+        //String sehirler[][]=new String[4][2];
+        // sehirler[0][0]="istanbul";
+        // sehirler[0][1]="mersin";
+        // sehirler[1][0]="adana";
+        // sehirler[1][1]="elazığ";
+        // sehirler[2][0]="diyarbakır";
+        // sehirler[2][1]="niğde";
+        // sehirler[3][0]="edirne";
+        // sehirler[3][1]="çanakkale";
+        //for(int i=0;i<4;i++)
+        //for(int j=0;j<2;j++){
+        //System.out.println(sehirler[i][j])
+/*
+  Scanner keybord=new Scanner(System.in);
+       int a[][]=new int[2][2];
+       for(int i=0;i<2;i++) {
+           for (int j = 0; j < 2; j++) {
+               a[i][j] = keybord.nextInt();
+               System.out.println(a[i][j]);
+
+           }
+}//
+        Scanner keybord = new Scanner(System.in);
+        int a[] = new int[2];
+
+        for ( int i = 0; i < 2; i++) {
+            a[i]= keybord.nextInt();
+
+}//
+         int a[][]={{5,6},{3,8},{9,7},{8,9}};
+        int t=0;
+        for(int i=0;i<4;i++)
+            for(int j=0;j<2;j++){
+                System.out.println(a[i][j]);
+                t=t+a[i][j];
+                System.out.println("toplam: "+t);
+            }
+ //
+       int b[][]={{3,5,7,8},{9,10,11,12},{13,14,15,16}};
+       for(int i=0;i<3;i++)
+           for(int j=0;j<4;j++){
+               System.out.println(b[i][j]);
+                   }
+      int b[][][]={{{3,5},{4,6}},{{10,9},{11,12}}};
+       for(int i=0;i<2;i++)
+           for(int j=0;j<2;j++)
+               for(int e=0;e<2;e++){
+                   System.out.print(b[i][j][e]);
+               }
+//sütun sayısı için a[0].length //satır sayısı için ise a.length kullanılır:
+      int a[][]={{3,7},{4,8},{5,9}};
+      System.out.println((a[0].length));
+//
+       Scanner keybord=new Scanner(System.in);
+     int b[]=new int[10];
+     int t=0;
+     for(int i=0;i<10;i++) {
+         b[i] = keybord.nextInt();
+         System.out.println("klavyeden girilen değer: ");
+         t=t+b[i];
+     }
+     double sonuc=(double)t/b.length;
+        System.out.println("dizi elemanlanlarının ortalamsı sonucu: "+ sonuc);
+ */
+        //  Scanner keybord=new Scanner(System.in);
+        //        int a[]=new int[10];
+        //        int toplam=0;
+        //        for(int i=0;i<10;i++){
+        //            System.out.print("lütfen bir sayı giriniz:");
+        //            a[i]=keybord.nextInt();
+        //            toplam=toplam+a[i];
+        //        }
+        //        double ort=(double)toplam/a.length;
+        //        System.out.println("bu dizinin ortalaması: " +ort);
+        //        for(int i=0;i<10;i++){
+        //            if(a[i]<ort){
+        //                System.out.println("ortalama değerinden küçük olan sayılar: " +a[i]);
+        //                System.out.println("ve bu sayının dizi içerisindeki indisi: "+i);
+
+// Scanner keybord = new Scanner(System.in);
+//        String a[] = new String[8];
+//        for (int i = 0; i < 8; i++) {
+//            System.out.print("lütfen öğrencinin adını ve soyadını giriniz: ");
+//            a[i] = keybord.nextLine();
+//        }
+//        for (int i = 0; i < 8; i++) {
+//            if (a[i].length() == 4 || a[i].length() == 5) {
+//                System.out.print("4 veya 5 harfli kelimeler: ");
+//                System.out.println(a[i]);
+//                System.out.println("kelimenin indisi: " + i);
+//            }
+//        }
+// Scanner keybord=new Scanner(System.in);
+//        int a[]=new int[6];
+//        int eb=a[0];
+//        for(int i=0;i<6;i++){
+//            System.out.print("lütfen bir sayı giriniz:");
+//            a[i]= keybord.nextInt();
+//            if(a[i]>eb)
+//                eb=a[i];
+//        }
+//        System.out.println("en büyük değer: "+eb);
+
+/* int a[]={4,5,8,18,18,4,2};
+       int eb;
+       int eb2;
+       int indekseb;
+       int indekseb2;
+       if(a[0]>a[1]){
+           eb=a[0];
+           eb2=a[1];
+           indekseb=0;
+           indekseb2=1;
+       }
+       else{
+           eb=a[1];
+           eb2=a[0];
+           indekseb=1;
+           indekseb2=0;
+       }
+        for(int i=2;i<a.length;i++){
+            if(a[i]>eb){
+                eb2=eb;
+                eb=a[i];
+                indekseb=i;
+                indekseb2=indekseb;
+            } else if (a[i]>eb2 ){
+                eb2=a[i];
+                indekseb2=i;
+            }
+        }
+ */
+ /*
+        Scanner keybord=new Scanner(System.in);
+        String a[]=new String[10];
+        for(int i=0;i<10;i++){
+            System.out.print("lütfen bir kelime giriniz: ");
+            a[i]= keybord.next();
+        }
+        int max=a[0].length();
+        String ilk=a[0];
+        int indis=0;
+        for(int i=1;i<10;i++){
+            if(max<=a[i].length()){
+                max=a[i].length();
+                ilk=a[i];
+                indis=i;
+            }
+        }
+        System.out.println(max+" "+ilk+" "+indis);
+
+
+
+         Scanner keybord=new Scanner(System.in);
+        String a[]=new String[5];
+
+        for(int i=0;i<a.length;i++) {
+            System.out.print("lütfen bir kelime giriniz: ");
+            a[i] = keybord.next();
+        }
+        int max=a[0];
+        for(int i=0;i<a.length;i++){
+            if(a[i].length()>max){
+                max=a[i].length();
+
+            }
+        }
+////10 tane stringin en uzunu==
+
+//Scanner keybord=new Scanner(System.in);
+//        String a[]=new String[10];
+//        for(int i=0;i<10;i++){
+//            a[i]= keybord.next();
+//        }
+//        int max=a[0].length();
+//        String ilk=a[0];
+//        int indis=0;
+//       for(int i=0;i<10;i++){
+//           if(a[i].length()>max){
+//               max=a[i].length();
+//               ilk=a[i];
+//               indis=i;
+//           }
+//       }
+//        System.out.println(ilk);
+//------------------------------------------------
+////iki boyutlu dizinin en büyük değeri==
+
+//     Scanner keybord=new Scanner(System.in);
+//        int a[][]=new int[3][3];
+//        for(int i=0;i<3;i++) {
+//            for (int j = 0; j < 3; j++) {
+//                System.out.println("lütfen sayı giriniz: ");
+//                a[i][j] = keybord.nextInt();
+//            }
+//        }
+//        int eb=a[0][0];
+//        int iindisi=0;
+//        int jindisi=0;
+//        for(int i=0;i<3;i++){
+//            for(int j=0;j<3;j++){
+//                if(a[i][j]>eb){
+//                    eb=a[i][j];
+//                    iindisi=i;
+//                    jindisi=j;
+//                }
+//            }
+//        }
+//        System.out.println("en büyük değer= "+eb);
+//        System.out.println("bu değerin satır indisi= "+iindisi);
+//        System.out.println("bu değerin sütun indisi= "+jindisi);
+//---------------------------------------------------
+//20 kişilik sınıfta en yüksek java notu ve ismi==
+//Scanner keybord=new Scanner(System.in);
+//        int not[]=new int[5];
+//        String sınıf[]=new String[5];
+//        for(int i=0;i<5;i++){
+//            System.out.print("öğrenci notu: ");
+//            not[i]= keybord.nextInt();
+//            System.out.print("öğrencinin ismi: ");
+//            sınıf[i]=keybord.nextLine();
+//        }
+//        int max=not[0];
+//        String ogrenci=sınıf[0];
+//        for(int i=0;i<5;i++){
+//            if(not[i]>max){
+//                max=not[i];
+//                ogrenci=sınıf[i];
+//            }
+//        }
+//        System.out.println("en yüksek puan: "+max+" / "+ogrenci);
+//------------------------------------------------
+////kalvyeden 3*4 elemanlı girilen dizinin ortalamasından küçük olan değerleri bulup sütun ve satır değerleri==
+// Scanner keybord=new Scanner(System.in);
+//        int a[][]=new int[3][4];
+//        int toplam=0;
+//        for(int i=0;i<3;i++)
+//            for (int j = 0; j < 4; j++) {
+//                System.out.println("lütfen sayıları giriniz: ");
+//                a[i][j] = keybord.nextInt();
+//                toplam = toplam + a[i][j];
+//            }
+//        double ort=(double)toplam/12.0;
+//        System.out.println("bu dizini ortalama değeri= " +ort);
+//        for(int i=0;i<3;i++)
+//            for (int j = 0; j < 4; j++) {
+//                if (a[i][j]<ort) {
+//                    System.out.println("ortlama değerden küçük olan sayılar: " + a[i][j]);
+//                    System.out.println("bu sayının sütun ve satırı: "+i+","+j);
+//                }
+//            }
+//-------------------------------------------
+//random sayılara sahip bir dizinin her satıdaki sayıların toplamı==
+// int a[][]=new int[3][4];
+//        for(int i=0;i< a.length;i++) {
+//            for (int j = 0; j < a[0].length; j++) {
+//            a[i][j]=(int)(Math.random()*20);
+//            }
+//        }
+//        for(int i=0;i<a.length;i++) {
+//            for (int j = 0; j < a[0].length; j++) {
+//                System.out.print(a[i][j] + " ");
+//            }
+//            System.out.println(" ");
+//        }
+//        int toplam=0;
+//        for(int i=0;i< a.length;i++){
+//            for(int j=0;j<a[0].length;j++){
+//                toplam=toplam+a[i][j];
+//            }
+//            System.out.println("satır toplamı: "+toplam);
+//        }
+//--------------------------------------
+////random sayılara sahip dizinin en büyük ve en küçük elemanını bulma==
+// int a[][]=new int[3][4];
+//        for(int i=0;i< a.length;i++) {
+//            for (int j = 0; j < a[0].length; j++) {
+//                a[i][j]=(int)(Math.random()*20);
+//            }
+//        }
+//        for(int i=0;i<a.length;i++) {
+//            for (int j = 0; j < a[0].length; j++) {
+//                System.out.print(a[i][j] + " ");
+//            }
+//            System.out.println(" ");
+//        }
+//        int ek=a[0][0];
+//        int eb=a[0][0];
+//        for(int i=0;i< a.length;i++){
+//            for(int j=0;j<a[0].length;j++){
+//                if(a[i][j]>eb){
+//                    eb=a[i][j];
+//                    if (ek >a[i][j]) {
+//                        ek=a[i][j];
+//                    }
+//                }
+//            }
+//        }
+//        System.out.println(eb);
+//        System.out.println(ek);
+//------------------------------------
+////iki boyurlu dizide satırın en büyük ve küçüğünü bulma==
+// int a[][]=new int[3][4];
+//        for(int i=0;i< a.length;i++) {
+//            for (int j = 0; j < a[0].length; j++) {
+//                a[i][j]=(int)(Math.random()*20);
+//            }
+//        }
+//        for(int i=0;i<a.length;i++) {
+//            for (int j = 0; j < a[0].length; j++) {
+//                System.out.print(a[i][j] + " ");
+//            }
+//            System.out.println(" ");
+//         }
+//        for(int i=0;i< a.length;i++){
+//            int ek=a[i][0];
+//            int eb=a[i][0];
+//            for(int j=0;j<a[0].length;j++){
+//                if(a[i][j]>eb)
+//                    eb=a[i][j];
+//                    if (ek >a[i][j])
+//                        ek=a[i][j];
+//            }
+//            System.out.println(eb);
+//            System.out.println(ek);
+//        }
+//-----------------------------------------
+////1 0 0 0 0
+////1 1 0 0 0
+////1 1 1 0 0
+////1 1 1 1 0
+////1 1 1 1 1
+//matriksini yadırma==
+// int a[][]=new int[5][5];
+//        for(int i=0;i<a.length;i++) {
+//            for (int j = 0; j < a[0].length; j++) {
+//                if (i >= j)
+//                    a[i][j] = 1;
+//                else
+//                    a[i][j] = 0;
+//            }
+//        }
+//        for(int i=0;i<a.length;i++) {
+//            for (int j = 0; j < a[0].length; j++) {
+//                System.out.print(a[i][j] + " ");
+//            }
+//            System.out.println(" ");
+//        }
+//random r=new random();//rastgele sayı üretmek için kullanılabilir==
+//----------------------------------
+//bir matrikse tek sayıları üret ve atama yap==
+// int a[][]=new int[5][5];
+//        Random r=new Random();
+//        int sayı;
+//        for(int i=0;i<a.length;i++) {
+//            for (int j = 0; j < a[0].length; j++) {
+//                for (; ; ) {
+//                    sayı = r.nextInt(50);
+//                    if (sayı % 2 != 0) {
+//                        break;
+//                    }
+//                }
+//                a[i][j]=sayı;
+//            }
+//        }
+//        for(int i=0;i<a.length;i++) {
+//            for (int j = 0; j < a[0].length; j++) {
+//                System.out.print(a[i][j]+"  ");
+//            }
+//            System.out.println(" ");
+//        }
+//----------------------------------
+////iki boyutlu dizide en büyük ve en küçük değeri bulup indislerinin ekrana yazdıran==
+//Scanner keybord=new Scanner(System.in);
+//    int a[][]=new int[3][4];
+//    for(int i=0;i<a.length;i++) {
+//        for (int j = 0; j < a[0].length;j++) {
+//            a[i][j] = keybord.nextInt();
+//        }
+//    }
+//    int imax=0;
+//    int maxj=0;
+//    int mini=0;
+//    int minj=0;
+//    int eb=a[0][0];
+//    int ek=a[0][0];
+//    for(int i=0;i<a.length;i++)
+//        for(int j=0;j<a[0].length;j++){
+//            if(a[i][j]>eb){
+//                eb=a[i][j];
+//                imax=i;
+//                maxj=j;
+//            }
+//            if(a[i][j]<ek)
+//                ek=a[i][j];
+//            mini=i;
+//            minj=j;
+//        }
+//        System.out.println("en büyük değer: "+eb+" ve indisleri: "+imax+","+maxj);
+//        System.out.println("en küçük değer: "+ek+" ve indisleri: "+mini+","+minj);
+//----------------------------------------------------------------------------------
+////iki boyutlu sayısal dizideki satırları toplayıp tek diziye aktaran program==
+//        int a[][]={{3,5,6},{6,7,8},{9,10,12}};
+//        int b[]=new int [3];
+//        int sonuc=0;
+//        int x=0;
+//        for(int i=0;i<a.length;i++){
+//            for(int j=0;j<a[0].length;j++) {
+//                sonuc=sonuc+a[i][j];
+//                }
+//                b[x]=sonuc;
+//                x++;
+//                sonuc=0;
+//            }
+//        for(int i=0;i<b.length;i++)
+//            System.out.println(b[i]);
+//----------------------------------------------------------------------------------
+//iki boyutlu dizide negatif sayıları ve sayısını bulan kod==
+//  Scanner keybord = new Scanner(System.in);
+//        int a[][] = new int[3][4];
+//        int sayac=0;
+//        for (int i = 0; i < a.length; i++) {
+//            for (int j = 0; j < a[0].length; j++) {
+//                a[i][j] = keybord.nextInt();
+//                if(a[i][j]<0) {
+//                    System.out.println(a[i][j]);
+//                    System.out.println("bu sayının indisleri ise= " + i + "," + j);
+//                    sayac++;
+//                }
+//            }
+//        }
+//        System.out.println(sayac);
+//--------------------------------------------------------------------------
+//aynı iki boyutlu sayısal diziyi trans modesini oluşturan yapı==
+//  Scanner keybord=new Scanner(System.in);
+//      int a[][]=new int [3][4];
+//      for(int i=0;i<3;i++) {
+//          for (int j = 0; j < 4; j++) {
+//              a[i][j] = keybord.nextInt();
+//              System.out.print(a[i][j]);
+//          }
+//      }
+//      for(int i=0;i<3;i++) {
+//          for (int j = 0; j < 4; j++) {
+//              System.out.print(a[i][j]+" ");
+//          }
+//          System.out.println(" ");
+//      }
+//        int transpoze[][]=new int[4][3];
+//      for(int i=0;i<4;i++) {
+//          for (int j = 0; j < 3; j++) {
+//              transpoze[i][j] = a[j][i];
+//              System.out.print(transpoze[i][j] + " ");
+//          }
+//          System.out.println(" ");
+//      }
+//------------------------------------------
+//bilgisayardan rastgele sayılar alma Math.random()==0-1 arasında sayılar üretebiliyor==
+//int a[]=new int[5];
+//        for(int i=0;i<5;i++) {
+//            a[i] =(int)(100*Math.random());
+//            System.out.println(a[i]);
+//        }
+                        ==METOTLAR==
+////kendisine parametre olarrak gelen tek boyutlu dizinin ort bulan GD yok==
+public class Main {
+    public static void ort(int a[] ) {
+        int topla=0;
+        double ort;
+        for(int i=0;i<a.length;i++) {
+            topla = topla + a[i];
+        }
+        ort=(double)topla/a.length;
+        System.out.println(ort);
+    }
+    public static void main(String[] args){
+       int b[]={5,9,7,11,3};
+       ort(b);
+    }
+----------------------------------------------
+//parametreden gelen iki stringi toplayıp yazdırma
+public class Main {
+    public static void yazdırma(String a,String b) {
+        String top="";
+        top=a+b;
+        System.out.println(top);
+    }
+    public static void main(String[] args){
+        yazdırma("ali","birkan");
+    }
+----------------------------------------------
+//klavyeden girilen stringi parametre alarak karakterlerini bir diziye atan metotu oluşturunuz==
+public class Main {
+    public static void atama(String b) {
+        char a[]=new char[b.length()];
+        for(int i=0;i<b.length();i++) {
+            a[i] = b.charAt(i);
+        }
+        for(int i=0;i<a.length;i++)
+            System.out.println(a[i]);
+    }
+    public static void main(String[] args){
+        Scanner keybord=new Scanner(System.in);
+       atama(keybord.next());
+    }
+------------------------------------------------
+// bir stringteki en ortanca karakterleri veren kod==
+public class Main {
+    public static String ortakkarak(String str){
+        if(str.length()%2==1){
+            return str.charAt(str.length()/2)+"";
+        }
+        else {
+            return str.charAt(str.length()/2-1)+""+str.charAt(str.length()/2);
+        }
+    }
+
+    public static void main(String[] args){
+       String str="abcdef";
+        System.out.println(ortakkarak(str));
+    }
+-------------------------------------------------
+// bir karmaşık elemanlı bir diziyi büyükten küçüye sıralı hale getiren kod==
+    public static int[] sirala (int a[]){
+        int x;
+        for(int i=0;i<a.length;i++) {
+            for (int j = i + 1; j < a.length; j++) {
+                if(a[i]>a[j]){
+                    x=a[i];
+                    a[i]=a[j];
+                    a[j]=x;
+                }
+            }
+        }
+        return a;
+    }
+    public static void main(String[] args){
+     int a[]={8,3,2,1,4,7};
+     int b[]=sirala(a);
+
+     for(int i=0;i<b.length;i++){
+         System.out.println(b[i]);
+     }
+----------------------------------------------
+//verilen dizinin sıralımı olduğuna bakıyor==
+ public static boolean siralimi(int c[]){
+        for(int i=0;i<c.length-1;i++){
+            if(c[i]>c[i+1]){
+                return false;
+            }
+
+        }
+        return true;
+    }
+------------------------------------------------
+//üstteki iki kodun birlişmiş haliii==
+public class Main {
+    public static int[] sirala (int a[]){
+        int x;
+        for(int i=0;i<a.length-1;i++) {
+            for (int j = i + 1; j < a.length; j++) {
+                if(a[i]>a[j]){
+                    x=a[i];
+                    a[i]=a[j];
+                    a[j]=x;
+                }
+            }
+        }
+        return a;
+    }
+    public static boolean siralimi(int c[]){
+        for(int i=0;i<c.length-1;i++){
+            if(c[i]>c[i+1]){
+                return false;
+            }
+        }
+        return true;
+    }
+    public static void main(String[] args){
+     int a[]={8,3,2,1,4,7};
+     int b[]=sirala(a);
+
+     for(int i=0;i<b.length;i++){
+         System.out.println(b[i]);
+     }
+
+        System.out.println(siralimi(b));
+    }
+------------------------------------------------
+//aralarında asal olup olmadığını kontrol eden metot==
+public class Main {
+  public static boolean asal(int a, int b){
+    int kucuk;
+      if(a<b){
+          kucuk=a;
+      }
+      else{
+          kucuk=b;
+      }
+      for(int i=2;i<=kucuk;i++){
+          if(a%i==0 && b%i==0){
+              return false;
+          }
+      }
+      return true;
+  }
+    public static void main(String[] args){
+      boolean sonuc=asal(3,11);
+        System.out.println(sonuc);
+        if(sonuc==true){
+            System.out.println("aralarında asaldır sayılar");
+        }
+        else
+            System.out.println("aralarında asal değil");
+-----------------------------------------------------------
+//tek boyurtlu parametre olarak gelen dizini en büyük elemanını bulma==
+public class Main {
+  public static void enbuyuk(int a[]){
+      int eb=a[0];
+      int maxi=0;
+      for(int i=0;i<a.length;i++){
+          if(eb<a[i]){
+              eb=a[i];
+              maxi=i;
+          }
+      }
+      System.out.println(eb+"= ve indisi "+maxi);
+  }
+
+    public static void main(String[] args){
+        int b[]={15,79,65,20,24};
+        enbuyuk(b);
+    }
+-------------------------------------------------------
+//uzunlukları biribrine eşit olan paremetreden alınan iki tek boyutlu dizinin birbirine eşit olan değerleri bulan metot=
+public static void ortak(int a[], int b[]) {
+        for (int i = 0; i < a.length; i++) {
+            if (a[i] == b[i]) {
+                System.out.println(a[i]+"=ve sayının indisi= "+i);
+            }
+        }
+    }
+    public static void main(String[] args) {
+    int c[]={3,61,85,9,46,12};
+    int e[]={5,62,85,9,11,12};
+    ortak(c,e);
+--------------------------------------------------------------
+//metot içerisinde klavyeden girilen 5 sayıyı diziye atıyıp döndür==
+ public static int[] atama(){
+       Scanner keybord=new Scanner(System.in);
+       int b[]=new int[5];
+       for(int i=0;i<5;i++){
+           b[i]= keybord.nextInt();
+       }
+       for(int i=0;i<5;i++){
+           System.out.println(b[i]+" ");
+       }
+       return b;
+   }
+    public static void main(String[] args) {
+       int c[]=new int[5];
+       c=atama();
+----------------------------------------------------------------
+//parametreden gelen üç string değerini metot içerisinde dizi yapıp geri döndüren kod==
+ public static String[] atama(String a,String b,String c){
+       String e[]=new String[3];
+      e[0]= a;
+      e[1]=b;
+      e[2]=c;
+       return e;
+   }
+    public static void main(String[] args) {
+      String e[]=new String[3];
+     e= atama("ali","erol","mahir");
+        for(int i=0;i<3;i++){
+            System.out.println(e[i]);
+        }
+-------------------------------------------------------
+//parametre olarak geln tek boyutlu iki diziyi tek boyuta birleştiren ve geri döndüren metodun kodu==
+  public static int[] dondurme(int a[],int b[]){
+      int c[]=new int[a.length+b.length];
+      int k=0;
+      for(int i=0;i<a.length;i++){
+          c[k]=a[i];
+          k++;
+      }
+      for(int i=0;i<b.length;i++){
+          c[k]=b[i];
+          k++;
+      }
+       return c;
+  }
+    public static void main(String[] args) {
+      int e[]={5,8,12,13,7};
+      int d[]={44,2,0,30};
+      int f[]=new int [9];
+       f = dondurme(e,d);
+       for(int i=0;i<f.length;i++)
+           System.out.println(f[i]);
+---------------------------------------------------------------
+//kendisine parametre olarak gelen iki boyutlu sayısal dizin en büyü değerini ve sütun ve satırını geri döndüren==
+public class Main {
+   public static int[] enbuyuk(int a[][]){
+       int eb=a[0][0];
+       int maxi=0;
+       int maxj=0;
+       for(int i=0;i<a.length;i++) {
+           for (int j = 0; j < a[0].length; j++) {
+            if(a[i][j]>eb){
+                eb=a[i][j];
+                maxi=i;
+                maxj=j;
+            }
+           }
+       }
+       int b[]={eb,maxi,maxj};
+       return b;
+   }
+    public static void main(String[] args) {
+       int a[][]={{21,45,96},{84,97,101},{10,50,102}};
+       int x[]=new int[3];
+       x=enbuyuk(a);
+       for(int i=0;i<x.length;i++)
+           System.out.println(x[i]);
+------------------------------------------------------------------
+//parametreden gelen iki boyutlu string dizisini tek boyutlu string dizisine ceviren metot==
+public class Main {
+    public static String[] donusturme(String a[][]) {
+        String b[] = new String[a.length * a[0].length];
+        int k = 0;
+        for (int i = 0; i < a.length; i++){
+            for (int j = 0; j < a[0].length; j++) {
+                b[k] = a[i][j];
+                k++;
+            }
+        }
+        return b;
+    }
+    public static void main(String[] args) {
+    String a[][]={{"ali","mehmet","talha"},{"mahir","emre","ismail"}};
+    String c[]=new String[6];
+    c=donusturme(a);
+    for(int i=0;i<c.length;i++)
+        System.out.println(c[i]);
+---------------------------------------------------------------------------------------------
+ÖNEMLİ**////* int f=Integer.parseInt(x); herhangi bir string değerinin int e çeviren fonk.==
+ÖNEMLİ**////* String s=Integer.toString(maxi); herhangi bir int değerinin String değerine ceviren fonk.==
+-------------------------------------------------------------------------------------------------
+//parametreden gelen iki boyutlu string dizisinin en büyük elemanını ve satırını sütunu döndüren metot==
+    public static String[] bulma(String a[][]){
+        int eb=a[0][0].length();
+        String x="";
+        int maxi=0;
+        int maxj=0;
+        for(int i=0;i<a.length;i++){
+            for(int j=0;j<a[0].length;j++){
+                if(eb<a[i][j].length()){
+                    eb=a[i][j].length();
+                    x=a[i][j];
+                    maxi=i;
+                    maxj=j;
+                }
+            }
+        }
+        int f=Integer.parseInt(x);//bunu görmezden gel
+        String s=Integer.toString(maxi);
+        String e=Integer.toString(maxj);
+        String b[]={x,s,e};
+        return b;
+    }
+---------------------------------------------------------------
+//iki metot ile bir dizideki asal olan sayuları ekrana yazan ve yeri söyleyen kod==
+public class Main {
+    public static boolean asal(int x){
+        if(x<=1){
+            return false;
+        }
+        for(int i=2;i<=Math.sqrt(x);i++)
+            if(x%i==0){
+                return false;
+            }
+        return true;
+    }
+    public static void dizi(int a[]){
+        for(int i=0;i<a.length;i++){
+            if(asal(a[i])==true){
+                System.out.println(a[i]+"  ve indisi="+i);
+            }
+        }
+    }
+    public static void main(String[] args) {
+        int a[]={14,21,39,69,87,11,23};
+        dizi(a);
+------------------------------------------------------------------------------
+//iki metot ile iki sayı arasındaki bütün asal sayıları yazdıran metotlar==
+public class Main {
+    public static boolean asal(int x){
+        if(x<=1){
+            return false;
+        }
+        for(int i=2;i<=(int)Math.sqrt(x);i++)
+            if(x%i==0){
+                return false;
+            }
+        return true;
+    }
+    public static void aralarında(int b,int a){
+        for(int i=a;i<=b;i++){
+            if(asal(i)==true){
+                System.out.println(i);
+            }
+        }
+    }
+    public static void main(String[] args) {
+        aralarında(46,5);
+--------------------------------------------------------------------------
+//kendisine parametreden gelen tek boyulu dizinin sıralı olup olmadığını kontrol eden metot==
+public class Main {
+    public static void sıralı(int a[]){
+        int b=0;
+        for(int i=0;i<a.length-1;i++){
+            if(a[i]>a[i+1]){
+                System.out.println("dizi sıralı değildirr");
+            }
+            if(a[i]>a[i+1]){
+                b=a[i+1];
+                a[i+1]=a[i];
+                a[i]=b;
+                b=0;
+            }
+        }
+    }
+    public static void main(String[] args) {
+    int a[]={15,68,74,61,35,64};
+    sıralı(a);
+----------------------------------------------------------------------
+//parametreden gelen sayının faktöriyelini bulan algoritma==
+public class Main {
+   public static int faktoriyel(int a){
+       int fak=1;
+       for(int i=a;i>=1;i--){
+           fak=fak*i;
+       }
+       return fak;
+   }
+    public static void main(String[] args) {
+        System.out.println(faktoriyel(5));
+    }
+------------------------------------------------------------
+//klavyeden girilen bir sayıyı parametreye atıyıp metot içinde faktöriyelini bulan kod==
+public class Main {
+    public static int fak(int x){
+        int fak=1;
+        for(int i=2;i<=x;i++){
+            fak=fak*i;
+        }
+        return fak;
+    }
+    public static void main(String[] args) {
+     Scanner keybord=new Scanner(System.in);
+        System.out.println("lütfen bir sayı giriniz=");
+     int a= keybord.nextInt();
+        System.out.println(fak(a));
+--------------------------------------------------------------------
+//klavyeden girilip parametre olarak gelen string değerinini kaç tane 'a'olduğunu bulan kod==
+public class Main {
+    public static int bulan(String x){
+        int k=0;
+        for(int i=0;i<x.length();i++){
+            if(x.charAt(i)=='a'){
+                k=k+1;
+            }
+        }
+        return k;
+    }
+    public static void main(String[] args) {
+        Scanner keybord=new Scanner(System.in);
+        System.out.println("lütfen bir kelime giriniz=");
+        String a= keybord.nextLine();
+        System.out.println(bulan(a));
+------------------------------------------------------------------------
+//parametreden gelen indisleri aynı olan iki diziyi aynı sıraladaki hangi elemenı daha büyükse onu başka bir diziye
+//atan ve bu metotu main içinde yazdıran metot
+public class Main {
+    public static int[] atama(int a[],int b[]){
+        int c[]=new int[a.length];
+        for(int i=0;i< a.length;i++){
+            if(a[i]>b[i]){
+                c[i]=a[i];
+            }else {
+                c[i] = b[i];
+            }
+        }
+        return c;
+    }
+    public static void main(String[] args) {
+      int a[]={15,86,74,59,35};
+      int b[]={56,45,86,20,36};
+      int c[]=atama(a,b);
+      for(int i=0;i<c.length;i++)
+          System.out.println(c[i]);
+    }
+-------------------------------------------------------------------------
+//1/2.2/5.3/8.4/11 serisini diziye atan metot==
+public class Main {
+    public static double[] terim(){
+        double dizi[]=new double[100];
+        for(int i=1;i<dizi.length;i++){
+            dizi[i-1]=(double)i/(3*i-1);
+        }
+        return dizi;
+    }
+    public static void main(String[] args) {
+    double s[]=terim();
+        for(int i=0;i<s.length;i++){
+            System.out.println(s[i]+" ");
+        }
+//buna tekrar bak==
+-------------------------------------------------------------------
+//ikiz asalları bula iki metot ile çözüm ==
+public class Main {
+    public static boolean asal(int sayi){
+        for(int i=2;i<sayi;i++){
+            if(sayi/i==0){
+                return false;
+            }
+        }
+        return true;
+    }
+    public static void ikizasal(int n){
+        for(int i=2;i<=n-2;i++){
+            if(asal(i)==true&& asal(i+2)==true){
+                System.out.println(i+"---"+(i+2));
+            }
+
+        }
+    }
+    public static void main(String[] args) {
+    ikizasal(11);
+    }
+-------------------------------------------------------------
+//parametreden alınan iki boyutlu string dizisinin en uzunu veren ve satır sütun değerlerini geri döndüren metot==
+public class Main {
+    public static String[] bul(String a[][]) {
+        String kelime = a[0][0];
+        int maxi = 0;
+        int maxj = 0;
+        for (int i = 0; i < a.length; i++) {
+            for (int j = 0; j < a[0].length; j++) {
+                if (a[i][j].length() > kelime.length()) {
+                    kelime = a[i][j];
+                    maxi = i;
+                    maxj = j;
+                }
+            }
+        }
+        String b[] = {kelime, Integer.toString(maxi), Integer.toString(maxj)};
+        return b;
+    }
+
+    public static void main(String[] args) {
+        String s[][] = {{"asdasd", "sdada", "sdasdasd"}, {"dfsdfdsf", "sdsd", "fdf"}};
+        String d[] = bul(s);
+        for (int i = 0; i < 3; i++)
+            System.out.println(d[i]);
+-------------------------------------------------------------------------
+//random kelime elde etmek için gereken kod==
+String a[][]=new String[2][3];
+        Random r=new Random();
+        for (int i=0;i<a.length;i++){
+            for(int j=0;j<a[0].length;j++){
+                int uzunluk=r.nextInt(10)+1;
+                String kelime="";
+                for(int k=0;k<uzunluk;k++){
+                    int askikod=r.nextInt(26)+97;
+                    kelime=kelime+(char)askikod;
+                }
+                a[i][j]=kelime;
+---------------------------------------------------------------------
+//tekrar bak
+public class Main {
+    public static String[] bul(String a[][]) {
+        String kelime = a[0][0];
+        int maxi = 0;
+        int maxj = 0;
+        for (int i = 0; i < a.length; i++) {
+            for (int j = 0; j < a[0].length; j++) {
+                if (a[i][j].length() > kelime.length()) {
+                    kelime = a[i][j];
+                    maxi = i;
+                    maxj = j;
+                }
+            }
+        }
+        String b[] = {kelime, Integer.toString(maxi), Integer.toString(maxj)};
+        return b;
+    }
+    public static void main(String[] args) {
+
+        String a[][]=new String[2][3];
+        Random r=new Random();
+        for (int i=0;i<a.length;i++){
+            for(int j=0;j<a[0].length;j++){
+                int uzunluk=r.nextInt(10)+1;
+                String kelime="";
+                for(int k=0;k<uzunluk;k++){
+                    int askikod=r.nextInt(26)+97;
+                    kelime=kelime+(char)askikod;
+                }
+                a[i][j]=kelime;
+            }
+        }
+        String b[]=new String[3];
+        b=bul(a);
+------------------------------------------------------
+//parametreden istenilen değer kadar fibonacci dizisinin parametreden gelen sayı kadar yazdıran kod==
+public class Main {
+    public static int[] fibonacci(int n){
+        int dizi[]=new int[n];
+        dizi[0]=0;
+        dizi[1]=1;
+        for(int i=2;i<n;i++){
+            dizi[i]=dizi[i-1]+dizi[i-2];
+        }
+        return dizi;
+    }
+    public static void main(String[] args) {
+        int dizi[]=fibonacci(10);
+        for(int i=0;i<dizi.length;i++){
+            System.out.print(dizi[i]+" ");
+        }
+        System.out.println(" ");
+    }
+----------------------------------------------------------
+//parametreden gelen iki tek boyutlu String dizisinin eleman sayısı eşit olma koşulu ile 'A' başlayan stringleri toplayıp
+tek bir string elde ederek geri döndüren değer==
+public class Main {
+   public static String bulan(String b[],String a[]){
+       String toplam="";
+       for(int i=0;i<a.length;i++){
+           if(a[i].charAt(0)=='A'){
+               toplam=toplam+a[i];
+           }
+           if(b[i].charAt(0)=='A'){
+               toplam=toplam+b[i];
+           }
+       }
+       return toplam;
+   }
+    public static void main(String[] args) {
+        String a[]={"Ali","mahir","emre","Arol"};
+        String b[]={"Ayşe","fatma","hayriye","Ahmet"};
+        String c=bulan(b,a);
+        System.out.println(c);
+---------------------------------------------------------------------------------
+////birim matrix==10000 (yani i==j olduğunda noktalarındaki değerler 1 olmalı geri kalan değerler ise sıfırı almalıdır==
+                  01000
+                  00100
+                  00010
+                  00001
+//parametreden gelen iki boyutlu dizinin birim matrix olup olmadığını kontrol eden kod==
+public class Main {
+    public static boolean birim_matrixi_bulan(int a[][]) {
+        if(a.length!=a[0].length){
+            return false;
+        }
+        for (int i = 0; i < a.length; i++) {
+            for (int j = 0; j < a[0].length; j++) {
+                if (i == j && a[i][j]!=1) {
+                    return false;
+                }
+                if(i!=j && a[i][j]!=0){
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+    public static void main(String[] args) {
+        int a[][] = {{1000}, {0100}, {0010}, {0001},};
+        String c="";
+        System.out.println(birim_matrixi_bulan(a));
+--------------------------------------------------------------------------
+//parametreden gelen String dizisinindeki sonu 'a'ile bitenleri ekrana yazdıran kod==
+public class Main {
+    public static void bulan(String a[][]){
+
+        for(int i=0;i<a.length;i++){
+            for(int j=0;j<a[0].length;j++){
+                if(a[i][j].charAt(a[i][j].length()-1)=='a'){
+                    System.out.println(a[i][j]);
+                }
+            }
+        }
+    }
+    public static void main(String[] args) {
+        String a[][]={{"ali","erol","vedat"},{"birkan","gökhan","kadriye"},{"ali","hatice","ahmeta"}};
+        bulan(a);
+---------------------------------------------------------------------
+//parametreden gelen int sayısının kaç basamaklı olduğunu bulan kod==
+public class Main {
+    public static void bul(int x) {
+        int c = 0;
+        int k = 1;
+        for (int i = 0; i <10; i++) {
+            if (x >= 10) {
+                x = x / 10;
+                k = k + 1;
+            }
+        }
+        System.out.println(k);
+    }
+    public static void main(String[] args) {
+        bul(100000);
+-----------------------------------------------------------------
+//parametreden gelen iki int değerinin a^b sayısını bulan metot==
+public class Main {
+    public static int bulan(int a,int b){
+        int sonuc=1;
+        for(int i=0;i<b;i++){
+            sonuc=sonuc*a;
+        }
+        return sonuc;
+    }
+    public static void main(String[] args) {
+        System.out.println(bulan(5,3));
+-----------------------------------------------------------------------------
+//parametreden gelen n'in fibonacci sırasındaki sayısını geri döndüren metot==
+public class Main {
+    public static int fibo(int n){
+        int toplam=0;
+        int a=1;
+        int b=2;
+        for(int i=2;i<n;i++){
+            toplam=a+b;
+            a=b;
+            b=toplam;
+        }
+        return toplam;
+    }
+    public static void main(String[] args) {
+
+        System.out.println(fibo(10));
+-------------------------------------------------------------
+//parametreden gelen int sayısının faktöriyelini bulan kod==
+public class Main {
+    public static int fak(int a){
+        int fak=1;
+        for(int i=1;i<=a;i++){
+            fak=fak*i;
+        }
+        return fak;
+    }
+    public static void main(String[] args) {
+        System.out.println(fak(4));
+-------------------------------------------------------------------------
+//parametreden gelen stringin küçük harflerinin sayısını döndüren metot==
+public class Main {
+    public static int bulan(String a){
+        int k=0;
+        for(int i=0;i<a.length();i++){
+           char b=a.charAt(i);
+            if(Character.isLowerCase(b)){
+                k=k+1;
+            }
+        }
+            return k;
+    }
+    public static void main(String[] args) {
+        System.out.println(bulan("Ali  Erol"));
+--------------------------------------------------------------
+//karakterlerin büyük küçüklüğünü bulan metotsal değer şunlar//
+ for(int i=0;i<a.length();i++){
+           char b=a.charAt(i);
+            if(Character.isLowerCase(b)){
+//*******************************************************************
+-------------------------------------------------------------
+//parametreden gelen stringi ters çavirip geri döndüren metot==
+public class Main {
+    public static String ters(String a){
+        String e="";
+        for(int i=a.length()-1;i>=0;i--){
+            e=e+a.charAt(i);
+        }
+        return e;
+    }
+    public static void main(String[] args) {
+        System.out.println(ters("vedat"));
+----------------------------------------------------------
+//parametreden gelen string'teki küçük karakterleri hem büyük yapan hem de sayısını söyleyen kod==
+public class Main {
+    public static String buyuk(String a){
+        String b="";
+        int k=0;
+        for(int i=0;i<a.length();i++){
+            char ch=a.charAt(i);
+            if(Character.isLowerCase(ch)){
+                k=k+1;
+                b=a.toUpperCase();
+                System.out.println(k);
+            }
+        }
+        return b;
+    }
+    public static void main(String[] args) {
+        System.out.println(buyuk("MAhirEMreAli"));
+-----------------------------------------------------------
+//parametreden gelen string'in küçük karakterlerinin büyük büyük karakterlerini ise küçük yapan kod==
+public class Main {
+    public static String buykuc(String a) {
+        String e="";
+        for(int i=0;i<a.length();i++){
+            char b=a.charAt(i);
+            if(Character.isLowerCase(b)){
+                b=Character.toUpperCase(b);
+                e=e+b;
+            }
+            else{
+                b=Character.toLowerCase(b);
+                e=e+b;
+            }
+        }
+        return e;
+    }
+    public static void main(String[] args) {
+        System.out.println(buykuc("AliTalhaAHmet"));
+------------------------------------------------------------------------------------------------------------------------
+                                            ==RECUSİVE METOTLAR==
+//5 defa ekrana adınızı soyadınızı yazan recursive metodunu oluşturunuz=
+public class Main {
+    public static void yazdır(int i){
+        if(i>=5)
+            System.exit(1);
+        System.out.println("Ali Erol");
+        yazdır(++i);
+    }
+    public static void main(String[] args) {
+    yazdır(1);
+-----------------------------------------------------------
+//klavyeden girilen sayı adeti kadar adınızı soyadınızı ekrana yazan recursive metodunu oluştunuz=
+//1.yöntem
+public class Main {
+    public static void yaz(int x,int i){
+        if(i>=x)
+            System.exit(1);
+        System.out.println("ali erol");
+        yaz(x,++i);
+    }
+    public static void main(String[] args) {
+        Scanner keybord=new Scanner(System.in);
+        System.out.println("lütfen bir sayı giriniz");
+        int t=keybord.nextInt();
+        yaz(t,0);
+-----------
+//2.yöntem
+public class Main {
+   public static void yaz(int x){
+       if(x<=0) System.exit(1);
+       System.out.println("ali erol");
+       yaz(--x);
+   }
+    public static void main(String[] args) {
+    Scanner keybord=new Scanner(System.in);
+    int a= keybord.nextInt();
+    yaz(a);
+-----------
+//3.yöntem
+public class Main {
+    public static String yaz(int x){
+        if(x<=0)return "çıkıyorsunuz";
+        return  " ali erol "+yaz(--x);
+    }
+    public static void main(String[] args) {
+     Scanner keybord =new Scanner(System.in);
+     int a= keybord.nextInt();
+        System.out.println( yaz(a));
+-------------------------------------------------
+1'den 10'a kadar olan sayıların toplamını recusive metodun kodu=
+public class Main {
+    public static int toplam(int x){
+        if(x>=10) return x;
+        return x+toplam(++x);
+    }
+    public static void main(String[] args) {
+        System.out.println(toplam(1));
+--------------------------------------------------
+//klavyeden girilen iki tam sayı arasındaki sayıları toplayan recursion=
+//1.yöntem
+public class Main {
+    public static int topla(int x,int y){
+        if(x>=y) return y;
+        return x+topla(++x,y);
+    }
+    public static void main(String[] args) {
+    Scanner keybord=new Scanner(System.in);
+        System.out.println("sayı1=");
+    int a= keybord.nextInt();
+        System.out.println("sayi2=");
+    int b= keybord.nextInt();
+        System.out.println(topla(a,b));
+-----------------
+//2.yöntem
+public class Main {
+   public static int topla(int x,int y,int i){
+       if(i>=y) return i;
+       return i+topla(x,y,++i);
+
+   }
+    public static void main(String[] args) {
+    Scanner keybord=new Scanner(System.in);
+    int a= keybord.nextInt();
+    int b= keybord.nextInt();
+    int i=a;
+        System.out.println(topla(a,b,i));
+-----------------------------------------------------
+//**GLOBAL DEĞİŞKENLER==global değişkenler class'ın içine ama metotlara yazılmadan bize değişken tanımlatan değerlerdir
+//**public static int b;     //public static String a;      //public static char c;
+//global değişken ile iki sayı arasındaki sayıları toplayan örnek==
+public class Main {
+    public static int a;
+    public static int b;
+    public static int topla(int x, int y) {
+        if (x >= y) return x;
+        return x + topla(++x, y);
+    }
+    public static void main(String[] args) {
+        Scanner keybord = new Scanner(System.in);
+        System.out.println("sayı girin:");
+        b = keybord.nextInt();
+        a = 6;
+        System.out.println(topla(a, b));
+------------------------------------------------------
+//kendisine parametre olarak gelen tek boyutlu int dizinin negatif olan sayılarının kaç tane olduğunu bulan recursion
+//methodunu yazınız
+//global değişkneler ile çözülmüş hali
+public class Main {
+    public static int sayac;
+    public static int bul(int x[], int i) {
+        if (i >= x.length) return sayac;
+        if (x[i] < 0) ++sayac;
+         return
+                bul(x,++i);
+    }
+    public static void main(String[] args) {
+        int sayac=0;
+        int a[] = {1, -5, 11, -98, 41, -35};
+        System.out.println(bul(a, 0))
+--------------
+//global değişkensiz çözümü
+public class Main {
+    public static int bul(int x[],int i,int sayac){
+    if(i>=x.length) return sayac;
+    if(x[i]<0) sayac++;
+    return bul(x,++i,sayac);
+    }
+    public static void main(String[] args) {
+     int a[]={-3,5,-65,45,-16,-31};
+        System.out.println(bul(a,0,0));
+--------------------------------------------------------
+//parametreden gelen String içindeki küçük harfli karakterleri ekrana yazan
+public class Main {
+    public static void kucukyaz(String a,int i){
+        if(i>=a.length()) System.exit(1);
+        if(a.charAt(i)>='a'&& a.charAt(i)<='z') //bu tam bir amelelik bunun yerine "Character.isLowerCase(s.charAt(i))"
+        System.out.println(a.charAt(i));        //bu fonsiyonu kullanmak çok daha sağlıklı ve mantıklı
+        kucukyaz(a,++i);
+    }
+    public static void main(String[] args) {
+    String b="alİ Erol";
+    kucukyaz(b,0);
+-------------------------------------------------------
+//kendisine parametre olarak gelen dizilerin boyutlarının eşit olduğunu biliniyor ve bu dizilerin elemanlarının
+//aynı sırada olmak koşuluyla değerlerin toplamını ekrana yazan
+public class Main {
+    public static void aynıtop(int a[], int b[], int i, int top) {
+        if (i >= a.length) System.exit(1);
+        if (a[i] == b[i])
+            top = top + a[i];
+        System.out.println(top);
+        aynıtop(a, b, ++i, top);
+    }
+    public static void main(String[] args) {
+        int x[] = {4, 3, 5, 6, 1};
+        int y[] = {4, 2, 5, 8, 1};
+        aynıtop(x,y,0,0);
+-------
+//üstteki aynı sorunun parantezler halinde ve global değişken ile yapılmış hali daha doğru **sonucu** bu veriyor==
+public class Main {
+public static int top;
+    public static void aynıtop(int a[],int b[],int i){
+        if(i>=a.length){
+        System.out.println(top);
+        System.exit(1);}
+        if(a[i]==b[i]){
+            top=top+a[i];}
+        aynıtop(a,b,++i);
+    }
+    public static void main(String[] args) {
+     int x[]={4,2,1,3,5};
+     int y[]={4,2,1,6,7};
+     aynıtop(x,y,0);
+--------
+//3.yöntem
+public class Main {
+    public static int top;
+    public static int i;
+    public static void aynıtop(int x[],int y[]){
+        if(i>=x.length){
+            System.out.println(top);
+            System.exit(1);
+        }
+        if(x[i]==y[i]){
+            top=top+x[i];
+        }
+        ++i;
+        aynıtop(x,y);
+    }
+    public static void main(String[] args) {
+    int a[]={4,2,9,7,3};
+    int b[]={4,5,9,7,3};
+    int i=0;int top=0;
+    aynıtop(a,b);
+----------------------------------------------------------------------------------------
+//kendisine parametre olarak gelen sayısal dizinin en buyuk değerini ekrana yazan==
+public class Main {
+    public static int eb;
+    public static void enbuyuk(int a[],int i){
+        if(i>=a.length){ System.out.println(eb);
+        System.exit(1);}
+        if (eb <=a[i]) {
+            eb=a[i];
+        }
+        enbuyuk(a,++i);
+    }
+    public static void main(String[] args) {
+   int a[]={45,35,68,91,45,74};
+   eb=a[0];
+   enbuyuk(a,0);
+-----------
+//aynı sorunun geri döndürerek yapılmış versiyonu=
+public class Main {
+    public static int eb;
+    public static int enbuyuk(int a[], int i) {
+        if (i >= a.length) {
+            return eb;
+        }
+        if (eb <= a[i]) {
+            eb = a[i];
+        }
+        return enbuyuk(a, ++i);
+    }
+    public static void main(String[] args) {
+        int x[] = {100, 101, 79, 63, 46, 99};
+        eb=x[0];
+        System.out.println(enbuyuk(x,0));
+------------------------------------------------------------------------
+//kendisine parametre olarak gelen tek boyutlu sayısal dizisini sıralı hale getiren(ve yazdıran) kod=
+public class Main {
+    public static int c;
+    public static void sıralama(int a[], int i) {
+        if (i >= a.length-1) {for(int j=0;j<a.length;j++){
+            System.out.println(a[j]);
+        }
+            System.exit(1);}
+        if (a[i] >= a[i + 1]) {
+            c = a[i + 1];
+            a[i + 1] = a[i];
+            a[i] = c;
+        }
+        sıralama(a, ++i);
+    }
+    public static void main(String[] args) {
+        int x[] = {45, 95, 63, 75, 84};
+        c = 0;
+        sıralama(x,0);
+---------------------------------------------------------------------------
+//parametreden gelen String dizisindeki karakter sayısı 3 den küçük olanları recursifin içinde sout  metodunu
+//kullanmadan ekrana yazdıran kod=
+public class Main {
+    public static int k;
+    public static String b[]=new String[4];
+  public static String[] karektersayı(String a[],int i){
+      if(i>=a.length) return b;
+      if(a[i].length()<=3){
+          b[k]=a[i];
+          k++;
+      }
+     return karektersayı(a,++i);
+  }
+    public static void main(String[] args) {
+    String x[]={"ali","mahir","emr","sadık","ahmet"};
+    String y[]=new String[4];
+    y=karektersayı(x,0);
+    for(int i=0;i<y.length;i++)
+        System.out.println(y[i]);
+--------------------------------------------------------------------------
+ÖDEV 1/////////
+**//random metodu kullanılarak 0 ile 100 arasında toplam 200 adet sayı üretiliyor bu dizideki her bir sayının
+**//dizide kaç tane olduğunu bulan kod=
+public class Main {
+    public static void kactane(int a[],int c,int sayac){
+        for(int i=0;i<a.length;i++){
+            for(int j=0;j<a.length-1;j++){
+                if (a[i] > a[j]){
+                    c=a[j];
+                    a[j]=a[i];
+                    a[i]=c;
+                }
+            }
+        }
+        for(int i=0;i<a.length-1;i++){
+            if(a[i]==a[i+1]){
+                sayac++;
+            }
+            else{
+                sayac=sayac+1;
+                System.out.println(sayac+" tane bu sayıdan var "+ a[i]);
+                sayac=0;
+            }
+        }
+    }
+    public static void main(String[] args) {
+        Random rastgele=new Random();
+        int b[]=new int[200];
+            for (int i=0;i<200;i++) {
+                b[i] = rastgele.nextInt(1000)+1;
+            }
+        kactane(b,0,0);
+-----------------------------------------------------------------------
+//10 elemanlı int dizisinin en büyük tek sayısını bulan kod=
+ public static void main(String[] args) {
+        Scanner keybord=new Scanner(System.in);
+        int a[]=new int [10];
+        for(int i=0;i<10;i++){
+         a[i]= keybord.nextInt();
+        }
+        int eb=0;
+        for(int i=0;i<a.length;i++){
+            if (a[i]%2==1&& eb<a[i]) {
+                eb=a[i];
+            }
+        }
+        System.out.println("dizinin en büyük Tek sayısının değeri="+ eb);
+----------------------
+//aynı sorunun recursif çözümü=
+public class Main {
+    public static int enbuyuk(int a[],int i,int eb){
+        if(i>=a.length){return eb;}
+        if(a[i]%2==1 && eb<a[i]){
+            eb=a[i];
+        }
+        return enbuyuk(a,++i,eb);
+    }
+    public static void main(String[] args) {
+        Scanner keybord=new Scanner(System.in);
+        int b[]=new int [10];
+        for(int i=0;i<10;i++){
+         b[i]= keybord.nextInt();
+        }
+        System.out.println(enbuyuk(b,0,0));
+------------------------------------------------------------------------
+//                                  lABAROTUAR DERSİNDE ÇÖZDÜĞÜMÜZ SORULAR==
+public static int toplam;
+ public static int toplam(int n,int i){
+    if(i>=n){return toplam;}
+     toplam=toplam+i;
+     return toplam(n,++i);
+ }
+ public static int sayıtoplam(int a[],int i) {
+     if(i==0){return toplam;}
+     toplam=toplam+a[i];
+     return sayıtoplam(a,--i);
+ }
+ public static int toplam(int a[],int i){
+     if(i>=a.length){return toplam;}
+     toplam=toplam+a[i];
+     return toplam(a,++i);
+ }
+ public static int dizitoplam(int a[],int i){
+     if(i==0){return a[0];}
+     else
+         return a[i]+ dizitoplam(a,a[i-1]);
+-----------------------------------------------------
+//parametreden gelen stringin balidrom olup olmadığını kontrol eden kod=
+ public static boolean balidrom(String a,int i,int c){
+        if(i>=c){return true;}
+        if(a.charAt(i)!=a.charAt(a.length()-c)){
+            return false;
+        }
+        else
+            return balidrom(a,++i,--c);
+    }
+    public static void main(String[] args) {
+    }
+-----------------------------------------------------
+//parametreden gelen değerin recirsifi metodu ile asal olup olmadığını kontorl eden kod=
+  public static boolean asalmı(int i,int n){
+        if(i==n){ return true;}
+        if(n%i==0){
+            return false;
+        }
+        else
+            return asalmı(++i,n);
+    }
+-----------------------------------------------------------------------------
+//parametreden gelen iki tane matrixin değerlerinin toplamını ve çarpımlarını ayrı metodlarda sonuclandırıp geri
+//döndüren revursive metodu.
+public class Main {
+    public static int toplam = 0;
+    public static int carpim=1;
+    public static int toplami(int a[][], int b[][], int i) {
+        if (i >= a.length) {
+            return toplam;
+        }
+        for (int j = 0; j < a[0].length; j++) {
+            toplam = toplam + a[i][j] + b[i][j];
+        }
+        return toplami(a, b, ++i);
+    }
+    public static int carpimi(int a[][], int b[][], int i) {
+        if (i >= a.length) { return  carpim;}
+        for (int j=0;j<a[0].length;j++){
+            carpim=carpim*a[i][j]*b[i][j];
+        }
+        return carpimi(a,b,++i);
+    }
+    public static void main(String[] args) {
+        int a[][] = new int[2][2];
+        int b[][] = new int[2][2];
+        for (int i = 0; i < a.length; i++) {
+            for (int j = 0; j < a[0].length; j++) {
+                a[i][j] = (int) (Math.random() * 5)+1;
+                System.out.println("a'nın elemanı: " + a[i][j]);
+                b[i][j] = (int) (Math.random() * 5)+1;
+                System.out.println("b'nin elemanı: " + b[i][j]);
+            }
+        }
+       int toplamları=toplami(a, b, 0);
+        System.out.println("bu iki dizinin toplamları: "+toplamları);
+        int carpim=carpimi(a,b,0);
+        System.out.println("bu iki dizi elemanının çarpımları: "+carpim);
+    }
+}
+-----------------------------------------------------------------------------
+ÖDEV 3;iki matrixin aynı konumdaki sayılarını toplayıp yeni bir tek boyutlu int dizisi elde eden ve aynı sayıların
+//çarpımları ile de farklı bir dizi elde eden recursive metodu oluşturunuz.
+public class Main {
+    public static int k;
+    public static int t;
+    public static int j;
+    public static int[] topla(int a[][],int b[][],int c[],int i){
+        if(i==a.length){ return c;}
+       for(j=0;j<a[0].length;j++){
+           c[k]=a[i][j]+b[i][j];
+           k++;
+       }
+       return topla(a,b,c,++i);
+    }
+    public static int [] carp(int a[][],int b[][],int e[],int i){
+        if(i==a.length){return e;}
+        for(j=0;j<a[0].length;j++){
+            e[t]=a[i][j]*b[i][j];
+            t++;
+        }
+        return carp(a,b,e,++i);
+    }
+    public static void main(String[] args) {
+        int a[][]={{5,6,3},{4,7,8},{9,1,2}};
+        int b[][]={{4,8,6,1},{3,7,1,6},{8,9,4,5},{1,3,8,2}};
+        int c[]=new int [a.length*a[0].length];
+        int e[]=new int[a.length*a[0].length];
+        k=0;
+        j=0;
+        t=0;
+        //burası artık yazdırmak için atadığım diziler;
+        int f[]=new int[a.length*a[0].length];
+        int h[]=new int[a.length*a[0].length];
+        f=topla(a,b,c,0);
+        h=carp(a,b,e,0);
+        for(int i=0;i<f.length;i++){
+            System.out.println("iki dizideki sayıların toplamlarının sonucu= " + f[i]);
+            System.out.println("iki dizideki sayıların çarpımı= "+ h[i]);
+----------------------------------------------------------------------------------------
+ÖDEV 2=8 rakamlı 200 adet oluşturalacak şifrede birbirine eşit olmamasını sağlayan kodu metot içerisinde yazınız=
+public class Main {
+    public static String[] sifre(int a[], String b[]) {
+        String sifre = "";
+        int indis = 0;
+        int k = 0;
+        boolean durum = false;
+        for (; ; ) {
+            sifre = "";
+            for (int i = 0; i < 8; ) {
+                indis = (int) (10 * Math.random());
+                if (indis < 10) {
+                    sifre = sifre + a[indis];
+                    i++;
+                }
+            }
+            for (int i = 0; i < b.length; i++) {
+                if (b[i] == sifre) {
+                    durum = true;
+                }
+            }
+            if (durum == false) {
+                b[k] = sifre;
+                k++;
+            }
+            if (k == 200) {
+                return b;
+            }
+        }
+    }
+    public static void main(String[] args) {
+        int a[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9};
+        String b[] = new String[200];
+        String c[]=new String[200];
+        c=sifre(a,b);
+        for (int i = 0; i < c.length; i++)
+            System.out.println("/" + c[i]);
+------------------------------------------------------------------------------
+//üstteki sorunun bir farklı çözümü 8 karakterli her biri birbirinden farklı şifre üreten mekanizmaya klavyeden girilen
+//değer kadar şifre üreten kod.
+public class Main {
+    public static String sifre = "";
+    public static int k = 0;
+    public static String[] sifreler(String sifre_kutusu[]) {
+        boolean var_mi=true;
+        for (; ; ) {
+            for (int i = 0; i < 8; i++) {
+                int x = (int) (Math.random() * 10);
+                String a = String.valueOf(x);
+                sifre = sifre + a;
+            }
+            for (int i = 0; i < sifre_kutusu.length; i++) {
+                if (sifre.equals(sifre_kutusu[i])) {
+                    var_mi=false;
+                    sifre = "";
+                }
+            }
+            if(var_mi){
+                sifre_kutusu[k] = sifre;
+                k++;
+                sifre = "";
+            }
+            if (k==sifre_kutusu.length) {
+                return sifre_kutusu;
+            }
+        }
+    }
+    public static void main(String[] args) {
+        Scanner keybord = new Scanner(System.in);
+        System.out.print("lütfen kaç tane şifre üretmek istediğinizi seçiniz: ");
+        String sifre_kutusu[] = new String[keybord.nextInt()];
+        String a[] = sifreler(sifre_kutusu);
+        for (int i = 0; i < a.length; i++) {
+            System.out.println(a[i]);
+        }
+    }
+}
+-----------------------------------------------------------------------
+//parametreden gelen tek boyutlu dizini negatif sayılarını toplayan recursifi methodu=
+public class Main {
+    public static int toplam;
+
+    public static void top(int a[],int i){
+        if(i>=a.length){
+            System.out.println(toplam);
+            System.exit(1);
+        }
+        if(a[i]<0){
+            toplam=toplam+a[i];
+        }
+         top(a,++i);
+    }
+    public static void main(String[] args) {
+        toplam=0;
+     int a[]={-5,-9,-7,-6,10};
+     top(a,0);
+----------------------------------------------------------------------
+//aynı sorunun rastgele üretilmiş sayılar ile oluşturulmuş dizinin recursive metodu sayesinde bulduğu negatif sayıların
+//toplamını veren kod bloğu.
+public class Main {
+    public static int toplam=0;
+    public static int eksi_topla(int x[],int i){
+        if(i>=x.length){return toplam; }
+        if (x[i]<0){
+            toplam=toplam+x[i];
+        }
+       return eksi_topla(x,++i);
+    }
+    public static void main(String[] args) {
+        System.out.println("lütfen ne kadar boyutlu bir dizi elde etmek istediğinizi giriniz: ");
+        Scanner keybord=new Scanner(System.in);
+        int a[]=new int[keybord.nextInt()];
+        for (int i=0;i<a.length;i++){
+            int x=(int)(Math.random()*10);
+            a[i]=(int)(Math.random()*20)-x;
+            System.out.print(a[i]+"\t");
+        }
+        System.out.println();
+        System.out.println("dizinizde negatif sayıların toplamı: "+eksi_topla(a,0));
+    }
+}
+-----------------------------------------------------------------------
+//kendisine parametre olarak gelen iki boyutlu string dizisinin sutün değerlerini toplayıp
+//tek boyutlu string dizisne atan kod=
+public class Main {
+    public static String[] birlestir(String a[][],String b[]){
+        String top="";
+        int k=0;
+        for(int i=0;i<a[0].length;i++){
+            for(int j=0;j<a.length;j++){
+                top=top+a[j][i];
+            }
+            b[k]=top;
+            k++;
+            top="";
+        }
+        return b;
+    }
+    public static void main(String[] args) {
+     String c[][]={{"ali","erol"},{"mahir","namlı"},{"emre","şehidhamza"}};
+     String e[]=new String[2];
+     e=birlestir(c,e);
+     for(int i=0;i<e.length;i++)
+         System.out.println(e[i]);
+--------------------------------------------------------------------------
+//parametreden gelen random String değerlerden oluşmuş matrixin sütun değerlerinin toplayıp tek boyutlu dizi şeklinde
+//geri döndüren kod
+     public class Main {
+         public static int k=0;
+         public static String toplam="";
+         public static String[] birlestiren(String a[][]){
+             String birlesmis_hali[]=new String[a[0].length];
+             for (int i=0;i<a.length;i++){
+                 for (int j=0;j<a[0].length;j++){
+                     toplam=toplam+a[j][i];
+                 }
+                 birlesmis_hali[k]=toplam;
+                 k++;
+                 toplam="";
+             }
+             return birlesmis_hali;
+         }
+         public static void main(String[] args) {
+             Scanner keybord=new Scanner(System.in);
+             System.out.println("satır sayısı: ");
+             int x= keybord.nextInt();
+             System.out.println("sütun sayısı: ");
+             int y= keybord.nextInt();
+             Random rnd=new Random();
+             String karakter_toplama="";
+             String a[][]=new String[x][y];
+             for (int i=0;i<a.length;i++){
+                 for (int j=0;j<a[0].length;j++){
+                     for (int e=0;e<5;e++) {
+                         int ascii=(int)(Math.random()*26)+97;
+                         karakter_toplama = karakter_toplama +(char)ascii;
+                     }
+                     a[i][j]=karakter_toplama;
+                     karakter_toplama="";
+                     System.out.println(a[i][j]+"\t");
+                 }
+             }
+             System.out.println("--------------------");
+             String b[]=birlestiren(a);
+             for (int i=0;i<b.length;i++){
+                 System.out.println(b[i]);
+             }
+         }
+     }
+--------------------------------------------------------------------------
+//iki boyutlu String dizisinin içindeki string değerlerinde rakam olmayanları ekrana yazana metod=
+public class Main {
+    public static void rakamolmayan(String a[][]) {
+        int c = 0;
+        for (int i = 0; i < a.length; i++) {
+            for (int j = 0; j < a[0].length; j++) {
+                for (int k = 0; k < a[i][j].length(); k++) {
+                    c = a[i][j].length();
+                    if (a[i][j].charAt(k) >= 48 && a[i][j].charAt(k) <= 57) {
+                        c--;
+                    }
+                }
+                if (c == a[i][j].length()) {
+                    System.out.println(a[i][j] + "  girdiğiniz değerde rakam yok");
+                }
+            }
+        }
+    }
+    public static void main(String[] args) {
+        String b[][] = {{"ali", "futbol2"}, {"alikaan5", "erolali"}, {"555555", "sarılamk"}};
+        rakamolmayan(b);
+----------------------------------------------------------------------------------
+//iki boyutlu random üretilmiş matrix dizisinin içindeki Stringlerinde rakam olmayanları ekrana yazdıran kod
+public class Main {
+      public static void ekrena_yazan(String a[][]){
+        boolean durum=true;
+        for (int i=0;i<a.length;i++){
+            for (int j=0;j<a[0].length;j++){
+                for (int e=0;e<a[i][j].length();e++){
+                    char karakter=a[i][j].charAt(e);
+                    if(karakter>='0' && karakter<='9'){
+                        durum=false;
+                    }
+                }
+                if(durum){
+                    System.out.println("içinde sayı olmayan: "+a[i][j]);
+                }else{
+                    durum=true;
+                }
+            }
+        }
+    }
+    public static void main(String[] args) {
+    Scanner keybord=new Scanner(System.in);
+        System.out.println("lütfen kaç boyutlu dizi üretmek istediğinizi söyleyin");
+        System.out.println("satır: ");
+        int x= keybord.nextInt();
+        System.out.println("sütun: ");
+        int y= keybord.nextInt();
+        String kelime="";
+        String deneme[][]=new String[x][y];
+        for (int i=0;i<deneme.length;i++){
+            for (int j=0;j<deneme[0].length;j++){
+                for (int e=0;e<8;e++){
+                    int ascii=(int)(Math.random()*74)+48;
+                    kelime=kelime+(char)ascii;
+                }
+                deneme[i][j]=kelime;
+                System.out.print(deneme[i][j]+"\t");
+                kelime="";
+            }
+            System.out.println();
+        }
+        ekrena_yazan(deneme);
+    }
+}
+--------------------------------------------------------------------------------------------------------------

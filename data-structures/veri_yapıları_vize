@@ -1,0 +1,965 @@
+//tek yönlü bağlı liste fonksiyonları
+class eleman {
+    eleman ileri;
+    int icerik;
+
+    eleman(int _icerik) {
+        ileri = null;
+        icerik = _icerik;
+    }
+}
+
+public class vizeCalismasi {
+    eleman bas;
+    eleman son;
+    public static int e_say;
+
+    vizeCalismasi() {
+        bas = null;
+        son = null;
+        e_say = 0;
+    }
+
+    public void basa_ekle(eleman yeni) {
+        if (bas == null) {
+            bas = yeni;
+            son = yeni;
+        } else {
+            yeni.ileri = bas;
+            bas = yeni;
+        }
+        e_say++;
+    }
+
+    public void sona_ekle(eleman yeni) {
+        if (son == null) {
+            bas = yeni;
+            son = yeni;
+        } else {
+            son.ileri = yeni;
+            son = yeni;
+        }
+        e_say++;
+    }
+
+    public void araya_ekle(eleman yeni) {
+        eleman tmp, once;
+        tmp = bas;
+        once = bas;
+        int ortanca = e_say / 2;
+        int sayac = 0;
+        while (tmp != null) {
+            once = tmp;
+            tmp = tmp.ileri;
+            if (sayac == ortanca) {
+                once.ileri = yeni;
+                yeni.ileri = tmp;
+            }
+            sayac++;
+        }
+    }
+
+    public void basta_sil() {
+        bas = bas.ileri;
+        if (bas == null) {
+            son = null;
+            System.out.println("silinecek bir veri kalmadı.");
+        }
+        e_say--;
+    }
+
+    public void sondan_sil() {
+        eleman tmp;
+        eleman once = null;
+        tmp = bas;
+        while (tmp != son) {
+            once = tmp;
+            tmp = tmp.ileri;
+        }
+        if (once == null) {
+            bas = null;
+            System.out.println("silinecek veri kalmadı.");
+        } else {
+            son=son.ileri;
+            once.ileri=son;
+            son=once;
+        }
+    }
+
+    public String yazdir() {
+        eleman tmp;
+        tmp = bas;
+        String toplam="";
+        while (tmp != null) {
+            toplam=toplam+tmp.icerik+"-->";
+            tmp = tmp.ileri;
+        }
+        return toplam;
+    }
+
+    public static void main(String[] args) {
+        eleman e = new eleman(55);
+        eleman e2 = new eleman(77);
+        eleman e3 = new eleman(66);
+        vizeCalismasi liste = new vizeCalismasi();
+        liste.basa_ekle(e);
+        liste.sona_ekle(e3);
+        liste.basa_ekle(e2);
+        String s= liste.yazdir();
+        System.out.println(s);
+
+        liste.basta_sil();
+        s= liste.yazdir();
+        System.out.println(s);
+        liste.basta_sil();
+        s= liste.yazdir();
+        System.out.println(s);
+        liste.basta_sil();
+        s= liste.yazdir();
+        System.out.println(s);
+    }
+}
+-----------------------------------------------------------------------------------------------------
+//cift yönlü baglı listeler ile bütün fonksiyonlar
+class eleman {
+    eleman ileri;
+    eleman geri;
+    int icerik;
+
+    public eleman(int _icerik) {
+        icerik = _icerik;
+        ileri = null;
+        geri = null;
+    }
+}
+
+public class CiftListe {
+    eleman bas;
+    eleman son;
+    public static int e_say;
+
+    public CiftListe() {
+        bas = null;
+        son = null;
+        e_say = 0;
+    }
+
+    public void basa_ekle(eleman yeni) {
+        if (bas == null) {
+            bas = yeni;
+            son = yeni;
+        } else {
+            yeni.ileri = bas;
+            bas.geri = yeni;
+            bas = yeni;
+        }
+        e_say++;
+    }
+
+    public void sona_ekle(eleman yeni) {
+        if (son == null) {
+            bas = yeni;
+            son = yeni;
+        } else {
+            son.ileri = yeni;
+            yeni.geri = son;
+            son = yeni;
+        }
+        e_say++;
+    }
+
+    public void bastan_sil() {
+        bas = bas.ileri;
+        if (bas == null) {
+            son = null;
+            System.out.println("silinecek öğe kalmadı");
+        } else {
+            bas.geri = null;
+        }
+        e_say--;
+    }
+
+    public void sondan_sil() {
+        son = son.geri;
+        if (son == null) {
+            bas = null;
+            System.out.println("silinecek öğe kalmadı");
+        } else {
+            son.ileri = null;
+        }
+        e_say--;
+    }
+
+    public String yazdir() {
+        String toplam = "";
+        eleman tmp;
+        tmp = bas;
+        while (tmp != null) {
+            toplam = toplam + tmp.icerik + "<--->";
+            tmp = tmp.ileri;
+        }
+        return toplam;
+    }
+
+    public void araya_ekle(eleman yeni) {
+        eleman tmp = bas, once;
+        int ortanca = e_say / 2;
+        int sayac;
+        sayac = 0;
+        while (tmp != null) {
+            once = tmp;
+            tmp = tmp.ileri;
+            if (sayac == ortanca) {
+                once.ileri = yeni;
+                yeni.geri = once;
+                yeni.ileri = tmp;
+                tmp.geri = yeni;
+            }
+            sayac++;
+        }
+    }
+
+    public int en_kucuk() {
+        eleman tmp = bas;
+        int en_kucuk = tmp.icerik;
+        while (tmp != null) {
+            if (en_kucuk > tmp.icerik) {
+                en_kucuk = tmp.icerik;
+            }
+            tmp = tmp.ileri;
+        }
+        return en_kucuk;
+    }
+
+    public void siralama() {
+        eleman tmp, once;
+        tmp = bas;
+        int tutucu = 0;
+        while (tmp != null) {
+            once = tmp;
+            while (once != null) {
+                if (tmp.icerik > once.icerik) {
+                    tutucu = once.icerik;
+                    once.icerik = tmp.icerik;
+                    tmp.icerik = tutucu;
+                }
+                once = once.ileri;
+            }
+            tmp = tmp.ileri;
+        }
+    }
+
+    public static void main(String[] args) {
+        eleman e = new eleman(77);
+        eleman e2 = new eleman(88);
+        eleman e3 = new eleman(99);
+        CiftListe liste = new CiftListe();
+        liste.basa_ekle(e);
+        liste.sona_ekle(e2);
+        liste.sona_ekle(e3);
+        String s = liste.yazdir();
+        System.out.println(s);
+        System.out.println("buradan sonra araya eklemeli fonsiyonlar.");
+
+        eleman e4 = new eleman(78);
+        liste.araya_ekle(e4);
+        s = liste.yazdir();
+        System.out.println(s);
+        eleman e5 = new eleman(101);
+        liste.araya_ekle(e5);
+        s = liste.yazdir();
+        System.out.println(s);
+
+        int a = liste.en_kucuk();
+        System.out.println("listedeki en kucuk sayı: " + a);
+        liste.siralama();
+        s = liste.yazdir();
+        System.out.println(s);
+
+    }
+}
+----------------------------------------------------------------------------------------------------------
+//tek yönlü dairesel bağlı liste
+class eleman {
+    eleman ileri;
+    int icerik;
+
+    eleman(int _icerik) {
+        icerik = _icerik;
+        ileri = null;
+    }
+}
+
+public class DaireselListe {
+    eleman bas;
+
+    public DaireselListe() {
+        bas = null;
+    }
+
+    public void basa_ekle(eleman yeni) {//baya sıkıntılı bir kod.
+        if (bas == null) {
+            bas = yeni;
+            bas.ileri = bas;
+        } else {
+            eleman tmp;
+            tmp = bas;
+            yeni.ileri = bas;
+            while (tmp.ileri != bas) {
+                tmp = tmp.ileri;
+            }
+            tmp.ileri = yeni;
+            bas = yeni;
+        }
+    }
+
+    public void sona_ekle(eleman yeni) {
+        if (bas == null) {
+            bas = yeni;
+            bas.ileri = bas;
+        } else {
+            eleman tmp;
+            tmp = bas;
+            while (tmp.ileri != bas) {
+                tmp = tmp.ileri;
+            }
+            tmp.ileri = yeni;
+            yeni.ileri = bas;
+        }
+    }
+
+    public void bastan_sil() {
+        if (bas == null) {
+            System.out.println("liste boş");
+        } else if (bas.ileri == bas) {
+            bas = null;
+        } else {
+            eleman tmp = bas;
+            while (tmp.ileri != bas) {
+                tmp = tmp.ileri;
+            }
+            tmp.ileri = bas.ileri;
+            bas = bas.ileri;
+        }
+    }
+
+    public void sondan_sil() {
+        if (bas == null) {
+            System.out.println("liste boş");
+        } else if (bas == bas.ileri) {
+            bas = null;
+        } else {
+            eleman tmp = bas;
+            eleman once = null;
+            while (tmp.ileri != bas) {
+                once = tmp;
+                tmp = tmp.ileri;
+            }
+            once.ileri = bas;
+            tmp.ileri = null;
+        }
+    }
+
+
+    public String yazdir() {
+        eleman tmp = bas;
+        String toplam = "";
+        if (tmp== null) {
+            System.out.println("liste boş yazılamaz.");
+        } else {
+            toplam = toplam + tmp.icerik + "-->";
+            while (tmp.ileri != bas) {
+                tmp = tmp.ileri;
+                toplam = toplam + tmp.icerik + "-->";
+            }
+        }
+        return toplam;
+    }
+
+    public static void main(String[] args) {
+        eleman e = new eleman(99);
+        eleman e2 = new eleman(88);
+        eleman e3 = new eleman(77);
+        DaireselListe liste = new DaireselListe();
+        liste.basa_ekle(e3);
+        liste.basa_ekle(e2);
+        liste.basa_ekle(e);
+        String s = liste.yazdir();
+        System.out.println(s);
+        liste.bastan_sil();
+        s = liste.yazdir();
+        System.out.println(s);
+        liste.sondan_sil();
+        s = liste.yazdir();
+        System.out.println(s);
+        liste.sondan_sil();
+        s = liste.yazdir();
+        System.out.println(s);
+
+    }
+}
+--------------------------------------------------------------------------------------------------------------
+//cift yönlü dairesel bağlı liste //bu kod blokları çalışmıyor daha sonra tekrar bak.
+class eleman {
+    eleman ileri;
+    eleman geri;
+    int icerik;
+
+    eleman(int _icerik) {
+        icerik = _icerik;
+        ileri = null;
+        geri = null;
+    }
+}
+
+public class DaireselListe {
+    eleman bas;
+
+    public DaireselListe() {
+        bas = null;
+    }
+
+    public void basa_ekle(eleman yeni) {
+        if (bas == null) {
+            bas = yeni;
+            bas = bas.ileri;
+            bas=bas.geri;
+        } else {
+            yeni.ileri = bas;
+            yeni.geri = bas.geri;
+            bas.geri.ileri = yeni;
+            bas.geri = yeni;
+            bas = yeni;
+        }
+    }
+
+    public void sona_ekle(eleman yeni) {
+        if (bas == null) {
+            bas = yeni;
+            bas = bas.ileri;
+            bas=bas.geri;
+        } else {
+            yeni.geri = bas.geri;
+            yeni.ileri = bas;
+            bas.geri.ileri = yeni;
+            bas.geri = yeni;
+        }
+    }
+
+    public String yazdir() {
+        eleman tmp = bas;
+        String toplam = "";
+        while (tmp.ileri != bas) {
+            toplam = toplam + tmp.icerik + "<--->";
+            tmp = tmp.ileri;
+        }
+        return toplam;
+    }
+
+    public static void main(String[] args) {
+        eleman e = new eleman(99);
+        eleman e2 = new eleman(77);
+        eleman e3 = new eleman(44);
+        DaireselListe liste = new DaireselListe();
+        liste.basa_ekle(e3);
+        liste.sona_ekle(e2);
+        liste.sona_ekle(e);
+        String s = liste.yazdir();
+        System.out.println(s);
+    }
+}
+----------------------------------------------------------------------------------------------
+***********************STACK***************************************************
+//yığıtların temel olarak 4 işlemi vardır
+1)yığıt boş mu?
+2)yığıt dolu mu?
+3)push(ekleme) işlemi
+4)pop(çıkarma) işlemi
+******************************************
+//diziler ile stack oluşturma (açıklama: dizilerin belli bir kapasitesi vardır ona göre yap.)
+public class Yigit {
+    int kapasite;
+    int dizi[];
+    int ust;
+
+    public Yigit(int _kapasite) {
+        kapasite = _kapasite;
+        dizi = new int[kapasite];
+        ust = -1;
+    }
+
+    //1)bos_Mu
+    public boolean bos_mu() {
+        return ust == -1;
+    }
+
+    //2)dolu_mu
+    public boolean dolu_mu() {
+        return ust == kapasite - 1;
+    }
+    //3)push(ekleme)
+
+    public void push(int yeni) {
+        if (dolu_mu()) {
+            System.out.println("liste dolu.");
+        } else {
+            ust = ust + 1;
+            dizi[ust] = yeni;
+        }
+    }
+
+    //4)pop
+    public int pop() {
+        int tutucu = 0;
+        if (bos_mu()) {
+            System.out.println("cıkarılacak veri kalmadı.");
+        } else {
+            tutucu = dizi[ust];
+            ust = ust - 1;
+        }
+        return tutucu;
+    }
+
+    public void yazdir(){
+        for (int i=ust;i>=0;i--){
+            System.out.print(dizi[i]+"---");
+        }
+    }
+
+    public void sirala(){
+        int tutucu=0;
+        for (int i=0;i<=ust;i++){
+            for (int j=0;j<=ust;j++){
+                if (dizi[i]>dizi[j]){
+                    tutucu=dizi[j];
+                    dizi[j]=dizi[i];
+                    dizi[i]=tutucu;
+                }
+            }
+        }
+    }
+
+    public int en_kucuk(){
+        int en_kucuk;
+        en_kucuk=dizi[0];
+        for (int i=0;i<=ust;i++){
+            if (en_kucuk>dizi[i]){
+                en_kucuk=dizi[i];
+            }
+        }
+
+        return en_kucuk;
+    }
+
+    public static void main(String[] args) {
+        Yigit yigit=new Yigit(5);
+        yigit.push(55);
+        yigit.push(77);
+        yigit.push(99);
+        yigit.push(101);
+        yigit.push(5);
+        yigit.yazdir();
+        System.out.println("sıralı hali");
+        yigit.sirala();
+        yigit.yazdir();
+        int a= yigit.en_kucuk();
+        System.out.println("en kücük veri: "+a);
+    }
+}
+---------------------------------------------------------------------------------------
+//baglı listeler ile stack oluşturma
+class eleman {
+    eleman ileri;
+    int icerik;
+
+    public eleman(int _icerik) {
+        icerik = _icerik;
+        ileri = null;
+    }
+}
+
+
+public class Yigit {
+    eleman ust;
+
+    Yigit() {
+        ust = null;
+    }
+
+    //bos_mu
+    public boolean bos_mu() {
+        return ust == null;
+    }
+    //dolu_mu //bağlı listelerde doluluk olamaz
+
+    public void push(eleman yeni) {
+        if (bos_mu()) {
+            ust = yeni;
+        } else {
+            yeni.ileri = ust;
+            ust = yeni;
+        }
+    }
+
+    public int pop() {
+        int geri = ust.icerik;
+        ust = ust.ileri;
+        if (bos_mu()) {
+            System.out.println("listenizde eleman kalmadı");
+        }
+        return geri;
+    }
+
+    public String yazdir() {
+        String toplam = "";
+        eleman tmp = ust;
+        while (tmp != null) {
+            toplam = toplam + tmp.icerik + "-->";
+            tmp = tmp.ileri;
+        }
+        return toplam;
+    }
+
+
+    public static void main(String[] args) {
+        eleman e2 = new eleman(55);
+        eleman e3 = new eleman(99);
+        eleman e4 = new eleman(200);
+        eleman e5 = new eleman(101);
+        Yigit yigit = new Yigit();
+        yigit.push(e2);
+        yigit.push(e3);
+        yigit.push(e4);
+        yigit.push(e5);
+       String s=yigit.yazdir();
+        System.out.println(s);
+        System.out.println("fonsiyonlar sonraki işlemler.");
+        int a= yigit.pop();
+        System.out.println("çıkarılan değer: "+a);
+        s=yigit.yazdir();
+        System.out.println(s);
+        yigit.pop();
+        yigit.pop();
+        s=yigit.yazdir();
+        System.out.println(s);
+        yigit.pop();
+        s=yigit.yazdir();
+        System.out.println(s);
+        eleman e6=new eleman(404);
+        yigit.push(e6);
+        s=yigit.yazdir();
+        System.out.println(s);
+    }
+}
+----------------------------------------------------------------------------------------------
+**********************************************KUYRUK****************************************
+//kaydırmalı kuyruk sistemi
+public class kuyruk {
+    int dizi[];
+    int kapasite;
+    int son;
+
+    kuyruk(int _kapasite) {
+        kapasite = _kapasite;
+        dizi = new int[kapasite];
+        son = -1;
+    }
+
+    //bos_mu
+    public boolean bos_mu() {
+        return son == -1;
+    }
+
+    public boolean dolu_mu() {
+        return son == kapasite - 1;
+    }
+
+    public void enqueu(int yeni) {
+        if (dolu_mu()) {
+            System.out.println("kuyruk dolu işlem yapılamaz.");
+        } else {
+            son = son + 1;
+            dizi[son] = yeni;
+        }
+    }
+
+    public int dequeue() {
+        int geri = dizi[0];
+        int i = 0;
+        if (bos_mu()) {
+            System.out.println("kuyruğunuz zaten boş");
+        } else {
+            while (i != son) {
+                dizi[i] = dizi[i + 1];
+                i++;
+            }
+            son = son - 1;
+        }
+        return geri;
+    }
+
+    public void yazdir() {
+        for (int i = son; i >= 0; i--) {
+            System.out.print(dizi[i] + "---");
+        }
+    }
+
+    public static void main(String[] args) {
+        kuyruk kuyruk = new kuyruk(4);
+        kuyruk.enqueu(55);
+        kuyruk.enqueu(77);
+        kuyruk.enqueu(99);
+        kuyruk.enqueu(101);
+        kuyruk.yazdir();
+        kuyruk.dequeue();
+        System.out.println();
+        kuyruk.yazdir();
+        int a= kuyruk.dequeue();
+        System.out.println("çıkarılan sayı: "+a);
+        kuyruk.yazdir();
+        kuyruk.enqueu(465);
+    }
+}
+--------------------------------------------------------------------------------------------------------------
+//bağlı listeler ile oluşturulmuş kuyruk modeli
+class eleman {
+    eleman ileri;
+    int icerik;
+
+    public eleman(int _icerik) {
+        icerik = _icerik;
+        ileri = null;
+    }
+}
+
+public class kuyruk {
+    eleman bas;
+    eleman son;
+
+    public kuyruk() {
+        bas = null;
+        son = null;
+    }
+
+    public void enqueue(eleman yeni) {
+        if (bas == null) {
+            bas = yeni;
+            son = yeni;
+        } else {
+            yeni.ileri = bas;
+            bas = yeni;
+        }
+    }
+
+    public int dequeue() {
+        eleman tmp, once = null;
+        tmp = bas;
+        int tutucu = 0;
+        while (tmp.ileri != null) {
+            once = tmp;
+            tmp = tmp.ileri;
+        }
+        if (once == null) {
+            System.out.println("listede cıkarılacak eleman yok.");
+        } else {
+            once.ileri = son.ileri;
+            tutucu = son.icerik;
+            son=once;
+        }
+        return tutucu;
+    }
+
+    public String yazdir() {
+        eleman tmp = bas;
+        String toplam = "";
+        while (tmp != null) {
+            toplam = toplam + tmp.icerik + "-->";
+            tmp = tmp.ileri;
+        }
+        return toplam;
+    }
+
+
+    public static void main(String[] args) {
+        eleman e = new eleman(55);
+        eleman e2 = new eleman(99);
+        eleman e3 = new eleman(77);
+        kuyruk kuyruk = new kuyruk();
+        kuyruk.enqueue(e);
+        kuyruk.enqueue(e3);
+        kuyruk.enqueue(e2);
+        String s = kuyruk.yazdir();
+        System.out.println(s);
+        int x= kuyruk.dequeue();
+        System.out.println("çıkarılan değer: "+x);
+        s = kuyruk.yazdir();
+        System.out.println(s);
+        x= kuyruk.dequeue();
+        System.out.println("çıkarılan değer: "+x);
+        s = kuyruk.yazdir();
+        System.out.println(s);
+        x= kuyruk.dequeue();
+        System.out.println("çıkarılan değer: "+x);
+    }
+}
+--------------------------------------------------------------------------------------------------
+//çevrimsel kuyruk en meşhur bu var
+public class kuyruk {
+    int dizi[];
+    int kapasite;
+    int bas;
+    int son;
+    int e_say;
+
+    public kuyruk(int _kapasite) {
+        kapasite = _kapasite;
+        dizi = new int[kapasite];
+        bas = 0;
+        son = 0;
+        e_say = 0;
+    }
+
+    public boolean dolu_mu() {
+        return bas == son && e_say != 0;
+    }
+
+    public boolean bos_mu() {
+        return bas == son && e_say == 0;
+    }
+
+    public void enqueue(int yeni) {
+        if (dolu_mu()) {
+            System.out.println("üzgünüz kapasite dolu");
+        } else {
+            dizi[bas] = yeni;
+            bas = (bas + 1) % kapasite;
+            e_say++;
+        }
+    }
+
+    public int  dequeue(){
+        int tutucu=0;
+        if (bos_mu()){
+            System.out.println("çıkarılacak veri yoktur.");
+        }else{
+            tutucu=dizi[son];
+            son=(son+1)%kapasite;
+            e_say--;
+        }
+        return tutucu;
+    }
+
+    public void yazdir(){
+        for (int i=0;i<=son;i++){
+            System.out.print(dizi[i]+"--");
+        }
+    }
+
+    public static void main(String[] args) {
+    kuyruk kuyruk=new kuyruk(5);
+    kuyruk.enqueue(55);
+    kuyruk.enqueue(99);
+    kuyruk.enqueue(77);
+    kuyruk.yazdir();
+    kuyruk.dequeue();
+
+    kuyruk.yazdir();
+
+
+    }
+}
+-----------------------------------------------------------------------------
+//çevresel kuyruk modeli
+public class kuyruk {
+    int dizi[];
+    int kapasite;
+    int bas,son;
+    int eleman_say;
+    public  kuyruk(int _kapasite){
+        kapasite=_kapasite;
+        dizi=new int[kapasite];
+        bas=0;son=0;eleman_say=0;
+    }
+    public boolean bos_mu(){
+        if (eleman_say==0 && bas==son){
+            return true;
+        }else{
+            return false;
+        }
+    }
+
+    public boolean dolu_mu(){
+        if (eleman_say!=0 && bas==son){
+            return true;
+        }else{
+            return false;
+        }
+    }
+
+    public void ekle(int yeni){
+        if (!dolu_mu()){
+            dizi[bas]=yeni;
+            bas=(bas+1)%kapasite;
+            eleman_say++;
+        }else{
+            System.out.println("kuyrukta yer yok üzgünüz bu veri:"+ yeni +" eklenemez");
+        }
+    }
+
+    public int cikartma(){
+        int yol=-1;
+        if (!bos_mu()){
+            yol=dizi[son];
+            son=(son+1)%kapasite;
+            eleman_say--;
+            return yol;
+        }else{
+            System.out.println("üzgünüz hiçbir veri kalmadı.");
+            return yol;
+        }
+    }
+
+    public void yazdirma(){
+        if (bas==0) {
+            for (int i = 0; i < kapasite; i++) {
+                System.out.print(dizi[i] + "---");
+            }
+        }else{
+            for (int i=bas;i<kapasite;i++){
+                System.out.print(dizi[i]+"---");
+            }
+        }
+    }
+
+    public static void main(String[] args) {
+        kuyruk sira=new kuyruk(3);
+        int a=15;
+        int b=50;
+        int c=100;
+        sira.ekle(c);
+        sira.ekle(a);
+        sira.ekle(b);
+        sira.yazdirma();
+        sira.cikartma();
+        System.out.println();
+        sira.yazdirma();
+        sira.ekle(150);
+        System.out.println();
+        sira.yazdirma();
+        System.out.println();
+        int x= sira.cikartma();
+        System.out.println("çıkarılacak değer: "+x);
+        sira.yazdirma();
+        x=sira.cikartma();
+        System.out.println();
+        System.out.println("çıkarılacak değer: "+x);
+        x=sira.cikartma();
+        System.out.println();
+        System.out.println("çıkarılacak değer: "+x);
+        x=sira.cikartma();
+        System.out.println();
+        System.out.println("çıkarılacak değer: "+x);
+
+    }
+}
+-------------------------------------------------------------------------------------------

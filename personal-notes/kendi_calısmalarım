@@ -1,0 +1,874 @@
+EV çalışmalarım kendim ve btk  java
+-----------------------------------------
+//parametreden gelen dizideki asalları ekrana yazan ve main içerisinde birden fazla kez çağrılmış metod==
+public class Main {
+    public static void asalVarMı(int a[]) {
+        int sayac = 0;
+        for (int i = 0; i < a.length; i++) {
+            for (int j = 2; j < a[i]; j++) {
+                if (a[i] % j == 0) {
+                    sayac++;
+                }
+            }
+            if (sayac == 0) {
+                System.out.println("dizinizdeki asal sayı: " + a[i] + " ve sırası:" + i);
+            }
+            sayac = 0;
+        }
+    }
+    public static void main(String[] args) {
+        int b[] = {5, 9, 11, 7, 13, 29, 31, 32, 38};
+        System.out.println(" _'B' dizisi için değerler_ ");
+        asalVarMı(b);
+        System.out.println();
+        System.out.println(" _'c' dizisi için değerler_");
+        int c[] = {71, 83};
+        asalVarMı(c);
+    }
+-------------------------------------------------------------------------------
+//metodlarda farklı bir parametre gösterimi=
+public class Main {
+    public static int toplam(int... sayılar){
+       int toplam=0;
+       for(int sayı:sayılar){
+           toplam+=sayı;
+       }
+       return toplam;
+    }
+
+    public static void main(String[] args) {
+        int a=toplam(5,77,1,3,4);
+        System.out.println(a);
+-----------------------------------------------------------
+//not classlar hem attribute hemde operasyonlar içermemelidirler tek sorumluluğu olan class lar her zaman
+//daha kullanışlıdır
+//1.class sayfası
+public class Product {
+    //attribute || field deniliyor bunlara
+    int id;
+    String name;
+    String description;
+    double price;
+    int stockAmount;
+}
+//2.class sayfası
+public class ProductManager {
+    protected void add(Product a){
+        System.out.println("ürününüz eklenmiştir.");
+    }
+}
+//ve son class main class
+public class Main {
+    public static void main(String[] args) {
+    Product p=new Product();
+    p.id=2415;
+    p.name="ali";
+    p.price=25600.0;
+        System.out.println(p.id);
+        System.out.println( p.name);
+        System.out.println(p.price);
+    ProductManager ekle=new ProductManager();
+    ekle.add(p);
+}
+--------------------------------------------------------------------------------------
+//Encapsulation demek özel erişimdir, erişimi engellenmiş demektir getter ve setterler iş yapar bundan sonra
+//getter reading yapar sadece setter ise atama overwriting yapar.
+//aynı sınıfın hem parametreli bir kurucusu hem de parametresiz kurucu(yapıcı blok) metodu olabilir.
+//ama tabiki bu kurucu metodların temsil ettiği nesneler farklı olur özellikleri aynı olmayabilir.
+class Protect{
+    private String name;
+    private int id;
+    private int price;
+    public Protect(String _name,int _id,int _price){
+            name=_name;
+            id=_id;
+            price=_price;
+    }
+    public Protect(){
+
+    }
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public int getPrice() {
+        return price;
+    }
+
+    public void setPrice(int price) {
+        this.price = price;
+    }
+    public String getkod(){
+        String a=String.valueOf(id);
+        return this.name.charAt(0)+a;
+    }
+}
+class ProtectManager{
+    void add(Protect a){
+        System.out.println(a.getName() +"  adlı ürün sisteme eklenmiştir");
+        System.out.println(" ve fiyatı şu kadardır: "+ a.getPrice());
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+    Protect p1=new Protect();
+    Protect p2=new Protect("Bilgisayar",14,10000);
+    p1.setName("Bilgisayar");
+    p1.setId(14);
+    p1.setPrice(10000);
+    ProtectManager m1=new ProtectManager();
+    m1.add(p1);
+        System.out.println("ürünün kodu: "+p1.getkod());
+        System.out.println("2.ürünün kodu: "+p2.getkod());
+------------------------------------------------------------------------------------
+//overloadingin bir farklı versiyonu aynı class içerisinde ilk topla methodunda iki parametreli bir toplama işlemi
+//yaptırıyorken ikinci aynı toplam adlı metotta ise üç parametreli olduğu için aynı isimli olmasına rağmen bir
+//sorun ile karşılaşmadık.
+ class dortislem{
+     public int topla(int sayı1,int sayı2){
+         return sayı1+sayı2;
+     }
+     public int topla(int sayı1,int sayı2,int sayi3){
+         return sayı1+sayı2+sayi3;
+     }
+ }
+ public class Main {
+     public static void main(String[] args) {
+     dortislem islem=new dortislem();
+         System.out.println(islem.topla(5,7));
+         System.out.println(islem.topla(4,8,12));
+-------------------------------------------------------------------------------------
+//inheritors(extends) yani miras, kalıtım alma bir sınıfın diğer sıonıftan miraaas veya kalıtım almasına denilen ad.
+//burada anlatılmak istenilen olay iki classsın ortak olan özelliklerini bir class altında tutarak gereksiz işlmelerden7
+//kendimizi kurtarıyoruz göründüğü gibi normalde firstname ne employes ne de customer classının içinde olmamasına
+//rağmen main classında ikisininde firstname yi kullanılabilir durumda çünkü ikiside person classından extends yaptılar.
+class employee extends person{
+    double price;
+}
+class customer extends person{
+    String email;
+    int id;
+}
+class person{
+    String firstname;
+    String lastname;
+}
+public class Main {
+    public static void main(String[] args) {
+    employee e=new employee();
+    customer c=new customer();
+        System.out.println(e.firstname);
+        System.out.println(c.firstname);
+--------------------------------------------------------------------------------
+//bu örnekte ise aynı classların miras aldıkları sınıf aynı olmasına rağmen main içerisinde yazdırdıkları değerlerin farklı
+//olduğunu görmekteyiz bunun sebebi nesnelerin birinbirinden bağımsız hareket etmesidir her nesne gidip farklı biçim almıştır
+//sebebi biz nesneyi oluşturduğumuz kurucu metoduna farklı isimler verik o isimler ise miras aldıkları sınıfa giderek
+//miras aldıkları değişkene atadı aynı şey gibiler iki kardeş ne kadar kardeş olsada birebir aynı değillerdir
+//benzerlik vardır ama genleri tıpa tıp aynı olmadığı gibi farklı özellikleri olanbilirler.
+class employee extends person{
+    double price;
+    employee(String firstname,String lastname){
+        super(firstname,lastname);
+    }
+}
+class customer extends person{
+    String email;
+    int id;
+    customer(String firstname,String lastname){
+        super(firstname,lastname);
+    }
+}
+class person{
+    String firstname;
+    String lastname;
+    person(String _firstname,String _lastname){
+        firstname=_firstname;
+        lastname=_lastname;
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+    employee e=new employee("Birkan","Erol");
+    customer c=new customer("ALİ","EROL");
+        System.out.println(e.firstname);
+        System.out.println(c.firstname);
+
+    }
+}
+------------------------------------------------------------------------------------
+//overriding yapısıını inceledik burada üç class aynı sınıftan extends edildi yani miras aldı hesapla adlı metodu
+//fakat main üzerinde her biri farklı sonuc verdi.
+//eğer bir miras alınan sınıfın içindeki metodun kullanılmasını istemiyorsan metodu (*final*) özel kelimesi ile yapılır.
+class BaseKrediManager{
+    public double hesapla(int tutar){
+        return tutar*1.18;
+    }
+}
+class TarimKrediManager extends BaseKrediManager{
+    public double hesapla(int tutar){
+        System.out.print(" çifçi kredisi için: ");
+        return tutar*1.18;
+    }
+}
+class OgretmenKrediManager extends BaseKrediManager {
+    public double hesapla(int tutar) {
+        System.out.print(" ogretmrenw kredisi için: ");
+        return tutar * 1.18;
+    }
+}
+class OgrenciKrediManager extends BaseKrediManager{
+    public double hesapla(int tutar){
+        System.out.print(" öğrenci kredisi için: ");
+        return tutar*1.08;
+    }
+}
+public class Main{
+    public static void main(String[] args) {
+    BaseKrediManager[] kredilers=new BaseKrediManager[]{new TarimKrediManager(),new OgretmenKrediManager(),new OgrenciKrediManager()};
+    for (BaseKrediManager kredi:kredilers){
+        System.out.println(kredi.hesapla(1000)+" tl faizli geri ödeme tutarı");
+    }
+------------------------------------------------------------------------
+//abstract soyut sınıflara örnek bir soru çözümü +override
+abstract class GameCalculator{
+    abstract void hesapla();
+    public final void gameOver(){
+        System.out.println("oyun bitti");
+    }
+}
+class womanCalculator extends GameCalculator{
+    @Override
+    void hesapla() {
+        System.out.println("puanı:95");
+    }
+}
+class ManCalculator extends GameCalculator{
+    @Override
+    void hesapla() {
+        System.out.println("puanı: 90");
+    }
+}
+class KidsCalculator extends GameCalculator{
+    @Override
+    void hesapla() {
+        System.out.println("puanı:100");
+    }
+}
+public class Main{
+    public static void main(String[] args) {
+    GameCalculator[] game= new GameCalculator[]{new KidsCalculator(),new ManCalculator(),new womanCalculator()};
+    for (GameCalculator score:game){
+        score.hesapla();
+        score.gameOver();
+    }
+----------------------------------------------------------------------------------
+//burada nesne türetmenin  ve abstractın önemini vurguluyoruz bu örnekte
+abstract class BaseDataManger {
+    abstract void getData();
+}
+class SqlServer extends BaseDataManger{
+    @Override
+    void getData() {
+        System.out.println("Data getirildi: SQL");
+    }
+}
+class OracleData extends BaseDataManger{
+    @Override
+    void getData() {
+        System.out.println("Data getirildi: Oracle");
+    }
+}
+class customerManager{
+    BaseDataManger baseDataManger;
+    public void customer(){
+        baseDataManger.getData();
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+    customerManager c1=new customerManager();
+    c1.baseDataManger=new OracleData();
+    c1.customer();
+-------------------------------------------------------------------------------------------
+//interface kullanımları ile alakalı bir örnek var burada interfaceler referans tutabilir main üzerinden ne kadar
+//interfacelerin nesnesinin oluşturamasakta onu implements eden başka bir sınıfı main üzerinde göstererek referansını
+//tutabilir bir class birdan fazla interface içerebilir ama sadece bir tane extend yani sınıf mirası içerir*
+interface ICustomer{
+    void add();
+}
+class oracle implements ICustomer{
+    @Override
+    public void add() {
+        System.out.println("oracle veriye eklendi");
+    }
+}
+class mySql extends oracle implements ICustomer{
+    @Override
+    public void add() {
+        System.out.println("mysql veriye eklendi");
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        ICustomer c1=new oracle();
+        c1.add();
+--------------------------------------------------------------------------------------------
+//
+interface robot{
+    public void add();
+}
+class motor implements robot{
+    @Override
+    public void add() {
+        System.out.println("motor hazır çalıştır şu amq arabasını artık");
+    }
+}
+class sanziman{
+    private robot r;
+    public sanziman(robot _r){
+        r=_r;
+    }
+    public void add(){
+        r.add();
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+    sanziman s=new sanziman(new motor());
+    s.add();
+--------------------------------------------------------------------------------------------
+//grafik çalışmaları
+class panelim extends JPanel{
+    public void paintComponent(Graphics g){
+        for (int i=50;i<150;i+=20)
+        g.drawString("ALİ EROL",200,i);
+    }
+}
+class graphic extends JFrame{
+    public graphic(){
+    add(new panelim());
+    }
+}
+public class Main{
+    public static void main(String[] args) {
+    graphic form=new graphic();
+    form.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    form.setTitle("ilk arayüz uygulaması");
+    form.setSize(500,500);
+    form.setVisible(true);
+    form.setLocationRelativeTo(null);
+    }
+}
+------------------------------------------------------------------------------
+//grif pekiştimeleri Threadler ile olan graphiclere gidicem çünkü birazdan
+class panelim extends JPanel {
+    @Override
+    public void paintComponent(Graphics g) {
+        g.drawLine(20, 20, 300, 300);
+            for (int i = 20; i < 400; i += 50) {
+                g.drawString("ALİ EROL", i, i);
+        }
+    }
+}
+class grafik extends JFrame {
+    public grafik() {
+        add(new panelim());
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        grafik form = new grafik();
+        form.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        form.setTitle("mükemmel hissediyorum");
+        form.setSize(400, 400);
+        form.setVisible(true);
+        form.setLocationRelativeTo(null);
+    }
+}
+--------------------------------------------------------------------------------------------
+//hem kara hem oval çizebildiğimiz java kodları
+class panelim extends JPanel{
+     public void paintComponent(Graphics g){
+         g.drawLine(100,100,300,100);
+         g.drawLine(100,100,100,150);
+         g.drawLine(300,100,300,150);
+         g.drawLine(100,150,300,150);
+         //g.drawRect(200,200,100,50);//yukardaki dört satır kodun tek satılık hali:)
+         g.drawOval(getWidth()/2-20,getHeight()/2-20,100,100);
+         g.drawRect(getWidth()/2-20,getHeight()/2-20,100,100);
+     }
+}
+class grafik extends JFrame{
+    public grafik(){
+    add(new panelim());
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+   grafik form =new grafik();
+   form.setVisible(true);
+   form.setSize(400,400);
+   form.setTitle("mükemmelim");
+   form.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+   form.setLocationRelativeTo(null);
+----------------------------------------------------------------------------------------
+//bu örnekte çizmek istediğimiz şeyler hem renkli hemde içi dolu rengi veren g.setColor fonsiyonu iken içi doluluğu
+//veren fonksiyon ise g.fill dir
+class panelim extends JPanel{
+    public void paintComponent(Graphics g){
+        for (int i=0;i<500;i+=10) {
+            g.setColor(Color.red);
+            g.drawOval(i, i, 70, 70);
+            g.setColor(Color.BLUE);
+            g.drawString("ALİ EROL",300,100);
+            g.setColor(Color.black);
+            g.fillRect(300,200,70,70);
+            g.setColor(Color.CYAN);
+            g.fillOval(50,350,70,70);
+        }
+    }
+}
+class grafik extends JFrame{
+    public grafik(){
+    add(new panelim());
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+    grafik form=new grafik();
+    form.setTitle("mükemmelim be");
+    form.setSize(500,500);
+    form.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    form.setLocationRelativeTo(null);
+    form.setVisible(true);
+---------------------------------------------------------------------------------------
+//yüzde grafiğine parti oy dağalımlarına göre renkli bir şekilde çember grafiğini çizdik
+class panelim extends JPanel{
+    public void paintComponent(Graphics g){
+       //parti oy dağılımları:A=%40,B=%35,C=%20,D=%5
+        g.setColor(Color.red);
+       double aci=360*40/100.0;
+       g.fillArc(150,150,300,300,0,(int) aci);
+       double yaci=360*35/100.0;
+       g.setColor(Color.CYAN);
+       g.fillArc(150,150,300,300,(int)aci,(int)yaci);
+       int x=(int)aci+(int)yaci;
+       g.setColor(Color.YELLOW);
+       aci=360*20/100.0;
+       g.fillArc(150,150,300,300,x,(int)aci);
+       g.setColor(Color.black);
+       int b=x+(int)aci;
+       yaci=360*5/100.0;
+       g.fillArc(150,150,300,300,b,(int) yaci);
+    }
+}
+class grafik extends JFrame{
+    public grafik(){
+       add(new panelim());
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+    grafik form=new grafik();
+    form.setVisible(true);
+    form.setSize(500,500);
+    form.setTitle("ben bitti demeden bitmez");
+    form.setLocationRelativeTo( null);
+    form.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+----------------------------------------------------------------------------------------
+//paint metodlarini ve g.fillarc fonksiyonları sayesinde pervana çizdik
+class panelim extends JPanel{
+    public void paintComponent(Graphics g){
+      int x_merkez=getWidth()/2;
+      int y_merkez=getHeight()/2;
+      int r=(int)Math.min(getWidth(),getHeight()*0.4);
+      int x=x_merkez-r;
+      int y=y_merkez-r;
+      g.fillArc(x,y,2*r,2*r,0,30);
+      g.fillArc(x,y,2*r,2*r,80,30);
+      g.fillArc(x,y,2*r,2*r,160,30);
+      g.fillArc(x,y,2*r,2*r,240,30);
+      g.fillArc(x,y,2*r,2*r,300,30);
+
+      g.setColor(Color.red);
+      g.fillRect(getWidth()/2-50,getHeight()/2-50,100,100);
+
+    }
+}
+class grafik extends JFrame{
+    public grafik(){
+        add(new panelim());
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+    grafik form=new grafik();
+    form.setVisible(true);
+    form.setSize(1000,1000);
+    form.setLocationRelativeTo(null);
+    form.setTitle("pervane");
+    form.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+-------------------------------------------------------------------------------
+//bu örnekte şunu yaptık paintComponent metodunun altında polygon nesnesi oluşturarak bu nesneye verdiğimiz noktaları
+//g.drawpolygon fonsikyonu ile noktaların arasına çizgi çekerek poligon haline getirdi
+class panelim extends JPanel{
+    public void paintComponent(Graphics g){
+        Polygon p=new Polygon();
+        g.setColor(Color.red);
+        p.addPoint(100,100);
+        p.addPoint(160,100);
+        p.addPoint(100,300);
+        p.addPoint(160,300);
+        g.drawPolygon(p); //   g.drawPolyline(p.xpoints,p.ypoints,p.npoints);
+//şeklinde eğer yazmış olsaydık bir poligon değil verdiğimiz noktalar arasına çizgi çekmiş olurduk.
+    }
+}
+class grafik extends JFrame{
+    public grafik(){
+        add(new panelim());
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+    grafik form=new grafik();
+    form.setVisible(true);
+    form.setSize(500,500);
+    form.setLocationRelativeTo(null);
+    form.setTitle("pervane");
+    form.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    }
+}
+------------------------------------------------------------------------------
+//x^2 nin grafik çizimi 500 e 500 olan fromda
+class panelim extends JPanel{
+    public void paintComponent(Graphics g){
+        Polygon p=new Polygon();
+       g.drawLine(0,getHeight()/2,getWidth(),getHeight()/2);
+       g.drawLine(getWidth()/2,0,getWidth()/2,getHeight());
+       double olcekleme=0.066;
+       for (int i=-250;i<=250;i++){
+        p.addPoint(i+240,230-(int)(i*i*olcekleme));
+       }
+        g.drawPolyline(p.xpoints,p.ypoints,p.npoints);
+    }
+}
+class grafik extends JFrame{
+    public grafik(){
+        add(new panelim());
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+    grafik form=new grafik();
+    form.setVisible(true);
+    form.setSize(500,500);
+    form.setLocationRelativeTo(null);
+    form.setTitle("pervane");
+    form.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    }
+}
+------------------------------------------------------------------------------
+//Java Applet.repaint()
+//Sayfayı yeniden paint etmeye yani yeniden tasarlanması sağlar.
+----------------------------------------------------------
+//nesne tabanlı programlamada interfacelerin nasıl nesne tuttuğunu ve doğru kullanımını gösteren kod
+interface arayuz{
+        void add();
+}
+class naber implements arayuz{
+        @Override
+        public void add() {
+                System.out.println("naber lan.");
+        }
+}
+class canavar_gucleniyor implements arayuz{
+        @Override
+        public void add() {
+                System.out.println("gelişiyorum ve dönüşüyorum güçleniyorum giderek.");
+        }
+}
+class customer_dal{
+       private arayuz nesne;
+       public customer_dal(arayuz arayuz){
+           this.nesne=arayuz;
+       }
+      public void add(){
+              nesne.add();
+       }
+}
+public class Main {
+        public static void main(String[] args) {
+       customer_dal customer_dal=new customer_dal(new naber());
+       customer_dal.add();
+        }
+}
+--------------------------------------------------------------------------
+//**ÖNEMLİ**// yapıcı bloklar new lenerek çalışır ama  başka bir sınıftaki bir metodu static yaparak class üzerinden çağırırsan
+//**ÖNEMLİ**// o classın new lenemediği için kurucu metodu çalışmaz sadece o classın içindeki metod çalışır.
+-------------------------------------------------------------------------
+//import etmemizin asıl sebebi ulaşmak istediğimiz classın başka bir pakette olması ile alakalı mesela Scanner ifadesi
+//başka bir paketteki bir class o yüzden impport etmeden kullanamıyoruz import ettikten sonra ise o classın nesnnesini
+//üreterek devam ediyuoruz class içinde işlme yapmak istiyorsak tabi yani class içindeki herhangi bir metoda erişmek
+//istiyorsak nesne üreteriz.
+--------------------------------------------------------------------------
+//import ve paket ismini kullandıktan sonra * ifadesini kullanırsanız paketteki tüm sınıflara erişebilirsin
+import java.util.Scanner;
+import matematik.*;
+public class Main {
+    public static void main(String[] args) {
+        Scanner keybord = new Scanner(System.in);
+        for (int i = 0; i < 2; i++) {
+            System.out.println("sayı1: ");
+            int sayi1 = keybord.nextInt();
+            System.out.println("sayı2: ");
+            int sayi2 = keybord.nextInt();
+            dortIslem dort = new dortIslem();
+            System.out.println("sayıların toplamı: " + dort.topla(+sayi1, sayi2));
+        }
+        algortimaHesapla algo = new algortimaHesapla();
+        System.out.println("algo hesaplanın cevabı: " +algo.algohesap());
+    }
+}
+--------------------------------------------------------------------------------------
+********************VERİ YAPILARI VİZE ÇALIŞMALARI****************************************
+//tek yönlü bağlı liste.
+class eleman {
+    eleman ileri;
+    String icerik;
+
+    public eleman(String _icerik) {
+        icerik = _icerik;
+        ileri = null;
+    }
+}
+
+public class bagli_liste {
+    eleman bas;
+    eleman son;
+
+    public bagli_liste() {
+
+    }
+
+    public boolean bos_mu() {
+        if (bas == null && son == null) {
+            return true;
+        } else {
+            return false;
+        }
+
+    }
+
+    public void basa_ekle(eleman yeni) {
+        if (bos_mu()) {
+            bas = yeni;
+            son = yeni;
+        } else {
+            yeni.ileri = bas;
+            bas = yeni;
+        }
+    }
+
+    public void sona_ekle(eleman yeni) {
+        if (bos_mu()) {
+            bas = yeni;
+            son = yeni;
+        } else {
+            yeni.ileri = son;
+            son = yeni;
+        }
+    }
+
+    public void bastan_cikarma() {
+        bas = bas.ileri;
+        if (bas == null) {
+            son = null;
+            System.out.println("listede çıkarılacak öğe kalmadı.");
+        }
+    }
+
+    public void sona_cikarma() {
+        eleman tmp=bas;
+        eleman once=tmp;
+        while (tmp!=son){
+            once=tmp;
+            tmp=tmp.ileri;
+        }
+        tmp=tmp.ileri;
+        once.ileri=tmp;
+        son=once;
+    }
+
+    public void yazdirma(){
+        eleman tmp=bas;
+        while (tmp!=null){
+            System.out.print(tmp.icerik+"--->");
+            tmp=tmp.ileri;
+        }
+        System.out.println();
+    }
+
+    public static void main(String[] args) {
+    eleman e=new eleman("Ali");
+    eleman e2=new eleman("Vatan");
+    eleman e3=new eleman("Emre");
+    bagli_liste liste=new bagli_liste();
+    liste.basa_ekle(e3);
+    liste.basa_ekle(e2);
+    liste.basa_ekle(e);
+    liste.yazdirma();
+    liste.sona_cikarma();
+    liste.yazdirma();
+    liste.bastan_cikarma();
+    liste.yazdirma();
+
+    }
+}
+----------------------------------------------------------------------------------------------------------
+class eleman {
+    eleman ileri;
+    String isim;
+
+    public eleman(String _isim) {
+        isim = _isim;
+        ileri = null;
+    }
+}
+
+public class bagli_liste {
+    eleman bas;
+    eleman son;
+
+    public bagli_liste() {
+        bas = null;
+        son = null;
+    }
+
+    public boolean bos_mu() {
+        return bas == null && son == null;
+    }
+
+    public void basa_ekle(eleman yeni) {
+        if (bos_mu()) {
+            bas = yeni;
+            son = yeni;
+        } else {
+            yeni.ileri = bas;
+            bas = yeni;
+        }
+    }
+
+    public void sona_ekle(eleman yeni) {
+        if (bos_mu()) {
+            bas = yeni;
+            son = yeni;
+        }
+        son.ileri = yeni;
+        son = yeni;
+    }
+
+    public void bastan_sil() {
+        bas = bas.ileri;
+        if (bas == null) {
+            son = null;
+            System.out.println("silinecek bir ürün yok");
+        }
+    }
+
+    public void sondan_silme() {
+        eleman tmp = bas;
+        eleman once = null;
+        while (tmp != son) {
+            once = tmp;
+            tmp = tmp.ileri;
+        }
+        if (once == null) {
+            bas = null;
+            System.out.println("listede silinecek ürün kalmadı");
+        }else {
+            tmp = tmp.ileri;
+            once.ileri = tmp;
+            son = once;
+        }
+    }
+
+    public void listede_Ara(String s) {
+        eleman tmp = bas;
+        int sayac = 1;
+        while (tmp != null) {
+            if (tmp.isim.equals(s)) {
+                System.out.println(tmp.isim + " aradığınız isim listede var sırası ise: " + sayac);
+            }
+            tmp = tmp.ileri;
+            sayac++;
+        }
+    }
+
+    public void yazdir() {
+        eleman tmp = bas;
+        while (tmp != null) {
+            System.out.print(tmp.isim + "---");
+            tmp = tmp.ileri;
+        }
+        System.out.println();
+    }
+
+    public static void main(String[] args) {
+        eleman e = new eleman("Ali");
+        eleman e2 = new eleman("Vatan");
+        eleman e3 = new eleman("Emre");
+        bagli_liste liste = new bagli_liste();
+        liste.basa_ekle(e3);
+        liste.sona_ekle(e);
+        liste.basa_ekle(e2);
+        liste.yazdir();
+        liste.listede_Ara("Ali");
+        liste.listede_Ara("Vatan");
+        liste.sondan_silme();
+        liste.yazdir();
+        liste.sondan_silme();
+        liste.yazdir();
+        liste.bastan_sil();
+        liste.yazdir();
+        liste.bastan_sil();
+
+    }
+}
+----------------------------------------------------------------------
+//ayrık matematikte gördüğümüz bubble sorrt sıralama algoritması
+public class BubbleSort {
+    public static void main(String[] args) {
+        int dizi[] = new int[]{15, 74, 86, 94, 2, 6, 12};
+        int tutucu=0;
+        for (int i = 0; i < dizi.length-1; i++) {
+            for (int j = 0; j < dizi.length - 1-i; j++) {
+                if (dizi[j]>dizi[j+1]){
+                    tutucu=dizi[j+1];
+                    dizi[j+1]=dizi[j];
+                    dizi[j]=tutucu;
+                }
+            }
+        }
+        for (int i=0;i<dizi.length;i++){// burası sıralanmış diziye görmek için var.
+            System.out.print(dizi[i]+"--");
+        }
+    }
+}
+------------------------------------------------------------------
+
+
+
+
+

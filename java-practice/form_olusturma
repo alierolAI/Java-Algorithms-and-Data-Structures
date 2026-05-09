@@ -1,0 +1,72 @@
+1)Herhangi bir class oluşturduk ve bu classtan Jframe classının kalıtımını aldık
+2)ve sonra bu classı main içerisinde nesnesini oluşturarak aynı zamanda Jframe ile form çerçevesini oluşturmuş olduk
+3)belirli kodlar ile formumuzun çerçevesini şekillendirdik
+form.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);//formda çarpı işaretine tıklayınca form sayfasını kapatma
+    form.setTitle("İlk Grafik Uygulama");//Formun ismini atıyor (title=başlık)
+    form.setSize(700,700);//formun boyutunu (size=beden)
+    form.setLocationRelativeTo(null);//ekranın tam ortasında çıkmasını sağlıyor formun (location relative to=konumuna göre)
+    form.setVisible(true);//eğer bunu yazmazsan ne yaparsan yap ekrana form gelmez (visible=görülebilir)
+4)Artık oluşturduğumuz çercevenin içini doldurmak istiyoruz dimi yoksa niye yapalım bomboş bir çerceve
+bu yüzden-->başka bir panel adında class oluşturarak Jpanel adlı classtan kalıtım alan bir panel sınıfı yarattık.
+5)panel sınıfından override ederek paint component adlı metod sayesinde çizimlerimizi yaptırdık.
+6)bu çizdiğimiz değerleri add metodu sayesinde ilk başta nesne ürettiğimiz classın kurucu metoduna yazarak çerçeveye yazdırdık.
+//
+//herosun okunu çizdim ve birden fazla kez seni seviyorum yazısını yazdırdım.
+class panel extends JPanel{
+    //cercevenin üstünde ne yapacağımızı bu Jpanel'den seçiyoruz.
+    @Override
+    public void paintComponent(Graphics g) {
+        int i;
+        int y;
+        for(i=200;i<300;i+=10){
+            g.drawString("SENİ SEVİYORUM",200,i);
+        }
+        g.drawLine(30,30,600,600);
+        g.drawLine(30,30,80,30);
+        g.drawLine(30,30,30,80);
+        g.drawRect(120,120,200,100);//bunların yerine bu fonksiyonu kullanabilirim direk x ve y nin nereden başladığını
+                                    //ve ne kadar kalınkta ve uzunlukta olması gerektiğini soruyor.
+    }
+}
+class formarayuzu extends JFrame{
+    formarayuzu(){
+            add(new panel());
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+    formarayuzu form=new formarayuzu();//JFrame form oluşturma ***frame=çerceve demektir
+    form.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);//formda çarpı işaretine tıklayınca form sayfasını kapatma
+    form.setTitle("İlk Grafik Uygulama");//Formun ismini atıyor (title=başlık)
+    form.setSize(700,700);//formun boyutunu (size=beden)
+    form.setLocationRelativeTo(null);//ekranın tam ortasında çıkmasını sağlıyor formun (location relative to=konumuna göre)
+    form.setVisible(true);//eğer bunu yazmazsan ne yaparsan yap ekrana form gelmez (visible=görülebilir)
+    }
+}
+---------------------------------------------------------------------------------------------------
+//karfenin içine cember yaptık
+class panel extends JPanel{
+    //cercevenin üstünde ne yapacağımızı bu Jpanel'den seçiyoruz.
+    @Override
+    public void paintComponent(Graphics g) {
+
+
+    }
+}
+class formarayuzu extends JFrame{
+    formarayuzu(){
+            add(new panel());
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+    formarayuzu form=new formarayuzu();
+    form.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    form.setTitle("İlk Grafik Uygulama");
+    form.setSize(700,700);
+    form.setLocationRelativeTo(null);
+    form.setVisible(true);
+
+    }
+}
+-----------------------------------------------------------------------------------

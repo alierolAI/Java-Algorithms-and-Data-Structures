@@ -1,0 +1,77 @@
+//dosya oluşturma işlemlerinde klasör içindeki dosyalara erişmek istersen list yaptığında bunu bir String dizisi halinde
+yaparken listfile(); yaparsan File dizisine atmalısın.
+    File dosyalar[]= dosya.listFiles();
+    String dosyalar[]= dosya.list();
+-------------------------------------
+//dosya çalışmalarında satır ile ilgili işlemler varsa nextLine(); kullanmalısın.
+    String satir = oku.nextLine();
+---------------------------
+//static olmayan nesnelere aynı klas içerisinde olmasına rağmen nesne üreterek ulaşabiliyoruz
+----------------
+//classların birbiri ile olan bağlantısının birden fazla yolu vardır kompozisyon-->başka sınıfta başka class.2'den değişken
+türetmek ve main içerisinde 1.class'a 2.classın nesnesini vermemiz
+//2.yol ise kalıtımdır kalıtımda alt sınıf üst sınıfın private olmayan bütün herşeyi kullanır ve kalıtımda sadece alt
+sınıfın nesnesi main içerisinde üretilmesi yeterlidir.
+---------------
+//super ifadesi *super(); kod bloğunun en başındaysa eğer kalıtımdakü üst sınıfın kurucu metodunu çağırıyordur ama
+eğer *super.metot_ismi(); şeklinde kullanılırsa yukarıda yani üstsınıfın metodunu çağırır kurucu olmayan.
+---------------
+//@override sistemi kalıtım ile alakalı bir sistemdir üst sınıftan aldığınız bir metodu içindeki işlemleri
+//değiştirip tekrardan sadece o metod içerisinde kullanabilirsiniz bu durum üst sınıfı etkilemez.
+-------------
+  public String toString(){
+        return "naber lan";
+    }
+//metodu bizim classtan oluşturduğumuz nesneyi main üzerinde yazdırmaya kalktığımızda bunu yazıyor
+--------------
+//arayüzden implements eden bir class eğer soyut interfacein içindeki soyut metodu doldurmazsa class abstraca dönüşür.
+//ve arayüzlerde kendileri arasında miras alabilirler ve bunu extends ile yaparlar
+//*üstarayüz+altarayüz(extends)* ile olurken *arayüz+class(implements)* olur.
+--------------
+//bu örnekte işlenilen konu join(); metodu bu metod statik olmayan bir metottur bu demek oluyor ki nesnesi üzerinden
+//işlem yapmamız gerekecek bu örnekte join metodunun nasıl çalışması gerektiğini göstermiş bulunmaktayız
+//peki join metodu ne işe yarar? join metodu bir iş parcacığı diğer iş parcacığı ile ilişkilendirelerek threadlerin
+//birbirine sıra vermesi veya belli bir süre *sadece* istenilen threadin çalışmasını sağlar.
+class robot extends Thread{
+    robot1 r;//join metodu statik olmadığı için nesne üzerinden ilerlememiz gerekiyor.
+    public robot(String isim,robot1 _r){
+        super(isim);
+        r=_r;
+    }
+    @Override
+    public void run() {
+        try {
+            r.join(1);//burada B threadini 1 milisaniye bekletiyor.
+            for (int i=0;i<3;i++){
+                System.out.println(this.getName()+" çalışıyor "+i);
+            }
+        }catch(Exception e){
+            System.out.println(e);
+        }
+    }
+}
+class robot1 extends Thread {
+    public robot1(String isim) {
+        super(isim);
+    }
+    @Override
+    public void run() {
+        try {
+            for (int i = 0; i < 3; i++) {
+                System.out.println(this.getName() + " çalışıyor " + i);
+            }
+        } catch (Exception e) {
+            System.out.println(e);
+        }
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+    robot1 r2=new robot1("A");
+    robot r3=new robot("B",r2);//nesneyi yollamamız gerek.
+    r3.start();
+    r2.start();
+
+    }
+}
+--------------------------
